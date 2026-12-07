@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { deriveIsPremium, isSubscriptionActive } from './entitlement';
+import { deriveActiveExpiry, deriveIsPremium, derivePaidSince, isSubscriptionActive } from './entitlement';
 
 const NOW = new Date('2026-08-05T12:00:00Z');
 const daysFromNow = (d: number) => new Date(NOW.getTime() + d * 86400000).toISOString();
@@ -65,5 +65,48 @@ describe('deriveIsPremium', () => {
 
   it('a purchase record overrides a stale is_premium=false flag', () => {
     expect(deriveIsPremium(false, [{ status: 'active', expires_at: daysFromNow(10) }], NOW)).toBe(true);
+  });
+});
+
+describe('deriveActiveExpiry', () => {
+  it('is null for a lifetime pass, even next to a dated one', () => {
+    expect(deriveActiveExpiry([{ status: 'active', expires_at: null }, { status: 'active', expires_at: daysFromNow(10) }], NOW)).toBeNull();
+  });
+
+  it('is null with no active pass', () => {
+    expect(deriveActiveExpiry([], NOW)).toBeNull();
+    expect(deriveActiveExpiry(null, NOW)).toBeNull();
+    expect(deriveActiveExpiry([{ status: 'expired', expires_at: daysFromNow(10) }], NOW)).toBeNull();
+  });
+
+  it('takes the latest expiry of stacked passes', () => {
+    const later = daysFromNow(40);
+    expect(deriveActiveExpiry([{ status: 'active', expires_at: daysFromNow(5) }, { status: 'active', expires_at: later }], NOW)).toBe(later);
+  });
+
+  it('ignores expired and malformed rows', () => {
+    const ok = daysFromNow(7);
+    expect(deriveActiveExpiry([{ status: 'active', expires_at: daysFromNow(-3) }, { status: 'active', expires_at: 'garbage' }, { status: 'active', expires_at: ok }], NOW)).toBe(ok);
+  });
+});
+
+describe('derivePaidSince', () => {
+  it('takes the earliest start among active passes', () => {
+    const early = daysFromNow(-20);
+    expect(derivePaidSince([
+      { status: 'active', expires_at: daysFromNow(10), started_at: daysFromNow(-5) },
+      { status: 'active', expires_at: null, started_at: early },
+    ], NOW)).toBe(early);
+  });
+
+  it('falls back to created_at when started_at is missing or malformed', () => {
+    const created = daysFromNow(-9);
+    expect(derivePaidSince([{ status: 'active', expires_at: null, started_at: null, created_at: created }], NOW)).toBe(created);
+    expect(derivePaidSince([{ status: 'active', expires_at: null, started_at: 'nope', created_at: created }], NOW)).toBe(created);
+  });
+
+  it('ignores expired passes and returns null without any', () => {
+    expect(derivePaidSince([{ status: 'active', expires_at: daysFromNow(-1), started_at: daysFromNow(-30) }], NOW)).toBeNull();
+    expect(derivePaidSince([], NOW)).toBeNull();
   });
 });

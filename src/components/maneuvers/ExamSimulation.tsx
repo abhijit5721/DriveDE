@@ -21,6 +21,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { trackFunnel } from '../../services/AnalyticsService';
 import { SecureInlineCard } from '../auth/SecureAccountSheet';
 import { cn } from '../../utils/cn';
+import { markSituationAnswered } from '../../utils/feedbackPrompt';
 
 interface ExamSimulationProps {
   onBack: () => void;
@@ -261,6 +262,7 @@ function ScenarioView({ scenario, aiEnabled, de, language, next, nextLocked, onN
     setResult(r);
     onGraded(scenario, r.total ? r.covered / r.total : 0, (id) => r.points.find((x) => x.id === id)?.status === 'covered');
     trackFunnel('scenario_answered', { scenario: scenario.id, covered: r.covered, total: r.total, voice: usedMic.current });
+    markSituationAnswered(useAppStore.getState().authUserId);
   };
 
   const retry = () => { setResult(null); setStepResult(null); setPicked([]); setSeed(Date.now()); setChoice(null); setAi({ status: 'idle' }); };

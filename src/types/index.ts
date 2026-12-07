@@ -279,6 +279,13 @@ export interface AppState {
   learningPath: LearningPathType;
   transmissionType: TransmissionType;
   isPremium: boolean;
+  /** Latest expiry among active passes; null for lifetime or no pass. */
+  premiumExpiresAt: string | null;
+  /** Earliest start among active passes (ISO); null when there is none. */
+  paidSince: string | null;
+  /** Which floating sheet owns the bottom of the screen right now. Not persisted. */
+  promptSlot: 'secure' | 'feedback' | null;
+  setPromptSlot: (slot: 'secure' | 'feedback' | null) => void;
   authEmail: string | null;
   authDisplayName: string | null;
   authUserId: string | null;

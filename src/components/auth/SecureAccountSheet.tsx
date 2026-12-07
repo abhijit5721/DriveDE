@@ -258,7 +258,8 @@ export function SecureAccountPrompt() {
   // Never on top of the consent screen or the tour.
   const showConflict = conflict && authStatus === 'signed_in' && isAnonymous && acceptedPrivacy && onboarded && !activeSession;
 
-  const quiet = authStatus === 'signed_in' && isAnonymous && acceptedPrivacy && onboarded && !activeSession && !achievementPending && !showConflict;
+  const promptSlot = useAppStore((s) => s.promptSlot);
+  const quiet = authStatus === 'signed_in' && isAnonymous && acceptedPrivacy && onboarded && !activeSession && !achievementPending && !showConflict && promptSlot !== 'feedback';
   // A trial that ran out (never reset or extended here); 'first_situation' is left to the inline card in the exam simulation.
   const trialExpired = !!trialEndsAt && !onTrial && !isPremium;
   const due = quiet ? pickTrigger({ isAnonymous, lessons, drives, onTrial, trialDaysLeft, trialExpired }, readPromptState()) : null;
@@ -271,6 +272,19 @@ export function SecureAccountPrompt() {
     }, 2500);
     return () => window.clearTimeout(timer);
   }, [due, open]);
+
+  // Tell the feedback prompt this sheet owns the bottom of the screen; only clear what is ours.
+  const sheetShown = !!open || showConflict;
+  useEffect(() => {
+    const { promptSlot: slot, setPromptSlot } = useAppStore.getState();
+    if (sheetShown) setPromptSlot('secure');
+    else if (slot === 'secure') setPromptSlot(null);
+  }, [sheetShown]);
+  // Unmounting while open (e.g. logout) must not leave the slot held for the rest of the session.
+  useEffect(() => () => {
+    const { promptSlot: slot, setPromptSlot } = useAppStore.getState();
+    if (slot === 'secure') setPromptSlot(null);
+  }, []);
 
   // A drive starting or the account getting an email closes the sheet.
   useEffect(() => {

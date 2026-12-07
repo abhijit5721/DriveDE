@@ -161,6 +161,9 @@ export const useAppStore = create<AppState>()(
         if (isNative) return false;
         return isLocal;
       })(),
+      premiumExpiresAt: null,
+      paidSince: null,
+      promptSlot: null,
       trialStartedAt: null,
       trialEndsAt: null,
       intendedPlan: null,
@@ -320,6 +323,8 @@ export const useAppStore = create<AppState>()(
           void ensureProfileFromState(nextState as AppState);
           return { transmissionType: type };
         }),
+
+      setPromptSlot: (slot) => set({ promptSlot: slot }),
 
       setPremium: (isPremium: boolean) => set(isPremium 
         ? { isPremium, trialStartedAt: null, trialEndsAt: null } 
@@ -718,6 +723,8 @@ export const useAppStore = create<AppState>()(
           learningPath: null,
           transmissionType: null,
           isPremium: isLocalhost(),
+          premiumExpiresAt: null,
+          paidSince: null,
           activeTab: 'home',
           hasVisited: false,
           activeSession: null,
@@ -873,6 +880,8 @@ export const useAppStore = create<AppState>()(
           learningPath: state.learningPath,
           transmissionType: state.transmissionType,
           isPremium: state.isPremium,
+          premiumExpiresAt: state.premiumExpiresAt,
+          paidSince: state.paidSince,
           trialStartedAt: state.trialStartedAt,
           trialEndsAt: state.trialEndsAt,
           intendedPlan: state.intendedPlan,

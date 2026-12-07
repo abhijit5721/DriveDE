@@ -29,6 +29,9 @@
  *   secure_conflict_shown  linking Google failed because that Google account already has a DriveDE account, the sheet appeared (props: via, trigger)
  *   secure_conflict_signin the conflict sheet's "Sign in with Google" was tapped (props: via, trigger)
  *   secure_conflict_dismissed the conflict sheet was closed to continue as guest (props: via, trigger)
+ *   feedback_shown       an in-app feedback sheet appeared (props: kind, trigger)
+ *   feedback_submitted   it was answered (props: kind, trigger, reason, rating, has_message; never the text)
+ *   feedback_dismissed   it was closed without an answer (props: kind, trigger)
  *   auth_error           Google/Supabase returned an error in the URL (props: code, description, replay: true when code is bad_oauth_state)
  *   secure_prompt_shown  the add-an-email ask appeared (props: trigger, placement: sheet|inline|paywall)
  *   secure_prompt_dismissed the ask was closed with "Später" (props: trigger)
@@ -459,6 +462,9 @@ export type FunnelEvent =
   | 'secure_conflict_shown'
   | 'secure_conflict_signin'
   | 'secure_conflict_dismissed'
+  | 'feedback_shown'
+  | 'feedback_submitted'
+  | 'feedback_dismissed'
   | 'auth_error'
   | 'account_secured'
   | 'first_step_click'

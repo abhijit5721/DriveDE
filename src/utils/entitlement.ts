@@ -20,6 +20,8 @@ export interface SubscriptionRow {
   status?: string | null;
   /** null means lifetime — no expiry */
   expires_at?: string | null;
+  started_at?: string | null;
+  created_at?: string | null;
 }
 
 export function isSubscriptionActive(sub: SubscriptionRow, now: Date = new Date()): boolean {
@@ -38,4 +40,38 @@ export function deriveIsPremium(
   const rows = subscriptions || [];
   if (rows.length === 0) return !!profileIsPremium;
   return rows.some((s) => isSubscriptionActive(s, now));
+}
+
+/**
+ * Expiry of the pass that matters now: null for a lifetime pass or when nothing is
+ * active, otherwise the latest expires_at among active rows (stacked passes).
+ */
+export function deriveActiveExpiry(subscriptions: SubscriptionRow[] | null | undefined, now: Date = new Date()): string | null {
+  const active = (subscriptions || []).filter((s) => isSubscriptionActive(s, now));
+  if (active.length === 0) return null;
+  if (active.some((s) => !s.expires_at)) return null;
+  let latest: string | null = null;
+  let latestMs = -Infinity;
+  for (const s of active) {
+    const ms = new Date(s.expires_at as string).getTime();
+    if (ms > latestMs) { latestMs = ms; latest = s.expires_at as string; }
+  }
+  return latest;
+}
+
+/** When the user first paid: earliest valid started_at (created_at as fallback) among active rows. */
+export function derivePaidSince(subscriptions: SubscriptionRow[] | null | undefined, now: Date = new Date()): string | null {
+  let earliest: string | null = null;
+  let earliestMs = Infinity;
+  for (const s of subscriptions || []) {
+    if (!isSubscriptionActive(s, now)) continue;
+    for (const candidate of [s.started_at, s.created_at]) {
+      if (!candidate) continue;
+      const ms = new Date(candidate).getTime();
+      if (Number.isNaN(ms)) continue;
+      if (ms < earliestMs) { earliestMs = ms; earliest = candidate; }
+      break;
+    }
+  }
+  return earliest;
 }

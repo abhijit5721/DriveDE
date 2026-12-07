@@ -17,7 +17,11 @@ import { SecureAccountSheet } from '../auth/SecureAccountSheet';
 
 type Tier = '30-days' | '90-days' | 'lifetime';
 
-export const Paywall: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+export const Paywall: React.FC<{
+  onClose: () => void;
+  /** The user closed the paywall without buying (X or "cancel"); not called after a purchase. */
+  onDismiss?: () => void;
+}> = ({ onClose, onDismiss }) => {
   const { language, setPremium, intendedPlan, authIsAnonymous, trialEndsAt } = useAppStore();
   const [selectedTier, setSelectedTier] = useState<Tier>(intendedPlan ?? '90-days');
   const [isLoading, setIsLoading] = useState(false);
@@ -114,7 +118,7 @@ export const Paywall: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               <span className="text-xs font-bold text-blue-300 tracking-[0.2em] uppercase">{t.badge}</span>
             </motion.div>
             <button 
-              onClick={onClose}
+              onClick={() => { onDismiss?.(); onClose(); }}
               className="p-2.5 rounded-2xl bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-all"
             >
               <X className="w-5 h-5" />
@@ -286,7 +290,7 @@ export const Paywall: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               </div>
               
               <button
-                onClick={onClose}
+                onClick={() => { onDismiss?.(); onClose(); }}
                 className="text-slate-500 text-xs font-semibold hover:text-white transition-colors"
               >
                 {t.cancel}

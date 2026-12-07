@@ -86,6 +86,8 @@ import { TRANSLATIONS } from './data/translations';
 const HotspotMap = lazy(() => import('./components/dashboard/HotspotMap').then(m => ({ default: m.HotspotMap })));
 import { OnboardingTour } from './components/onboarding/OnboardingTour';
 import { SecureAccountPrompt } from './components/auth/SecureAccountSheet';
+import { FeedbackPrompt } from './components/feedback/FeedbackSheet';
+import { markPaywallDismissed, mergeFeedbackDone } from './utils/feedbackPrompt';
 
 // The persisted store hydrates asynchronously (IndexedDB). The auth callback reads
 // authUserId and authIsAnonymous, so it waits for hydration, capped so a failed
@@ -146,6 +148,7 @@ export default function App() {
     trialEndsAt,
     trialEndedAcknowledged,
     acknowledgeTrialEnded,
+    authUserId,
   } = useAppStore();
 
   // Google sign-in redirects the page away and back, so a purchase intent that
@@ -552,8 +555,12 @@ export default function App() {
                 // here too, so a device that lost the marker but kept the session is re-marked.
                 if (isAnonymousUser(user) && !isPremium) recordDeviceTrial(trial);
 
+                if (user.id) mergeFeedbackDone(user.id, remoteData.feedbackDone);
+
                 return {
                     isPremium,
+                    premiumExpiresAt: isPremium ? remoteData.premiumExpiresAt : null,
+                    paidSince: isPremium ? remoteData.paidSince : null,
                     // Clear stale trial data when DB confirms paid Pro, otherwise
                     // adopt the reconciled (account-level) trial.
                     ...(isPremium
@@ -688,6 +695,7 @@ export default function App() {
             return;
           }
           if (showPaywall) {
+            markPaywallDismissed(useAppStore.getState().authUserId);
             setShowPaywall(false);
             return;
           }
@@ -1022,7 +1030,7 @@ export default function App() {
             paywall so the learner can keep Pro before the trial ends (was a dead tap). */}
         {showPaywall && (!proActive || !isPremium) && (
           <Suspense fallback={null}>
-            <Paywall onClose={() => setShowPaywall(false)} />
+            <Paywall onClose={() => setShowPaywall(false)} onDismiss={() => markPaywallDismissed(authUserId)} />
           </Suspense>
         )}
 
@@ -1087,6 +1095,7 @@ export default function App() {
       {/* ...and only after the privacy consent and the cookie banner are answered: they used to open together (26 Sep). */}
       {hasVisited && hasCompleteSelection && !hasCompletedOnboarding && !activeSession && userProgress.hasAcceptedPrivacy && (Capacitor.isNativePlatform() || cookieSettings.hasSet) && <OnboardingTour />}
       {hasVisited && <SecureAccountPrompt />}
+      {hasVisited && <FeedbackPrompt blocked={showPaywall || showTrialEnded || showExamSimulation || !!selectedLesson || showAuthModal || showPathSelector} />}
     </>
   );
 }

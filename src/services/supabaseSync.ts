@@ -12,7 +12,7 @@
 
 import type { LicenseType, AppState, DrivingSession, LearningPathType, TransmissionType } from '../types';
 import { getSupabase } from '../lib/supabase';
-import { deriveIsPremium } from '../utils/entitlement';
+import { deriveIsPremium, deriveActiveExpiry, derivePaidSince } from '../utils/entitlement';
 import { get as getIDB, set as setIDB, del as delIDB } from 'idb-keyval';
 
 // --- SYNC QUEUE TYPES ---
@@ -442,6 +442,9 @@ export async function hydrateFromSupabase() {
   const { licenseType, learningPath, transmissionType } = pathFromProfile(profile);
 
   return {
+    premiumExpiresAt: deriveActiveExpiry(subscriptions),
+    paidSince: derivePaidSince(subscriptions),
+    feedbackDone: (profile?.feedback_done ?? []) as string[],
     profile: profile ? { ...profile, is_premium: isPremium } : (isPremium ? { is_premium: true } : null),
     licenseType,
     learningPath,
@@ -615,7 +618,9 @@ export async function resetAllDataFromCloud() {
     supabase.from('driving_sessions').delete().eq('user_id', userId),
     supabase.from('quiz_attempts').delete().eq('user_id', userId),
     supabase.from('profiles_secure').delete().eq('id', userId),
-    supabase.from('subscriptions').delete().eq('user_id', userId)
+    supabase.from('subscriptions').delete().eq('user_id', userId),
+    // clients cannot read or delete feedback rows directly, see migration 027
+    supabase.rpc('delete_my_feedback')
   ]);
 
   const someFailed = results.some(r => r.status === 'rejected');
