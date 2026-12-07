@@ -7,8 +7,15 @@
  * Handles conditional injection of tracking scripts (GA4, Meta Pixel, PostHog)
  * based on user's GDPR cookie consent preferences.
  *
+ * PostHog loads for every visitor in cookieless mode (cookieless_mode 'on_reject' plus
+ * opt_out_capturing_by_default): without consent nothing is stored on the device, events
+ * go out under the shared id $posthog_cookieless (daily-changing server-side hash), and
+ * there are no session recordings. Accepting analytics calls opt_in_capturing() for
+ * normal cookie mode with replay; withdrawing calls opt_out_capturing() and resets.
+ * GA4 and Meta Pixel still load only after consent.
+ *
  * Landing-page funnel events (DRI-46), sent cookie-free through Vercel Web
- * Analytics and mirrored to PostHog once the visitor has consented:
+ * Analytics and mirrored to PostHog (cookieless without consent, normal mode after it):
  *   try_click            visitor opened the public trainer from the hero
  *   trainer_complete     visitor finished a round (props: trainer, round)
  *   signup_prompt_shown  the "save your result" prompt appeared
@@ -41,8 +48,9 @@
  * Every event carries utm_source / utm_campaign from the landing URL.
  */
 
-// PostHog is ~230 KB and only runs after cookie consent, so it is fetched then, as its
-// own chunk, instead of sitting in the first-load bundle of every landing visit.
+// PostHog is ~230 KB and runs cookieless for visitors without consent (full mode only after
+// consent), so it is fetched lazily as its own chunk instead of sitting in the first-load
+// bundle of every landing visit.
 import type { PostHog } from 'posthog-js';
 import { track } from '@vercel/analytics';
 import { useAppStore } from '../store/useAppStore';
@@ -162,6 +170,10 @@ class AnalyticsService {
     marketing: false,
     posthog: false
   };
+  // latest analytics consent, applied once the PostHog chunk has initialised
+  private posthogConsent = false;
+  private posthogReady = false;
+  private pendingIdentity: { userId: string; email: string } | null = null;
 
   /**
    * Initializes the subscription to the store's cookie settings.
@@ -208,12 +220,10 @@ class AnalyticsService {
       this.disableGA4();
     }
 
-    // PostHog — loaded alongside GA4 as an analytics tool
-    if (settings.analytics) {
-      this.loadPostHog();
-    } else {
-      this.disablePostHog();
-    }
+    // PostHog: always loaded (cookieless without consent); consent switches the mode
+    this.posthogConsent = settings.analytics;
+    this.loadPostHog();
+    this.applyPostHogConsent();
 
     // Marketing (Meta Pixel)
     if (settings.marketing) {
@@ -231,8 +241,6 @@ class AnalyticsService {
     this.scriptsLoaded.posthog = true;
 
     void import('posthog-js').then(({ default: ph }) => {
-      // consent may have been withdrawn while the chunk was loading
-      if (!this.scriptsLoaded.posthog) return;
       posthog = ph;
       ph.init(POSTHOG_KEY, {
         api_host: POSTHOG_HOST,
@@ -244,9 +252,15 @@ class AnalyticsService {
           maskTextSelector: '.ph-mask', // Allow masking specific elements with class
         },
         persistence: 'localStorage+cookie',
+        // Cookieless without consent: opted out by default, and an opted-out visitor is
+        // still counted anonymously (no storage, no replay) instead of not at all.
+        cookieless_mode: 'on_reject',
+        opt_out_capturing_by_default: true,
         // Keep session tokens from an auth redirect URL out of every captured event.
         before_send: (event) => {
           if (!event) return event;
+          // cookieless mode still captures while opted out, so DEV drops events here
+          if (import.meta.env.DEV) return null;
           for (const bag of [event.properties, event.$set, event.$set_once] as Array<Record<string, unknown> | undefined>) {
             if (!bag || typeof bag !== 'object') continue;
             for (const k of Object.keys(bag)) {
@@ -267,21 +281,34 @@ class AnalyticsService {
           }
         }
       });
-    }).catch((err) => console.warn('[AnalyticsService] PostHog failed to load:', err));
+      this.posthogReady = true;
+      // consent may have changed while the chunk was loading
+      this.applyPostHogConsent();
+    }).catch((err) => {
+      this.scriptsLoaded.posthog = false;
+      console.warn('[AnalyticsService] PostHog failed to load:', err);
+    });
   }
 
-  private disablePostHog() {
-    if (!this.scriptsLoaded.posthog) return;
-
-    console.log('[AnalyticsService] Disabling PostHog...');
-    posthog?.opt_out_capturing();
-    posthog?.reset();
-    this.scriptsLoaded.posthog = false;
+  /** Switches PostHog between normal mode (consented) and cookieless mode (not consented). */
+  private applyPostHogConsent() {
+    if (!this.posthogReady || !posthog) return;
+    const optedIn = posthog.has_opted_in_capturing();
+    if (this.posthogConsent && !optedIn) {
+      if (import.meta.env.DEV) return;
+      console.log('[AnalyticsService] PostHog: consent given, normal mode.');
+      posthog.opt_in_capturing();
+      if (this.pendingIdentity) posthog.identify(this.pendingIdentity.userId, { email: this.pendingIdentity.email });
+    } else if (!this.posthogConsent && optedIn) {
+      console.log('[AnalyticsService] PostHog: consent withdrawn, back to cookieless mode.');
+      posthog.opt_out_capturing();
+      posthog.reset();
+    }
   }
 
-  /** True once the visitor has consented and PostHog is initialised. */
+  /** True once PostHog is initialised (cookieless or normal mode). */
   public isPostHogLoaded(): boolean {
-    return this.scriptsLoaded.posthog;
+    return this.posthogReady;
   }
 
   /**
@@ -290,18 +317,21 @@ class AnalyticsService {
    * @param email - The user's email address
    */
   public identifyUser(userId: string, email: string) {
-    if (!this.scriptsLoaded.posthog) return;
+    // Never identify a cookieless visitor: remembered, and applied if consent comes later.
+    this.pendingIdentity = { userId, email };
+    if (!this.posthogReady || !this.posthogConsent || !posthog?.has_opted_in_capturing()) return;
     console.log(`[AnalyticsService] Identifying PostHog user: ${email}`);
-    posthog?.identify(userId, { email });
+    posthog.identify(userId, { email });
   }
 
   /**
    * Call this when a user signs out to reset their identity.
    */
   public resetUser() {
-    if (!this.scriptsLoaded.posthog) return;
+    this.pendingIdentity = null;
+    if (!this.posthogReady || !posthog?.has_opted_in_capturing()) return;
     console.log('[AnalyticsService] Resetting PostHog identity.');
-    posthog?.reset();
+    posthog.reset();
   }
 
   // --- GA4 Implementation ---
@@ -443,7 +473,7 @@ export type FunnelEvent =
 
 /**
  * Landing-page funnel event. Vercel Web Analytics needs no consent (no cookies,
- * no personal data); PostHog only receives it when the visitor has opted in.
+ * no personal data); PostHog receives it too (cookieless without consent, normal mode after).
  * Never throws: analytics must not be able to break the page.
  */
 export function trackFunnel(event: FunnelEvent, props: Record<string, string | number | boolean> = {}) {
