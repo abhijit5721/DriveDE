@@ -1,26 +1,44 @@
 import { Resend } from 'resend';
+import { createHash, timingSafeEqual } from 'node:crypto';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+
+const sha = (s: string) => createHash('sha256').update(s, 'utf8').digest();
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  // Verification token from Supabase (skip check if secret not configured)
-  const webhookSecret = req.headers['x-supabase-webhook-secret'];
+  // Verification token from Supabase. Fail closed: no secret configured means no mail.
   const expectedSecret = process.env.SUPABASE_WEBHOOK_SECRET;
-  if (expectedSecret && webhookSecret !== expectedSecret) {
+  if (!expectedSecret) {
+    console.error('SUPABASE_WEBHOOK_SECRET not set');
+    return res.status(500).json({ error: 'Server misconfigured' });
+  }
+  const given = req.headers['x-supabase-webhook-secret'];
+  if (typeof given !== 'string' || !given || !timingSafeEqual(sha(given), sha(expectedSecret))) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
 
-  const { record } = req.body;
-  const email = record.email;
-  const fullName = record.raw_user_meta_data?.full_name || 'Future Driver';
+  const record = req.body?.record;
+  const email = record?.email;
+  if (
+    typeof email !== 'string' ||
+    email.length > 254 ||
+    !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)
+  ) {
+    return res.status(400).json({ error: 'Invalid email' });
+  }
+  const rawName = record.raw_user_meta_data?.full_name;
+  const nameTrimmed = typeof rawName === 'string' ? [...rawName.trim()].slice(0, 80).join('') : '';
+  const fullName = escapeHtml(nameTrimmed || 'Future Driver');
 
   try {
     const data = await resend.emails.send({
-      from: 'DriveDE <onboarding@resend.dev>',
+      from: process.env.WELCOME_EMAIL_FROM || 'DriveDE <hello@drivede.app>',
       to: [email],
       subject: 'Welcome to DriveDE! 🚗',
       html: `

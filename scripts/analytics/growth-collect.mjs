@@ -77,6 +77,37 @@ const signupRanges = await sbq(RANGES.map((n) => `select '${n}d' as range, (coun
 writeFileSync(path.join(OUT, 'signup_ranges.json'), JSON.stringify(signupRanges));
 console.log('signups', JSON.stringify(signupRanges));
 
+// Feedback answers (migration 027/028). Own-traffic filter identical to scripts/supabase/feedback-report.mjs.
+// cleanText and defang mirror supabase/functions/feedback-notify/format.ts: keep them identical.
+// Consumer must render these fields with textContent, never innerHTML.
+const cleanText = (s, max) => {
+  if (typeof s !== 'string') return '';
+  let t = s.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B-\u001F\u007F-\u009F]/g, '').replace(/[​-\u200F\u202A-\u202E⁠-\u2069﻿]/g, '').replace(/\n{3,}/g, '\n\n').trim();
+  const cps = [...t];
+  if (cps.length > max) t = cps.slice(0, max).join('') + '…';
+  return t;
+};
+const defang = (s) => s
+  .replace(/\b(h)(t)(t)(p)(s?):\/\//gi, (_m, _a, _b, _c, _d, tls) => `hxxp${tls.toLowerCase()}://`)
+  .replace(/\b(ftp|file|javascript|data):/gi, '$1[:]')
+  .replace(/\bwww\./gi, 'www[.]')
+  .replace(/([a-z0-9-])\.([a-z]{2,24})\b/gi, '$1[.]$2')
+  .replace(/(\w)@(\w)/g, '$1[at]$2');
+try {
+  const FB_REAL = `coalesce(f.context->>'own_traffic','') <> 'true' and coalesce(u.raw_user_meta_data->>'own_traffic','') <> 'true'`;
+  const FB_FROM = `from public.feedback f left join auth.users u on u.id = f.user_id where ${FB_REAL}`;
+  const fbKinds = await sbq(`select f.kind, (count(*) filter (where not f.dismissed))::int as answered, (count(*) filter (where f.dismissed))::int as dismissed, round(avg(f.rating) filter (where not f.dismissed), 2) as avg_rating, (count(*) filter (where not f.dismissed and f.notified_at is null))::int as unnotified ${FB_FROM} and f.created_at > now() - interval '30 days' group by f.kind order by f.kind`);
+  const fbReasons = await sbq(`select f.kind, coalesce(f.reason, '(none)') as reason, count(*)::int as n ${FB_FROM} and not f.dismissed and f.created_at > now() - interval '30 days' group by 1, 2 order by 1, 3 desc`);
+  const reasons = {};
+  for (const r of fbReasons) (reasons[r.kind] ||= {})[cleanText(r.reason, 40)] = r.n;
+  const summary = { kinds: fbKinds, reasons };
+  writeFileSync(path.join(OUT, 'feedback_summary.json'), JSON.stringify(summary));
+  const fbLatest = (await sbq(`select left(f.created_at::text, 16) as created_at, f.kind, f.reason, f.rating, left(f.user_id::text, 8) as "user", u.is_anonymous, f.message ${FB_FROM} and not f.dismissed order by f.created_at desc limit 20`))
+    .map((r) => ({ ...r, message: defang(cleanText(r.message, 300)).replace(/\s+/g, ' ') }));
+  writeFileSync(path.join(OUT, 'feedback_latest.json'), JSON.stringify(fbLatest));
+  console.log('feedback', JSON.stringify(summary));
+} catch (e) { console.log('feedback skipped', e.message); }
+
 // PostHog weekly funnel + Search Console, through the 9222 Chrome
 // Raw CDP on one tab: Playwright's connectOverCDP hangs on Chrome's omnibox browser_ui targets
 const targets = await (await fetch('http://127.0.0.1:9222/json')).json();
