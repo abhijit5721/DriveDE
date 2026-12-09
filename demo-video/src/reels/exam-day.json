@@ -1,0 +1,906 @@
+{
+ "en": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Your practical exam takes at least 55 minutes. Here's what happens.",
+    "audio": "vo-reel/exam-day/en/hook.mp3",
+    "durationSec": 4.512,
+    "words": [
+     {
+      "w": "Your",
+      "start": 0.1,
+      "end": 0.306
+     },
+     {
+      "w": "practical",
+      "start": 0.318,
+      "end": 0.792
+     },
+     {
+      "w": "exam",
+      "start": 0.804,
+      "end": 1.18
+     },
+     {
+      "w": "takes",
+      "start": 1.192,
+      "end": 1.471
+     },
+     {
+      "w": "at",
+      "start": 1.484,
+      "end": 1.593
+     },
+     {
+      "w": "least",
+      "start": 1.605,
+      "end": 1.872
+     },
+     {
+      "w": "55",
+      "start": 1.884,
+      "end": 2.491
+     },
+     {
+      "w": "minutes.",
+      "start": 2.503,
+      "end": 2.916
+     },
+     {
+      "w": "Here's",
+      "start": 3.266,
+      "end": 3.521
+     },
+     {
+      "w": "what",
+      "start": 3.533,
+      "end": 3.63
+     },
+     {
+      "w": "happens.",
+      "start": 3.642,
+      "end": 4.152
+     }
+    ]
+   },
+   {
+    "id": "safety",
+    "text": "First a short safety check: lights, tyres, brakes. Then set your seat and mirrors.",
+    "audio": "vo-reel/exam-day/en/safety.mp3",
+    "durationSec": 6.024,
+    "words": [
+     {
+      "w": "First",
+      "start": 0.1,
+      "end": 0.428
+     },
+     {
+      "w": "a",
+      "start": 0.44,
+      "end": 0.476
+     },
+     {
+      "w": "short",
+      "start": 0.488,
+      "end": 0.743
+     },
+     {
+      "w": "safety",
+      "start": 0.755,
+      "end": 1.132
+     },
+     {
+      "w": "check:",
+      "start": 1.144,
+      "end": 1.471
+     },
+     {
+      "w": "lights,",
+      "start": 1.86,
+      "end": 2.236
+     },
+     {
+      "w": "tyres,",
+      "start": 2.527,
+      "end": 3.049
+     },
+     {
+      "w": "brakes.",
+      "start": 3.292,
+      "end": 3.765
+     },
+     {
+      "w": "Then",
+      "start": 4.116,
+      "end": 4.37
+     },
+     {
+      "w": "set",
+      "start": 4.383,
+      "end": 4.552
+     },
+     {
+      "w": "your",
+      "start": 4.565,
+      "end": 4.662
+     },
+     {
+      "w": "seat",
+      "start": 4.674,
+      "end": 5.026
+     },
+     {
+      "w": "and",
+      "start": 5.062,
+      "end": 5.147
+     },
+     {
+      "w": "mirrors.",
+      "start": 5.159,
+      "end": 5.657
+     }
+    ]
+   },
+   {
+    "id": "drive",
+    "text": "At least 30 minutes of driving: in town, on country roads, ideally the Autobahn. Your examiner and your instructor ride along.",
+    "audio": "vo-reel/exam-day/en/drive.mp3",
+    "durationSec": 7.944,
+    "words": [
+     {
+      "w": "At",
+      "start": 0.1,
+      "end": 0.294
+     },
+     {
+      "w": "least",
+      "start": 0.306,
+      "end": 0.513
+     },
+     {
+      "w": "30",
+      "start": 0.525,
+      "end": 0.816
+     },
+     {
+      "w": "minutes",
+      "start": 0.828,
+      "end": 1.132
+     },
+     {
+      "w": "of",
+      "start": 1.144,
+      "end": 1.217
+     },
+     {
+      "w": "driving:",
+      "start": 1.229,
+      "end": 1.678
+     },
+     {
+      "w": "in",
+      "start": 2.005,
+      "end": 2.102
+     },
+     {
+      "w": "town,",
+      "start": 2.115,
+      "end": 2.479
+     },
+     {
+      "w": "on",
+      "start": 2.709,
+      "end": 2.818
+     },
+     {
+      "w": "country",
+      "start": 2.831,
+      "end": 3.158
+     },
+     {
+      "w": "roads,",
+      "start": 3.17,
+      "end": 3.51
+     },
+     {
+      "w": "ideally",
+      "start": 3.838,
+      "end": 4.287
+     },
+     {
+      "w": "the",
+      "start": 4.299,
+      "end": 4.396
+     },
+     {
+      "w": "Autobahn.",
+      "start": 4.408,
+      "end": 4.966
+     },
+     {
+      "w": "Your",
+      "start": 5.317,
+      "end": 5.511
+     },
+     {
+      "w": "examiner",
+      "start": 5.523,
+      "end": 6.13
+     },
+     {
+      "w": "and",
+      "start": 6.167,
+      "end": 6.276
+     },
+     {
+      "w": "your",
+      "start": 6.288,
+      "end": 6.421
+     },
+     {
+      "w": "instructor",
+      "start": 6.434,
+      "end": 6.955
+     },
+     {
+      "w": "ride",
+      "start": 6.967,
+      "end": 7.162
+     },
+     {
+      "w": "along.",
+      "start": 7.174,
+      "end": 7.599
+     }
+    ]
+   },
+   {
+    "id": "manoeuvres",
+    "text": "Three basic manoeuvres: one reversing task, and two more, like parking or an emergency stop.",
+    "audio": "vo-reel/exam-day/en/manoeuvres.mp3",
+    "durationSec": 6.192,
+    "words": [
+     {
+      "w": "Three",
+      "start": 0.1,
+      "end": 0.428
+     },
+     {
+      "w": "basic",
+      "start": 0.44,
+      "end": 0.84
+     },
+     {
+      "w": "manoeuvres:",
+      "start": 0.852,
+      "end": 1.411
+     },
+     {
+      "w": "one",
+      "start": 1.678,
+      "end": 1.86
+     },
+     {
+      "w": "reversing",
+      "start": 1.872,
+      "end": 2.333
+     },
+     {
+      "w": "task,",
+      "start": 2.345,
+      "end": 2.782
+     },
+     {
+      "w": "and",
+      "start": 3.049,
+      "end": 3.134
+     },
+     {
+      "w": "two",
+      "start": 3.146,
+      "end": 3.365
+     },
+     {
+      "w": "more,",
+      "start": 3.377,
+      "end": 3.668
+     },
+     {
+      "w": "like",
+      "start": 4.008,
+      "end": 4.117
+     },
+     {
+      "w": "parking",
+      "start": 4.129,
+      "end": 4.651
+     },
+     {
+      "w": "or",
+      "start": 4.748,
+      "end": 4.845
+     },
+     {
+      "w": "an",
+      "start": 4.857,
+      "end": 4.942
+     },
+     {
+      "w": "emergency",
+      "start": 4.954,
+      "end": 5.464
+     },
+     {
+      "w": "stop.",
+      "start": 5.476,
+      "end": 5.84
+     }
+    ]
+   },
+   {
+    "id": "passed",
+    "text": "Passed? Your examiner usually hands you the licence right away.",
+    "audio": "vo-reel/exam-day/en/passed.mp3",
+    "durationSec": 4.008,
+    "words": [
+     {
+      "w": "Passed?",
+      "start": 0.1,
+      "end": 0.61
+     },
+     {
+      "w": "Your",
+      "start": 0.96,
+      "end": 1.166
+     },
+     {
+      "w": "examiner",
+      "start": 1.179,
+      "end": 1.725
+     },
+     {
+      "w": "usually",
+      "start": 1.737,
+      "end": 2.149
+     },
+     {
+      "w": "hands",
+      "start": 2.162,
+      "end": 2.465
+     },
+     {
+      "w": "you",
+      "start": 2.477,
+      "end": 2.538
+     },
+     {
+      "w": "the",
+      "start": 2.55,
+      "end": 2.647
+     },
+     {
+      "w": "licence",
+      "start": 2.659,
+      "end": 3.132
+     },
+     {
+      "w": "right",
+      "start": 3.145,
+      "end": 3.327
+     },
+     {
+      "w": "away.",
+      "start": 3.339,
+      "end": 3.642
+     }
+    ]
+   },
+   {
+    "id": "cta",
+    "text": "Practise it step by step. Seven days free, no account needed. drivede dot app",
+    "audio": "vo-reel/exam-day/en/cta.mp3",
+    "durationSec": 5.544,
+    "words": [
+     {
+      "w": "Practise",
+      "start": 0.1,
+      "end": 0.585
+     },
+     {
+      "w": "it",
+      "start": 0.598,
+      "end": 0.683
+     },
+     {
+      "w": "step",
+      "start": 0.695,
+      "end": 0.986
+     },
+     {
+      "w": "by",
+      "start": 0.998,
+      "end": 1.144
+     },
+     {
+      "w": "step.",
+      "start": 1.156,
+      "end": 1.52
+     },
+     {
+      "w": "Seven",
+      "start": 1.87,
+      "end": 2.21
+     },
+     {
+      "w": "days",
+      "start": 2.222,
+      "end": 2.441
+     },
+     {
+      "w": "free,",
+      "start": 2.453,
+      "end": 2.781
+     },
+     {
+      "w": "no",
+      "start": 3.084,
+      "end": 3.205
+     },
+     {
+      "w": "account",
+      "start": 3.217,
+      "end": 3.497
+     },
+     {
+      "w": "needed.",
+      "start": 3.509,
+      "end": 3.836
+     },
+     {
+      "w": "drivede",
+      "start": 4.188,
+      "end": 4.686
+     },
+     {
+      "w": "dot",
+      "start": 4.698,
+      "end": 4.892
+     },
+     {
+      "w": "app",
+      "start": 4.904,
+      "end": 5.183
+     }
+    ]
+   }
+  ]
+ },
+ "de": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Deine praktische Prüfung dauert mindestens 55 Minuten. So läuft sie ab.",
+    "audio": "vo-reel/exam-day/de/hook.mp3",
+    "durationSec": 6.336,
+    "words": [
+     {
+      "w": "Deine",
+      "start": 0.099,
+      "end": 0.426
+     },
+     {
+      "w": "praktische",
+      "start": 0.438,
+      "end": 0.912
+     },
+     {
+      "w": "Prüfung",
+      "start": 0.924,
+      "end": 1.324
+     },
+     {
+      "w": "dauert",
+      "start": 1.336,
+      "end": 1.64
+     },
+     {
+      "w": "mindestens",
+      "start": 1.652,
+      "end": 2.186
+     },
+     {
+      "w": "55 Minuten",
+      "start": 2.198,
+      "end": 3.691
+     },
+     {
+      "w": "So",
+      "start": 4.527,
+      "end": 4.769
+     },
+     {
+      "w": "läuft",
+      "start": 4.782,
+      "end": 5.073
+     },
+     {
+      "w": "sie",
+      "start": 5.085,
+      "end": 5.243
+     },
+     {
+      "w": "ab",
+      "start": 5.255,
+      "end": 5.498
+     }
+    ]
+   },
+   {
+    "id": "safety",
+    "text": "Zuerst eine kurze Sicherheitskontrolle: Licht, Reifen, Bremsen. Dann Sitz und Spiegel einstellen.",
+    "audio": "vo-reel/exam-day/de/safety.mp3",
+    "durationSec": 7.368,
+    "words": [
+     {
+      "w": "Zuerst",
+      "start": 0.099,
+      "end": 0.608
+     },
+     {
+      "w": "eine",
+      "start": 0.62,
+      "end": 0.802
+     },
+     {
+      "w": "kurze",
+      "start": 0.815,
+      "end": 1.179
+     },
+     {
+      "w": "Sicherheitskontrolle:",
+      "start": 1.191,
+      "end": 2.137
+     },
+     {
+      "w": "Licht,",
+      "start": 2.295,
+      "end": 2.635
+     },
+     {
+      "w": "Reifen,",
+      "start": 2.805,
+      "end": 3.315
+     },
+     {
+      "w": "Bremsen.",
+      "start": 3.472,
+      "end": 4.055
+     },
+     {
+      "w": "Dann",
+      "start": 4.891,
+      "end": 5.109
+     },
+     {
+      "w": "Sitz",
+      "start": 5.121,
+      "end": 5.364
+     },
+     {
+      "w": "und",
+      "start": 5.376,
+      "end": 5.534
+     },
+     {
+      "w": "Spiegel",
+      "start": 5.546,
+      "end": 5.91
+     },
+     {
+      "w": "einstellen.",
+      "start": 5.922,
+      "end": 6.529
+     }
+    ]
+   },
+   {
+    "id": "drive",
+    "text": "Mindestens 30 Minuten Fahrt: in der Stadt, über Land, möglichst auf der Autobahn. Prüfer und Fahrlehrer fahren mit.",
+    "audio": "vo-reel/exam-day/de/drive.mp3",
+    "durationSec": 8.208,
+    "words": [
+     {
+      "w": "Mindestens",
+      "start": 0.099,
+      "end": 0.681
+     },
+     {
+      "w": "30 Minuten",
+      "start": 0.693,
+      "end": 1.482
+     },
+     {
+      "w": "Fahrt",
+      "start": 1.494,
+      "end": 1.895
+     },
+     {
+      "w": "in",
+      "start": 2.04,
+      "end": 2.113
+     },
+     {
+      "w": "der",
+      "start": 2.125,
+      "end": 2.271
+     },
+     {
+      "w": "Stadt",
+      "start": 2.283,
+      "end": 2.647
+     },
+     {
+      "w": "über",
+      "start": 2.793,
+      "end": 2.999
+     },
+     {
+      "w": "Land",
+      "start": 3.011,
+      "end": 3.351
+     },
+     {
+      "w": "möglichst",
+      "start": 3.497,
+      "end": 3.97
+     },
+     {
+      "w": "auf",
+      "start": 3.982,
+      "end": 4.091
+     },
+     {
+      "w": "der",
+      "start": 4.103,
+      "end": 4.261
+     },
+     {
+      "w": "Autobahn",
+      "start": 4.273,
+      "end": 4.868
+     },
+     {
+      "w": "Prüfer",
+      "start": 5.704,
+      "end": 6.08
+     },
+     {
+      "w": "und",
+      "start": 6.092,
+      "end": 6.262
+     },
+     {
+      "w": "Fahrlehrer",
+      "start": 6.274,
+      "end": 6.735
+     },
+     {
+      "w": "fahren",
+      "start": 6.748,
+      "end": 7.063
+     },
+     {
+      "w": "mit",
+      "start": 7.075,
+      "end": 7.354
+     }
+    ]
+   },
+   {
+    "id": "manoeuvres",
+    "text": "Drei Grundfahraufgaben: eine beim Rückwärtsfahren und zwei weitere, zum Beispiel Einparken oder Gefahrbremsung.",
+    "audio": "vo-reel/exam-day/de/manoeuvres.mp3",
+    "durationSec": 7.2,
+    "words": [
+     {
+      "w": "Drei",
+      "start": 0.099,
+      "end": 0.353
+     },
+     {
+      "w": "Grundfahraufgaben:",
+      "start": 0.366,
+      "end": 1.373
+     },
+     {
+      "w": "eine",
+      "start": 1.591,
+      "end": 1.822
+     },
+     {
+      "w": "beim",
+      "start": 1.834,
+      "end": 2.052
+     },
+     {
+      "w": "Rückwärtsfahren",
+      "start": 2.065,
+      "end": 2.841
+     },
+     {
+      "w": "und",
+      "start": 2.853,
+      "end": 3.035
+     },
+     {
+      "w": "zwei",
+      "start": 3.048,
+      "end": 3.278
+     },
+     {
+      "w": "weitere,",
+      "start": 3.29,
+      "end": 3.764
+     },
+     {
+      "w": "zum",
+      "start": 4.031,
+      "end": 4.261
+     },
+     {
+      "w": "Beispiel",
+      "start": 4.273,
+      "end": 4.734
+     },
+     {
+      "w": "Einparken",
+      "start": 4.747,
+      "end": 5.293
+     },
+     {
+      "w": "oder",
+      "start": 5.305,
+      "end": 5.487
+     },
+     {
+      "w": "Gefahrbremsung.",
+      "start": 5.499,
+      "end": 6.349
+     }
+    ]
+   },
+   {
+    "id": "passed",
+    "text": "Bestanden? Der Prüfer gibt dir den Führerschein meist direkt mit.",
+    "audio": "vo-reel/exam-day/de/passed.mp3",
+    "durationSec": 5.088,
+    "words": [
+     {
+      "w": "Bestanden?",
+      "start": 0.099,
+      "end": 0.899
+     },
+     {
+      "w": "Der",
+      "start": 1.735,
+      "end": 1.881
+     },
+     {
+      "w": "Prüfer",
+      "start": 1.893,
+      "end": 2.282
+     },
+     {
+      "w": "gibt",
+      "start": 2.294,
+      "end": 2.488
+     },
+     {
+      "w": "dir",
+      "start": 2.5,
+      "end": 2.597
+     },
+     {
+      "w": "den",
+      "start": 2.609,
+      "end": 2.779
+     },
+     {
+      "w": "Führerschein",
+      "start": 2.791,
+      "end": 3.289
+     },
+     {
+      "w": "meist",
+      "start": 3.301,
+      "end": 3.568
+     },
+     {
+      "w": "direkt",
+      "start": 3.58,
+      "end": 3.932
+     },
+     {
+      "w": "mit.",
+      "start": 3.944,
+      "end": 4.235
+     }
+    ]
+   },
+   {
+    "id": "cta",
+    "text": "Übe es Schritt für Schritt. Sieben Tage kostenlos, ohne Konto. drivede punkt app",
+    "audio": "vo-reel/exam-day/de/cta.mp3",
+    "durationSec": 7.32,
+    "words": [
+     {
+      "w": "Übe",
+      "start": 0.099,
+      "end": 0.341
+     },
+     {
+      "w": "es",
+      "start": 0.353,
+      "end": 0.487
+     },
+     {
+      "w": "Schritt",
+      "start": 0.499,
+      "end": 0.778
+     },
+     {
+      "w": "für",
+      "start": 0.79,
+      "end": 0.936
+     },
+     {
+      "w": "Schritt.",
+      "start": 0.948,
+      "end": 1.385
+     },
+     {
+      "w": "Sieben",
+      "start": 2.221,
+      "end": 2.609
+     },
+     {
+      "w": "Tage",
+      "start": 2.621,
+      "end": 2.961
+     },
+     {
+      "w": "kostenlos,",
+      "start": 2.973,
+      "end": 3.629
+     },
+     {
+      "w": "ohne",
+      "start": 3.859,
+      "end": 4.078
+     },
+     {
+      "w": "Konto.",
+      "start": 4.09,
+      "end": 4.563
+     },
+     {
+      "w": "drivede",
+      "start": 5.401,
+      "end": 5.862
+     },
+     {
+      "w": "punkt",
+      "start": 5.874,
+      "end": 6.201
+     },
+     {
+      "w": "app",
+      "start": 6.214,
+      "end": 6.468
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "title": "Did you really stop?",
+ "en": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Stop sign. Did you really stop?",
+    "headline": "Stop means stop",
+    "keyword": "really",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "versus",
+     "a": {
+      "label": "Not a stop",
+      "title": "Rolling slowly",
+      "tone": "red",
+      "mark": "cross"
+     },
+     "b": {
+      "label": "A stop",
+      "title": "Wheels standing still",
+      "tone": "green",
+      "mark": "tick"
+     }
+    }
+   },
+   {
+    "id": "where",
+    "text": "Stop means your wheels stand still. At the stop line, or where you can see if there is no line.",
+    "headline": "Where to stop",
+    "keyword": "still",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "numbered",
+     "tag": "STOP RULE",
+     "steps": [
+      {
+       "t": "Wheels stand still",
+       "word": "wheels"
+      },
+      {
+       "t": "At the stop line",
+       "word": "at"
+      },
+      {
+       "t": "No line? Where you can see",
+       "word": "where"
+      }
+     ]
+    }
+   },
+   {
+    "id": "then",
+    "text": "Then creep forward and look both ways. Many instructors teach: count to three.",
+    "headline": "Then",
+    "keyword": "three",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "beforeAfter",
+     "a": {
+      "label": "STOP",
+      "title": "1, 2, 3",
+      "sub": "Many instructors teach this"
+     },
+     "b": {
+      "label": "THEN",
+      "title": "Creep forward"
+     },
+     "note": "Look left and right",
+     "noteTone": "green"
+    }
+   },
+   {
+    "id": "cost",
+    "text": "Not stopping costs 10 euros. Put someone at risk, and it's 70 euros and a point in Flensburg.",
+    "headline": "What it costs",
+    "keyword": "point",
+    "palette": "red",
+    "stepLabel": true,
+    "block": {
+     "type": "stats",
+     "items": [
+      {
+       "big": "€10",
+       "label": "no danger",
+       "src": "ADAC"
+      },
+      {
+       "big": "€70 + 1 point",
+       "label": "with danger"
+      },
+      {
+       "big": "€85 + 1 point",
+       "label": "with an accident"
+      }
+     ]
+    }
+   },
+   {
+    "id": "cta",
+    "text": "Practise it step by step. Seven days free, no account needed. drivede dot app",
+    "headline": "drivede.app",
+    "keyword": "free",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "cta",
+     "pill": "7 days free · no account"
+    }
+   }
+  ]
+ },
+ "de": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Stoppschild. Hast du wirklich gehalten?",
+    "headline": "Stopp heißt Stopp",
+    "keyword": "wirklich",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "versus",
+     "a": {
+      "label": "Kein Stopp",
+      "title": "Langsam rollen",
+      "tone": "red",
+      "mark": "cross"
+     },
+     "b": {
+      "label": "Ein Stopp",
+      "title": "Räder stehen",
+      "tone": "green",
+      "mark": "tick"
+     }
+    }
+   },
+   {
+    "id": "where",
+    "text": "Stopp heißt: Die Räder stehen still. An der Haltelinie, oder ohne Linie dort, wo du einsehen kannst.",
+    "headline": "Wo halten?",
+    "keyword": "still",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "numbered",
+     "tag": "STOPP-REGEL",
+     "steps": [
+      {
+       "t": "Räder stehen still",
+       "word": "räder"
+      },
+      {
+       "t": "An der Haltelinie",
+       "word": "haltelinie"
+      },
+      {
+       "t": "Keine Linie? Wo du einsehen kannst",
+       "word": "linie"
+      }
+     ]
+    }
+   },
+   {
+    "id": "then",
+    "text": "Dann langsam vortasten und in beide Richtungen schauen. Viele Fahrlehrer sagen: bis drei zählen.",
+    "headline": "Danach",
+    "keyword": "drei",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "beforeAfter",
+     "a": {
+      "label": "HALTEN",
+      "title": "1, 2, 3",
+      "sub": "Viele Fahrlehrer sagen das"
+     },
+     "b": {
+      "label": "DANACH",
+      "title": "Vortasten"
+     },
+     "note": "Links und rechts schauen",
+     "noteTone": "green"
+    }
+   },
+   {
+    "id": "cost",
+    "text": "Nicht gehalten kostet 10 Euro. Mit Gefährdung 70 Euro und ein Punkt in Flensburg.",
+    "headline": "Was es kostet",
+    "keyword": "Punkt",
+    "palette": "red",
+    "stepLabel": true,
+    "block": {
+     "type": "stats",
+     "items": [
+      {
+       "big": "10 €",
+       "label": "ohne Gefährdung",
+       "src": "ADAC"
+      },
+      {
+       "big": "70 € + 1 Punkt",
+       "label": "mit Gefährdung"
+      },
+      {
+       "big": "85 € + 1 Punkt",
+       "label": "mit Unfall"
+      }
+     ]
+    }
+   },
+   {
+    "id": "cta",
+    "text": "Übe es Schritt für Schritt. Sieben Tage kostenlos, ohne Konto. drivede punkt app",
+    "headline": "drivede.app",
+    "keyword": "kostenlos",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "cta",
+     "pill": "7 Tage gratis · ohne Konto"
+    }
+   }
+  ]
+ }
+}

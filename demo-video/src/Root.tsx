@@ -15,7 +15,8 @@ import { ShortExaminerEp3, EP3_TOTAL_FRAMES } from './ShortExaminerEp3.tsx';
 import { ShortExaminerEp3Answer, EP3ANS_TOTAL_FRAMES } from './ShortExaminerEp3Answer.tsx';
 import { FPS, TOTAL_FRAMES } from './timings.ts';
 import { Tutorial, tutorialFrames } from './Tutorial.tsx';
-import { ShortWhyDrivede, whyFrames } from './ShortWhyDrivede.tsx';
+import { Reel } from './reel/Reel.tsx';
+import { listReels } from './reel/registry.ts';
 
 export const Root: React.FC = () => (
   <>
@@ -168,17 +169,18 @@ export const Root: React.FC = () => (
         defaultProps={{ lang }}
       />
     ))}
-    {(['en', 'de'] as const).map((lang) => (
+    {/* data-driven reels: content/reels/<slug>.json -> reel-<slug>-<lang> (plus the episode's legacyId, e.g. why-drivede-<lang>) */}
+    {listReels().flatMap((r) => r.ids.map((id) => (
       <Composition
-        key={`why-${lang}`}
-        id={`why-drivede-${lang}`}
-        component={ShortWhyDrivede}
-        durationInFrames={whyFrames(lang)}
+        key={id}
+        id={id}
+        component={Reel}
+        durationInFrames={r.frames}
         fps={FPS}
         width={1080}
         height={1920}
-        defaultProps={{ lang }}
+        defaultProps={{ slug: r.slug, lang: r.lang }}
       />
-    ))}
+    )))}
   </>
 );

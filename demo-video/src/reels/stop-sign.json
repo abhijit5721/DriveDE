@@ -1,0 +1,740 @@
+{
+ "en": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Stop sign. Did you really stop?",
+    "audio": "vo-reel/stop-sign/en/hook.mp3",
+    "durationSec": 2.424,
+    "words": [
+     {
+      "w": "Stop",
+      "start": 0.1,
+      "end": 0.452
+     },
+     {
+      "w": "sign.",
+      "start": 0.464,
+      "end": 0.816
+     },
+     {
+      "w": "Did",
+      "start": 1.167,
+      "end": 1.373
+     },
+     {
+      "w": "you",
+      "start": 1.385,
+      "end": 1.47
+     },
+     {
+      "w": "really",
+      "start": 1.482,
+      "end": 1.7
+     },
+     {
+      "w": "stop?",
+      "start": 1.713,
+      "end": 2.065
+     }
+    ]
+   },
+   {
+    "id": "where",
+    "text": "Stop means your wheels stand still. At the stop line, or where you can see if there is no line.",
+    "audio": "vo-reel/stop-sign/en/where.mp3",
+    "durationSec": 5.376,
+    "words": [
+     {
+      "w": "Stop",
+      "start": 0.1,
+      "end": 0.44
+     },
+     {
+      "w": "means",
+      "start": 0.452,
+      "end": 0.658
+     },
+     {
+      "w": "your",
+      "start": 0.67,
+      "end": 0.755
+     },
+     {
+      "w": "wheels",
+      "start": 0.767,
+      "end": 1.047
+     },
+     {
+      "w": "stand",
+      "start": 1.059,
+      "end": 1.35
+     },
+     {
+      "w": "still.",
+      "start": 1.362,
+      "end": 1.714
+     },
+     {
+      "w": "At",
+      "start": 2.065,
+      "end": 2.247
+     },
+     {
+      "w": "the",
+      "start": 2.259,
+      "end": 2.319
+     },
+     {
+      "w": "stop",
+      "start": 2.332,
+      "end": 2.599
+     },
+     {
+      "w": "line,",
+      "start": 2.611,
+      "end": 2.963
+     },
+     {
+      "w": "or",
+      "start": 3.4,
+      "end": 3.472
+     },
+     {
+      "w": "where",
+      "start": 3.484,
+      "end": 3.618
+     },
+     {
+      "w": "you",
+      "start": 3.63,
+      "end": 3.715
+     },
+     {
+      "w": "can",
+      "start": 3.727,
+      "end": 3.836
+     },
+     {
+      "w": "see",
+      "start": 3.849,
+      "end": 4.079
+     },
+     {
+      "w": "if",
+      "start": 4.091,
+      "end": 4.188
+     },
+     {
+      "w": "there",
+      "start": 4.2,
+      "end": 4.322
+     },
+     {
+      "w": "is",
+      "start": 4.334,
+      "end": 4.419
+     },
+     {
+      "w": "no",
+      "start": 4.431,
+      "end": 4.637
+     },
+     {
+      "w": "line.",
+      "start": 4.649,
+      "end": 5.026
+     }
+    ]
+   },
+   {
+    "id": "then",
+    "text": "Then creep forward and look both ways. Many instructors teach: count to three.",
+    "audio": "vo-reel/stop-sign/en/then.mp3",
+    "durationSec": 5.064,
+    "words": [
+     {
+      "w": "Then",
+      "start": 0.1,
+      "end": 0.355
+     },
+     {
+      "w": "creep",
+      "start": 0.367,
+      "end": 0.634
+     },
+     {
+      "w": "forward",
+      "start": 0.646,
+      "end": 1.071
+     },
+     {
+      "w": "and",
+      "start": 1.156,
+      "end": 1.289
+     },
+     {
+      "w": "look",
+      "start": 1.301,
+      "end": 1.459
+     },
+     {
+      "w": "both",
+      "start": 1.471,
+      "end": 1.726
+     },
+     {
+      "w": "ways.",
+      "start": 1.738,
+      "end": 2.163
+     },
+     {
+      "w": "Many",
+      "start": 2.514,
+      "end": 2.817
+     },
+     {
+      "w": "instructors",
+      "start": 2.829,
+      "end": 3.339
+     },
+     {
+      "w": "teach:",
+      "start": 3.351,
+      "end": 3.776
+     },
+     {
+      "w": "count",
+      "start": 4.043,
+      "end": 4.273
+     },
+     {
+      "w": "to",
+      "start": 4.285,
+      "end": 4.334
+     },
+     {
+      "w": "three.",
+      "start": 4.346,
+      "end": 4.71
+     }
+    ]
+   },
+   {
+    "id": "cost",
+    "text": "Not stopping costs 10 euros. Put someone at risk, and it's 70 euros and a point in Flensburg.",
+    "audio": "vo-reel/stop-sign/en/cost.mp3",
+    "durationSec": 6.048,
+    "words": [
+     {
+      "w": "Not",
+      "start": 0.1,
+      "end": 0.343
+     },
+     {
+      "w": "stopping",
+      "start": 0.355,
+      "end": 0.683
+     },
+     {
+      "w": "costs",
+      "start": 0.695,
+      "end": 1.059
+     },
+     {
+      "w": "10 euros",
+      "start": 1.071,
+      "end": 1.775
+     },
+     {
+      "w": "Put",
+      "start": 2.125,
+      "end": 2.319
+     },
+     {
+      "w": "someone",
+      "start": 2.332,
+      "end": 2.647
+     },
+     {
+      "w": "at",
+      "start": 2.659,
+      "end": 2.768
+     },
+     {
+      "w": "risk",
+      "start": 2.781,
+      "end": 3.145
+     },
+     {
+      "w": "and",
+      "start": 3.424,
+      "end": 3.484
+     },
+     {
+      "w": "it's",
+      "start": 3.497,
+      "end": 3.618
+     },
+     {
+      "w": "70 euros",
+      "start": 3.63,
+      "end": 4.431
+     },
+     {
+      "w": "and",
+      "start": 4.443,
+      "end": 4.565
+     },
+     {
+      "w": "a",
+      "start": 4.577,
+      "end": 4.637
+     },
+     {
+      "w": "point",
+      "start": 4.649,
+      "end": 5.026
+     },
+     {
+      "w": "in",
+      "start": 5.038,
+      "end": 5.099
+     },
+     {
+      "w": "Flensburg",
+      "start": 5.111,
+      "end": 5.681
+     }
+    ]
+   },
+   {
+    "id": "cta",
+    "text": "Practise it step by step. Seven days free, no account needed. drivede dot app",
+    "audio": "vo-reel/stop-sign/en/cta.mp3",
+    "durationSec": 5.544,
+    "words": [
+     {
+      "w": "Practise",
+      "start": 0.1,
+      "end": 0.585
+     },
+     {
+      "w": "it",
+      "start": 0.598,
+      "end": 0.683
+     },
+     {
+      "w": "step",
+      "start": 0.695,
+      "end": 0.986
+     },
+     {
+      "w": "by",
+      "start": 0.998,
+      "end": 1.144
+     },
+     {
+      "w": "step.",
+      "start": 1.156,
+      "end": 1.52
+     },
+     {
+      "w": "Seven",
+      "start": 1.87,
+      "end": 2.21
+     },
+     {
+      "w": "days",
+      "start": 2.222,
+      "end": 2.441
+     },
+     {
+      "w": "free,",
+      "start": 2.453,
+      "end": 2.781
+     },
+     {
+      "w": "no",
+      "start": 3.084,
+      "end": 3.205
+     },
+     {
+      "w": "account",
+      "start": 3.217,
+      "end": 3.497
+     },
+     {
+      "w": "needed.",
+      "start": 3.509,
+      "end": 3.836
+     },
+     {
+      "w": "drivede",
+      "start": 4.188,
+      "end": 4.686
+     },
+     {
+      "w": "dot",
+      "start": 4.698,
+      "end": 4.892
+     },
+     {
+      "w": "app",
+      "start": 4.904,
+      "end": 5.183
+     }
+    ]
+   }
+  ]
+ },
+ "de": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Stoppschild. Hast du wirklich gehalten?",
+    "audio": "vo-reel/stop-sign/de/hook.mp3",
+    "durationSec": 4.056,
+    "words": [
+     {
+      "w": "Stoppschild.",
+      "start": 0.099,
+      "end": 0.863
+     },
+     {
+      "w": "Hast",
+      "start": 1.699,
+      "end": 1.966
+     },
+     {
+      "w": "du",
+      "start": 1.978,
+      "end": 2.112
+     },
+     {
+      "w": "wirklich",
+      "start": 2.124,
+      "end": 2.573
+     },
+     {
+      "w": "gehalten?",
+      "start": 2.585,
+      "end": 3.204
+     }
+    ]
+   },
+   {
+    "id": "where",
+    "text": "Stopp heißt: Die Räder stehen still. An der Haltelinie, oder ohne Linie dort, wo du einsehen kannst.",
+    "audio": "vo-reel/stop-sign/de/where.mp3",
+    "durationSec": 7.608,
+    "words": [
+     {
+      "w": "Stopp",
+      "start": 0.099,
+      "end": 0.414
+     },
+     {
+      "w": "heißt:",
+      "start": 0.426,
+      "end": 0.79
+     },
+     {
+      "w": "Die",
+      "start": 1.009,
+      "end": 1.13
+     },
+     {
+      "w": "Räder",
+      "start": 1.142,
+      "end": 1.433
+     },
+     {
+      "w": "stehen",
+      "start": 1.446,
+      "end": 1.737
+     },
+     {
+      "w": "still.",
+      "start": 1.749,
+      "end": 2.174
+     },
+     {
+      "w": "An",
+      "start": 3.01,
+      "end": 3.18
+     },
+     {
+      "w": "der",
+      "start": 3.192,
+      "end": 3.313
+     },
+     {
+      "w": "Haltelinie,",
+      "start": 3.325,
+      "end": 4.029
+     },
+     {
+      "w": "oder",
+      "start": 4.272,
+      "end": 4.466
+     },
+     {
+      "w": "ohne",
+      "start": 4.478,
+      "end": 4.66
+     },
+     {
+      "w": "Linie",
+      "start": 4.672,
+      "end": 5.061
+     },
+     {
+      "w": "dort,",
+      "start": 5.073,
+      "end": 5.4
+     },
+     {
+      "w": "wo",
+      "start": 5.57,
+      "end": 5.716
+     },
+     {
+      "w": "du",
+      "start": 5.728,
+      "end": 5.886
+     },
+     {
+      "w": "einsehen",
+      "start": 5.898,
+      "end": 6.286
+     },
+     {
+      "w": "kannst.",
+      "start": 6.299,
+      "end": 6.76
+     }
+    ]
+   },
+   {
+    "id": "then",
+    "text": "Dann langsam vortasten und in beide Richtungen schauen. Viele Fahrlehrer sagen: bis drei zählen.",
+    "audio": "vo-reel/stop-sign/de/then.mp3",
+    "durationSec": 6.912,
+    "words": [
+     {
+      "w": "Dann",
+      "start": 0.099,
+      "end": 0.305
+     },
+     {
+      "w": "langsam",
+      "start": 0.317,
+      "end": 0.718
+     },
+     {
+      "w": "vortasten",
+      "start": 0.73,
+      "end": 1.385
+     },
+     {
+      "w": "und",
+      "start": 1.397,
+      "end": 1.603
+     },
+     {
+      "w": "in",
+      "start": 1.616,
+      "end": 1.713
+     },
+     {
+      "w": "beide",
+      "start": 1.725,
+      "end": 1.992
+     },
+     {
+      "w": "Richtungen",
+      "start": 2.004,
+      "end": 2.441
+     },
+     {
+      "w": "schauen.",
+      "start": 2.453,
+      "end": 2.902
+     },
+     {
+      "w": "Viele",
+      "start": 3.738,
+      "end": 4.102
+     },
+     {
+      "w": "Fahrlehrer",
+      "start": 4.114,
+      "end": 4.587
+     },
+     {
+      "w": "sagen:",
+      "start": 4.599,
+      "end": 5.012
+     },
+     {
+      "w": "bis",
+      "start": 5.146,
+      "end": 5.34
+     },
+     {
+      "w": "drei",
+      "start": 5.352,
+      "end": 5.57
+     },
+     {
+      "w": "zählen.",
+      "start": 5.583,
+      "end": 6.068
+     }
+    ]
+   },
+   {
+    "id": "cost",
+    "text": "Nicht gehalten kostet 10 Euro. Mit Gefährdung 70 Euro und ein Punkt in Flensburg.",
+    "audio": "vo-reel/stop-sign/de/cost.mp3",
+    "durationSec": 6.792,
+    "words": [
+     {
+      "w": "Nicht",
+      "start": 0.099,
+      "end": 0.45
+     },
+     {
+      "w": "gehalten",
+      "start": 0.463,
+      "end": 0.912
+     },
+     {
+      "w": "kostet",
+      "start": 0.924,
+      "end": 1.324
+     },
+     {
+      "w": "10 Euro",
+      "start": 1.336,
+      "end": 2.04
+     },
+     {
+      "w": "Mit",
+      "start": 2.876,
+      "end": 3.119
+     },
+     {
+      "w": "Gefährdung",
+      "start": 3.131,
+      "end": 3.592
+     },
+     {
+      "w": "70 Euro",
+      "start": 3.604,
+      "end": 4.357
+     },
+     {
+      "w": "und",
+      "start": 4.369,
+      "end": 4.612
+     },
+     {
+      "w": "ein",
+      "start": 4.624,
+      "end": 4.782
+     },
+     {
+      "w": "Punkt",
+      "start": 4.794,
+      "end": 5.109
+     },
+     {
+      "w": "in",
+      "start": 5.121,
+      "end": 5.231
+     },
+     {
+      "w": "Flensburg",
+      "start": 5.243,
+      "end": 5.934
+     }
+    ]
+   },
+   {
+    "id": "cta",
+    "text": "Übe es Schritt für Schritt. Sieben Tage kostenlos, ohne Konto. drivede punkt app",
+    "audio": "vo-reel/stop-sign/de/cta.mp3",
+    "durationSec": 7.32,
+    "words": [
+     {
+      "w": "Übe",
+      "start": 0.099,
+      "end": 0.341
+     },
+     {
+      "w": "es",
+      "start": 0.353,
+      "end": 0.487
+     },
+     {
+      "w": "Schritt",
+      "start": 0.499,
+      "end": 0.778
+     },
+     {
+      "w": "für",
+      "start": 0.79,
+      "end": 0.936
+     },
+     {
+      "w": "Schritt.",
+      "start": 0.948,
+      "end": 1.385
+     },
+     {
+      "w": "Sieben",
+      "start": 2.221,
+      "end": 2.609
+     },
+     {
+      "w": "Tage",
+      "start": 2.621,
+      "end": 2.961
+     },
+     {
+      "w": "kostenlos,",
+      "start": 2.973,
+      "end": 3.629
+     },
+     {
+      "w": "ohne",
+      "start": 3.859,
+      "end": 4.078
+     },
+     {
+      "w": "Konto.",
+      "start": 4.09,
+      "end": 4.563
+     },
+     {
+      "w": "drivede",
+      "start": 5.401,
+      "end": 5.862
+     },
+     {
+      "w": "punkt",
+      "start": 5.874,
+      "end": 6.201
+     },
+     {
+      "w": "app",
+      "start": 6.214,
+      "end": 6.468
+     }
+    ]
+   }
+  ]
+ }
+}

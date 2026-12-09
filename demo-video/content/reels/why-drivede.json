@@ -1,0 +1,275 @@
+{
+ "title": "Why DriveDE, not just a theory app",
+ "legacyId": "why-drivede",
+ "en": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Your theory app got you through over a thousand questions. It won't help you in the car.",
+    "headline": "Theory app? Not enough.",
+    "keyword": "car",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "versus",
+     "a": {
+      "label": "Theory app",
+      "title": "1,000+ questions answered",
+      "bar": true
+     },
+     "b": {
+      "label": "In the car",
+      "title": "Shoulder check? Right of way?",
+      "mark": "?"
+     }
+    }
+   },
+   {
+    "id": "problem",
+    "text": "The practical exam is where learners fail: about 37 percent. Each lesson costs 55 to 80 euros, and a retake easily costs 300 to 400 more.",
+    "headline": "The expensive part",
+    "keyword": "fail",
+    "palette": "red",
+    "stepLabel": true,
+    "block": {
+     "type": "stats",
+     "items": [
+      {
+       "big": "37%",
+       "label": "fail the practical exam",
+       "src": "TÜV 2025"
+      },
+      {
+       "big": "€55 to €80",
+       "label": "per 45-min lesson"
+      },
+      {
+       "big": "€300 to €400",
+       "label": "per retake"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gap",
+    "text": "Theory apps teach answers. Your examiner watches what you do: shoulder check, right of way, your speed.",
+    "headline": "Answers vs. driving",
+    "keyword": "do",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "checklist",
+     "head": [
+      "Theory apps: answers",
+      "Examiner: what you do"
+     ],
+     "items": [
+      {
+       "t": "Shoulder check",
+       "s": "Schulterblick",
+       "word": "shoulder"
+      },
+      {
+       "t": "Right of way",
+       "s": "Vorfahrt",
+       "word": "right"
+      },
+      {
+       "t": "Your speed",
+       "s": "Tempo",
+       "word": "speed"
+      }
+     ]
+    }
+   },
+   {
+    "id": "solution",
+    "text": "DriveDE walks you through real exam situations, step by step: what to do, and the mistakes that fail you.",
+    "headline": "Real exam situations",
+    "keyword": "step by step",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "numbered",
+     "tag": "EXAM SITUATION",
+     "icon": "🚦",
+     "title": "Grünpfeil",
+     "steps": [
+      "Stop at the line",
+      "Look both ways",
+      "Turn when clear"
+     ],
+     "warning": "Fails you: rolling through without a stop"
+    }
+   },
+   {
+    "id": "lessons",
+    "text": "Before your lesson, practise the situation. After it, note what went wrong, so you don't pay your instructor to repeat it.",
+    "headline": "Between your lessons",
+    "keyword": "before",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "beforeAfter",
+     "a": {
+      "label": "BEFORE YOUR LESSON",
+      "title": "Practise the situation",
+      "sub": "Grünpfeil, 3 steps"
+     },
+     "b": {
+      "label": "AFTER YOUR LESSON",
+      "title": "Note what went wrong"
+     },
+     "note": "Missed the shoulder check at the turn",
+     "noteIcon": "✎"
+    }
+   },
+   {
+    "id": "cta",
+    "text": "Try it free for seven days, no account needed. drivede dot app",
+    "headline": "drivede.app",
+    "keyword": "free",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "cta",
+     "pill": "7 days free · no account"
+    }
+   }
+  ]
+ },
+ "de": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Deine Theorie-App hat dich durch über tausend Fragen gebracht. Im Auto hilft sie dir nicht.",
+    "headline": "Theorie-App? Reicht nicht.",
+    "keyword": "Auto",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "versus",
+     "a": {
+      "label": "Theorie-App",
+      "title": "1.000+ Fragen beantwortet",
+      "bar": true
+     },
+     "b": {
+      "label": "Im Auto",
+      "title": "Schulterblick? Vorfahrt?",
+      "mark": "?"
+     }
+    }
+   },
+   {
+    "id": "problem",
+    "text": "Durchgefallen wird in der praktischen Prüfung: rund 37 Prozent. Eine Fahrstunde kostet 55 bis 80 Euro, eine Wiederholung schnell 300 bis 400 Euro mehr.",
+    "headline": "Der teure Teil",
+    "keyword": "Durchgefallen",
+    "palette": "red",
+    "stepLabel": true,
+    "block": {
+     "type": "stats",
+     "items": [
+      {
+       "big": "37 %",
+       "label": "fallen durch",
+       "src": "Quelle: TÜV 2025"
+      },
+      {
+       "big": "55 bis 80 €",
+       "label": "pro 45-Min-Stunde"
+      },
+      {
+       "big": "300 bis 400 €",
+       "label": "pro Wiederholung"
+      }
+     ]
+    }
+   },
+   {
+    "id": "gap",
+    "text": "Theorie-Apps trainieren Antworten. Der Prüfer schaut, was du tust: Schulterblick, Vorfahrt, dein Tempo.",
+    "headline": "Antworten vs. Fahren",
+    "keyword": "tust",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "checklist",
+     "head": [
+      "Theorie-Apps: Antworten",
+      "Prüfer: was du tust"
+     ],
+     "items": [
+      {
+       "t": "Schulterblick",
+       "word": "schulterblick"
+      },
+      {
+       "t": "Vorfahrt",
+       "word": "vorfahrt"
+      },
+      {
+       "t": "Tempo",
+       "word": "tempo"
+      }
+     ]
+    }
+   },
+   {
+    "id": "solution",
+    "text": "DriveDE führt dich Schritt für Schritt durch echte Prüfungssituationen: was du tun musst und welche Fehler dich durchfallen lassen.",
+    "headline": "Echte Prüfungssituationen",
+    "keyword": "Schritt für Schritt",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "numbered",
+     "tag": "PRÜFUNGSSITUATION",
+     "icon": "🚦",
+     "title": "Grünpfeil",
+     "steps": [
+      "Am Strich anhalten",
+      "In beide Richtungen schauen",
+      "Abbiegen, wenn frei"
+     ],
+     "warning": "Fehler: ohne Halt durchrollen"
+    }
+   },
+   {
+    "id": "lessons",
+    "text": "Vor der Fahrstunde übst du die Situation. Danach notierst du, was schiefging. So zahlst du deinen Fahrlehrer nicht fürs Wiederholen.",
+    "headline": "Zwischen den Fahrstunden",
+    "keyword": "Vor",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "beforeAfter",
+     "a": {
+      "label": "VOR DER FAHRSTUNDE",
+      "title": "Situation üben",
+      "sub": "Grünpfeil, 3 Schritte"
+     },
+     "b": {
+      "label": "NACH DER FAHRSTUNDE",
+      "title": "Notieren, was schiefging"
+     },
+     "note": "Schulterblick beim Abbiegen vergessen",
+     "noteIcon": "✎"
+    }
+   },
+   {
+    "id": "cta",
+    "text": "Sieben Tage kostenlos testen, ohne Konto. drivede punkt app",
+    "headline": "drivede.app",
+    "keyword": "kostenlos",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "cta",
+     "pill": "7 Tage gratis · ohne Konto"
+    }
+   }
+  ]
+ }
+}

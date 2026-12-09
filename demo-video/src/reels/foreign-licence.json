@@ -1,0 +1,845 @@
+{
+ "en": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Moved to Germany? Your foreign licence is only valid for six months.",
+    "audio": "vo-reel/foreign-licence/en/hook.mp3",
+    "durationSec": 4.464,
+    "words": [
+     {
+      "w": "Moved",
+      "start": 0.1,
+      "end": 0.379
+     },
+     {
+      "w": "to",
+      "start": 0.391,
+      "end": 0.44
+     },
+     {
+      "w": "Germany?",
+      "start": 0.452,
+      "end": 0.901
+     },
+     {
+      "w": "Your",
+      "start": 1.251,
+      "end": 1.446
+     },
+     {
+      "w": "foreign",
+      "start": 1.458,
+      "end": 1.81
+     },
+     {
+      "w": "licence",
+      "start": 1.822,
+      "end": 2.295
+     },
+     {
+      "w": "is",
+      "start": 2.319,
+      "end": 2.501
+     },
+     {
+      "w": "only",
+      "start": 2.514,
+      "end": 2.768
+     },
+     {
+      "w": "valid",
+      "start": 2.781,
+      "end": 3.157
+     },
+     {
+      "w": "for",
+      "start": 3.169,
+      "end": 3.315
+     },
+     {
+      "w": "six",
+      "start": 3.327,
+      "end": 3.63
+     },
+     {
+      "w": "months.",
+      "start": 3.642,
+      "end": 4.116
+     }
+    ]
+   },
+   {
+    "id": "eu",
+    "text": "EU licence? You can keep it. From outside the EU? You need to convert it.",
+    "audio": "vo-reel/foreign-licence/en/eu.mp3",
+    "durationSec": 5.04,
+    "words": [
+     {
+      "w": "EU",
+      "start": 0.1,
+      "end": 0.379
+     },
+     {
+      "w": "licence?",
+      "start": 0.391,
+      "end": 0.974
+     },
+     {
+      "w": "You",
+      "start": 1.324,
+      "end": 1.506
+     },
+     {
+      "w": "can",
+      "start": 1.518,
+      "end": 1.64
+     },
+     {
+      "w": "keep",
+      "start": 1.652,
+      "end": 1.883
+     },
+     {
+      "w": "it.",
+      "start": 1.895,
+      "end": 2.028
+     },
+     {
+      "w": "From",
+      "start": 2.38,
+      "end": 2.611
+     },
+     {
+      "w": "outside",
+      "start": 2.623,
+      "end": 2.975
+     },
+     {
+      "w": "the",
+      "start": 2.987,
+      "end": 3.048
+     },
+     {
+      "w": "EU?",
+      "start": 3.06,
+      "end": 3.399
+     },
+     {
+      "w": "You",
+      "start": 3.751,
+      "end": 3.921
+     },
+     {
+      "w": "need",
+      "start": 3.933,
+      "end": 4.079
+     },
+     {
+      "w": "to",
+      "start": 4.091,
+      "end": 4.14
+     },
+     {
+      "w": "convert",
+      "start": 4.152,
+      "end": 4.552
+     },
+     {
+      "w": "it.",
+      "start": 4.565,
+      "end": 4.698
+     }
+    ]
+   },
+   {
+    "id": "anlage",
+    "text": "Check Anlage 11. Some countries convert without an exam, some need theory, others need both exams.",
+    "audio": "vo-reel/foreign-licence/en/anlage.mp3",
+    "durationSec": 6.552,
+    "words": [
+     {
+      "w": "Check",
+      "start": 0.1,
+      "end": 0.452
+     },
+     {
+      "w": "Anlage",
+      "start": 0.464,
+      "end": 0.84
+     },
+     {
+      "w": "11.",
+      "start": 0.852,
+      "end": 1.241
+     },
+     {
+      "w": "Some",
+      "start": 1.591,
+      "end": 1.895
+     },
+     {
+      "w": "countries",
+      "start": 1.907,
+      "end": 2.271
+     },
+     {
+      "w": "convert",
+      "start": 2.283,
+      "end": 2.671
+     },
+     {
+      "w": "without",
+      "start": 2.683,
+      "end": 2.987
+     },
+     {
+      "w": "an",
+      "start": 2.999,
+      "end": 3.072
+     },
+     {
+      "w": "exam,",
+      "start": 3.084,
+      "end": 3.509
+     },
+     {
+      "w": "some",
+      "start": 3.849,
+      "end": 3.982
+     },
+     {
+      "w": "need",
+      "start": 3.994,
+      "end": 4.188
+     },
+     {
+      "w": "theory,",
+      "start": 4.2,
+      "end": 4.601
+     },
+     {
+      "w": "others",
+      "start": 4.844,
+      "end": 5.123
+     },
+     {
+      "w": "need",
+      "start": 5.135,
+      "end": 5.366
+     },
+     {
+      "w": "both",
+      "start": 5.378,
+      "end": 5.596
+     },
+     {
+      "w": "exams.",
+      "start": 5.608,
+      "end": 6.191
+     }
+    ]
+   },
+   {
+    "id": "docs",
+    "text": "Usually needed: a biometric photo, your ID, your licence, often a translation. Ask your local office.",
+    "audio": "vo-reel/foreign-licence/en/docs.mp3",
+    "durationSec": 7.536,
+    "words": [
+     {
+      "w": "Usually",
+      "start": 0.1,
+      "end": 0.537
+     },
+     {
+      "w": "needed:",
+      "start": 0.549,
+      "end": 0.937
+     },
+     {
+      "w": "a",
+      "start": 1.289,
+      "end": 1.338
+     },
+     {
+      "w": "biometric",
+      "start": 1.35,
+      "end": 2.017
+     },
+     {
+      "w": "photo,",
+      "start": 2.03,
+      "end": 2.418
+     },
+     {
+      "w": "your",
+      "start": 2.746,
+      "end": 2.879
+     },
+     {
+      "w": "ID,",
+      "start": 2.891,
+      "end": 3.316
+     },
+     {
+      "w": "your",
+      "start": 3.692,
+      "end": 3.777
+     },
+     {
+      "w": "licence,",
+      "start": 3.789,
+      "end": 4.311
+     },
+     {
+      "w": "often",
+      "start": 4.554,
+      "end": 4.869
+     },
+     {
+      "w": "a",
+      "start": 4.882,
+      "end": 4.918
+     },
+     {
+      "w": "translation.",
+      "start": 4.93,
+      "end": 5.585
+     },
+     {
+      "w": "Ask",
+      "start": 5.936,
+      "end": 6.264
+     },
+     {
+      "w": "your",
+      "start": 6.276,
+      "end": 6.373
+     },
+     {
+      "w": "local",
+      "start": 6.385,
+      "end": 6.676
+     },
+     {
+      "w": "office.",
+      "start": 6.688,
+      "end": 7.174
+     }
+    ]
+   },
+   {
+    "id": "cta",
+    "text": "Need the practical exam? DriveDE prepares you for German exam situations. Seven days free, no account needed. drivede dot app",
+    "audio": "vo-reel/foreign-licence/en/cta.mp3",
+    "durationSec": 8.52,
+    "words": [
+     {
+      "w": "Need",
+      "start": 0.1,
+      "end": 0.318
+     },
+     {
+      "w": "the",
+      "start": 0.331,
+      "end": 0.403
+     },
+     {
+      "w": "practical",
+      "start": 0.416,
+      "end": 0.877
+     },
+     {
+      "w": "exam?",
+      "start": 0.889,
+      "end": 1.289
+     },
+     {
+      "w": "DriveDE",
+      "start": 1.64,
+      "end": 2.307
+     },
+     {
+      "w": "prepares",
+      "start": 2.319,
+      "end": 2.793
+     },
+     {
+      "w": "you",
+      "start": 2.805,
+      "end": 2.878
+     },
+     {
+      "w": "for",
+      "start": 2.89,
+      "end": 3.023
+     },
+     {
+      "w": "German",
+      "start": 3.035,
+      "end": 3.351
+     },
+     {
+      "w": "exam",
+      "start": 3.363,
+      "end": 3.679
+     },
+     {
+      "w": "situations.",
+      "start": 3.691,
+      "end": 4.492
+     },
+     {
+      "w": "Seven",
+      "start": 4.844,
+      "end": 5.183
+     },
+     {
+      "w": "days",
+      "start": 5.196,
+      "end": 5.414
+     },
+     {
+      "w": "free,",
+      "start": 5.426,
+      "end": 5.754
+     },
+     {
+      "w": "no",
+      "start": 6.057,
+      "end": 6.179
+     },
+     {
+      "w": "account",
+      "start": 6.191,
+      "end": 6.47
+     },
+     {
+      "w": "needed.",
+      "start": 6.482,
+      "end": 6.81
+     },
+     {
+      "w": "drivede",
+      "start": 7.162,
+      "end": 7.659
+     },
+     {
+      "w": "dot",
+      "start": 7.671,
+      "end": 7.866
+     },
+     {
+      "w": "app",
+      "start": 7.878,
+      "end": 8.157
+     }
+    ]
+   }
+  ]
+ },
+ "de": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Nach Deutschland gezogen? Dein ausländischer Führerschein gilt nur sechs Monate.",
+    "audio": "vo-reel/foreign-licence/de/hook.mp3",
+    "durationSec": 6.024,
+    "words": [
+     {
+      "w": "Nach",
+      "start": 0.099,
+      "end": 0.366
+     },
+     {
+      "w": "Deutschland",
+      "start": 0.378,
+      "end": 0.936
+     },
+     {
+      "w": "gezogen?",
+      "start": 0.948,
+      "end": 1.567
+     },
+     {
+      "w": "Dein",
+      "start": 2.403,
+      "end": 2.67
+     },
+     {
+      "w": "ausländischer",
+      "start": 2.682,
+      "end": 3.265
+     },
+     {
+      "w": "Führerschein",
+      "start": 3.277,
+      "end": 3.896
+     },
+     {
+      "w": "gilt",
+      "start": 3.908,
+      "end": 4.175
+     },
+     {
+      "w": "nur",
+      "start": 4.187,
+      "end": 4.345
+     },
+     {
+      "w": "sechs",
+      "start": 4.357,
+      "end": 4.587
+     },
+     {
+      "w": "Monate.",
+      "start": 4.599,
+      "end": 5.17
+     }
+    ]
+   },
+   {
+    "id": "eu",
+    "text": "EU-Führerschein? Den behältst du. Von außerhalb der EU? Dann musst du ihn umschreiben.",
+    "audio": "vo-reel/foreign-licence/de/eu.mp3",
+    "durationSec": 8.376,
+    "words": [
+     {
+      "w": "EU-Führerschein?",
+      "start": 0.099,
+      "end": 1.106
+     },
+     {
+      "w": "Den",
+      "start": 1.942,
+      "end": 2.16
+     },
+     {
+      "w": "behältst",
+      "start": 2.172,
+      "end": 2.585
+     },
+     {
+      "w": "du.",
+      "start": 2.597,
+      "end": 2.949
+     },
+     {
+      "w": "Von",
+      "start": 3.786,
+      "end": 4.078
+     },
+     {
+      "w": "außerhalb",
+      "start": 4.09,
+      "end": 4.624
+     },
+     {
+      "w": "der",
+      "start": 4.636,
+      "end": 4.818
+     },
+     {
+      "w": "EU?",
+      "start": 4.83,
+      "end": 5.315
+     },
+     {
+      "w": "Dann",
+      "start": 6.153,
+      "end": 6.371
+     },
+     {
+      "w": "musst",
+      "start": 6.383,
+      "end": 6.578
+     },
+     {
+      "w": "du",
+      "start": 6.59,
+      "end": 6.711
+     },
+     {
+      "w": "ihn",
+      "start": 6.723,
+      "end": 6.881
+     },
+     {
+      "w": "umschreiben.",
+      "start": 6.893,
+      "end": 7.536
+     }
+    ]
+   },
+   {
+    "id": "anlage",
+    "text": "Prüf die Anlage 11. Manche Länder brauchen keine Prüfung, manche nur Theorie, andere beide Prüfungen.",
+    "audio": "vo-reel/foreign-licence/de/anlage.mp3",
+    "durationSec": 7.512,
+    "words": [
+     {
+      "w": "Prüf",
+      "start": 0.099,
+      "end": 0.39
+     },
+     {
+      "w": "die",
+      "start": 0.402,
+      "end": 0.535
+     },
+     {
+      "w": "Anlage",
+      "start": 0.548,
+      "end": 0.96
+     },
+     {
+      "w": "11.",
+      "start": 0.972,
+      "end": 1.324
+     },
+     {
+      "w": "Manche",
+      "start": 2.16,
+      "end": 2.549
+     },
+     {
+      "w": "Länder",
+      "start": 2.561,
+      "end": 2.888
+     },
+     {
+      "w": "brauchen",
+      "start": 2.901,
+      "end": 3.301
+     },
+     {
+      "w": "keine",
+      "start": 3.313,
+      "end": 3.556
+     },
+     {
+      "w": "Prüfung,",
+      "start": 3.568,
+      "end": 4.041
+     },
+     {
+      "w": "manche",
+      "start": 4.187,
+      "end": 4.502
+     },
+     {
+      "w": "nur",
+      "start": 4.515,
+      "end": 4.697
+     },
+     {
+      "w": "Theorie,",
+      "start": 4.709,
+      "end": 5.17
+     },
+     {
+      "w": "andere",
+      "start": 5.352,
+      "end": 5.692
+     },
+     {
+      "w": "beide",
+      "start": 5.704,
+      "end": 5.995
+     },
+     {
+      "w": "Prüfungen.",
+      "start": 6.007,
+      "end": 6.663
+     }
+    ]
+   },
+   {
+    "id": "docs",
+    "text": "Meist brauchst du: biometrisches Foto, Ausweis, deinen Führerschein, oft eine Übersetzung. Frag deine Führerscheinstelle.",
+    "audio": "vo-reel/foreign-licence/de/docs.mp3",
+    "durationSec": 8.904,
+    "words": [
+     {
+      "w": "Meist",
+      "start": 0.099,
+      "end": 0.499
+     },
+     {
+      "w": "brauchst",
+      "start": 0.511,
+      "end": 0.863
+     },
+     {
+      "w": "du:",
+      "start": 0.875,
+      "end": 1.021
+     },
+     {
+      "w": "biometrisches",
+      "start": 1.215,
+      "end": 1.919
+     },
+     {
+      "w": "Foto,",
+      "start": 1.931,
+      "end": 2.332
+     },
+     {
+      "w": "Ausweis,",
+      "start": 2.501,
+      "end": 3.084
+     },
+     {
+      "w": "deinen",
+      "start": 3.242,
+      "end": 3.533
+     },
+     {
+      "w": "Führerschein,",
+      "start": 3.545,
+      "end": 4.285
+     },
+     {
+      "w": "oft",
+      "start": 4.407,
+      "end": 4.625
+     },
+     {
+      "w": "eine",
+      "start": 4.637,
+      "end": 4.868
+     },
+     {
+      "w": "Übersetzung.",
+      "start": 4.88,
+      "end": 5.608
+     },
+     {
+      "w": "Frag",
+      "start": 6.444,
+      "end": 6.808
+     },
+     {
+      "w": "deine",
+      "start": 6.82,
+      "end": 7.063
+     },
+     {
+      "w": "Führerscheinstelle.",
+      "start": 7.075,
+      "end": 8.046
+     }
+    ]
+   },
+   {
+    "id": "cta",
+    "text": "Musst du in die Praxisprüfung? DriveDE bereitet dich auf deutsche Prüfungssituationen vor. Sieben Tage kostenlos, ohne Konto. drivede punkt app",
+    "audio": "vo-reel/foreign-licence/de/cta.mp3",
+    "durationSec": 11.928,
+    "words": [
+     {
+      "w": "Musst",
+      "start": 0.099,
+      "end": 0.39
+     },
+     {
+      "w": "du",
+      "start": 0.402,
+      "end": 0.56
+     },
+     {
+      "w": "in",
+      "start": 0.572,
+      "end": 0.693
+     },
+     {
+      "w": "die",
+      "start": 0.705,
+      "end": 0.851
+     },
+     {
+      "w": "Praxisprüfung?",
+      "start": 0.863,
+      "end": 1.87
+     },
+     {
+      "w": "DriveDE",
+      "start": 2.706,
+      "end": 3.289
+     },
+     {
+      "w": "bereitet",
+      "start": 3.301,
+      "end": 3.701
+     },
+     {
+      "w": "dich",
+      "start": 3.714,
+      "end": 3.908
+     },
+     {
+      "w": "auf",
+      "start": 3.92,
+      "end": 4.078
+     },
+     {
+      "w": "deutsche",
+      "start": 4.09,
+      "end": 4.43
+     },
+     {
+      "w": "Prüfungssituationen",
+      "start": 4.442,
+      "end": 5.57
+     },
+     {
+      "w": "vor.",
+      "start": 5.583,
+      "end": 6.007
+     },
+     {
+      "w": "Sieben",
+      "start": 6.845,
+      "end": 7.233
+     },
+     {
+      "w": "Tage",
+      "start": 7.245,
+      "end": 7.585
+     },
+     {
+      "w": "kostenlos,",
+      "start": 7.597,
+      "end": 8.252
+     },
+     {
+      "w": "ohne",
+      "start": 8.483,
+      "end": 8.701
+     },
+     {
+      "w": "Konto.",
+      "start": 8.714,
+      "end": 9.187
+     },
+     {
+      "w": "drivede",
+      "start": 10.024,
+      "end": 10.485
+     },
+     {
+      "w": "punkt",
+      "start": 10.498,
+      "end": 10.825
+     },
+     {
+      "w": "app",
+      "start": 10.837,
+      "end": 11.092
+     }
+    ]
+   }
+  ]
+ }
+}

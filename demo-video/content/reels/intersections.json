@@ -1,0 +1,245 @@
+{
+ "title": "Where learners slip up",
+ "en": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Most exam mistakes don't happen on the Autobahn. They happen at intersections.",
+    "headline": "Where learners slip",
+    "keyword": "intersections",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "versus",
+     "src": "TÜV-Verband",
+     "a": {
+      "label": "Autobahn",
+      "title": "Fewer mistakes",
+      "tone": "blue"
+     },
+     "b": {
+      "label": "Intersections",
+      "title": "Many mistakes",
+      "tone": "red"
+     }
+    }
+   },
+   {
+    "id": "slips",
+    "text": "Typical slips: no shoulder check, no look to the right, too fast into the junction, rolling through a stop sign.",
+    "headline": "Typical slips",
+    "keyword": "shoulder",
+    "palette": "red",
+    "stepLabel": true,
+    "block": {
+     "type": "checklist",
+     "variant": "cross",
+     "items": [
+      {
+       "t": "No shoulder check",
+       "word": "shoulder"
+      },
+      {
+       "t": "No look right",
+       "word": "right"
+      },
+      {
+       "t": "Too fast",
+       "word": "fast"
+      },
+      {
+       "t": "Rolled through stop",
+       "word": "rolling"
+      }
+     ]
+    }
+   },
+   {
+    "id": "routine",
+    "text": "Before every junction: slow down, look right, look left, check your mirrors.",
+    "headline": "Every junction",
+    "keyword": "every",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "numbered",
+     "tag": "BEFORE EVERY JUNCTION",
+     "title": "Junction routine",
+     "steps": [
+      {
+       "t": "Slow down",
+       "word": "slow"
+      },
+      {
+       "t": "Look right",
+       "word": "right"
+      },
+      {
+       "t": "Look left",
+       "word": "left"
+      },
+      {
+       "t": "Check mirrors",
+       "word": "mirrors"
+      }
+     ]
+    }
+   },
+   {
+    "id": "turning",
+    "text": "Turning? Shoulder check, every single time. Cyclists come from behind.",
+    "headline": "Turning",
+    "keyword": "shoulder",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "beforeAfter",
+     "a": {
+      "label": "BEFORE TURNING",
+      "title": "Mirror + shoulder check"
+     },
+     "b": {
+      "label": "WHY",
+      "title": "Cyclists come from behind"
+     },
+     "note": "Cyclist on your right",
+     "noteIcon": "⚠",
+     "noteTone": "red"
+    }
+   },
+   {
+    "id": "cta",
+    "text": "Practise it step by step. Seven days free, no account needed. drivede dot app",
+    "headline": "drivede.app",
+    "keyword": "free",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "cta",
+     "pill": "7 days free · no account"
+    }
+   }
+  ]
+ },
+ "de": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Die meisten Prüfungsfehler passieren nicht auf der Autobahn. Sondern an Kreuzungen.",
+    "headline": "Wo es schiefgeht",
+    "keyword": "Kreuzungen",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "versus",
+     "src": "TÜV-Verband",
+     "a": {
+      "label": "Autobahn",
+      "title": "Weniger Fehler",
+      "tone": "blue"
+     },
+     "b": {
+      "label": "Kreuzungen",
+      "title": "Viele Fehler",
+      "tone": "red"
+     }
+    }
+   },
+   {
+    "id": "slips",
+    "text": "Typische Fehler: kein Schulterblick, kein Blick nach rechts, zu schnell in die Kreuzung, über das Stoppschild gerollt.",
+    "headline": "Typische Fehler",
+    "keyword": "Schulterblick",
+    "palette": "red",
+    "stepLabel": true,
+    "block": {
+     "type": "checklist",
+     "variant": "cross",
+     "items": [
+      {
+       "t": "Kein Schulterblick",
+       "word": "schulterblick"
+      },
+      {
+       "t": "Kein Blick nach rechts",
+       "word": "rechts"
+      },
+      {
+       "t": "Zu schnell",
+       "word": "schnell"
+      },
+      {
+       "t": "Stopp nicht gehalten",
+       "word": "gerollt"
+      }
+     ]
+    }
+   },
+   {
+    "id": "routine",
+    "text": "Vor jeder Kreuzung: langsamer werden, rechts schauen, links schauen, Spiegel prüfen.",
+    "headline": "Jede Kreuzung",
+    "keyword": "jeder",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "numbered",
+     "tag": "VOR JEDER KREUZUNG",
+     "title": "Kreuzungs-Routine",
+     "steps": [
+      {
+       "t": "Langsamer werden",
+       "word": "langsamer"
+      },
+      {
+       "t": "Rechts schauen",
+       "word": "rechts"
+      },
+      {
+       "t": "Links schauen",
+       "word": "links"
+      },
+      {
+       "t": "Spiegel prüfen",
+       "word": "spiegel"
+      }
+     ]
+    }
+   },
+   {
+    "id": "turning",
+    "text": "Abbiegen? Schulterblick, jedes Mal. Radfahrer kommen von hinten.",
+    "headline": "Abbiegen",
+    "keyword": "Schulterblick",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "beforeAfter",
+     "a": {
+      "label": "VOR DEM ABBIEGEN",
+      "title": "Spiegel + Schulterblick"
+     },
+     "b": {
+      "label": "WARUM",
+      "title": "Radfahrer kommen von hinten"
+     },
+     "note": "Radfahrer rechts neben dir",
+     "noteIcon": "⚠",
+     "noteTone": "red"
+    }
+   },
+   {
+    "id": "cta",
+    "text": "Übe es Schritt für Schritt. Sieben Tage kostenlos, ohne Konto. drivede punkt app",
+    "headline": "drivede.app",
+    "keyword": "kostenlos",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "cta",
+     "pill": "7 Tage gratis · ohne Konto"
+    }
+   }
+  ]
+ }
+}

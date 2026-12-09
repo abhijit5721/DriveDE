@@ -1,0 +1,730 @@
+{
+ "en": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Most exam mistakes don't happen on the Autobahn. They happen at intersections.",
+    "audio": "vo-reel/intersections/en/hook.mp3",
+    "durationSec": 4.56,
+    "words": [
+     {
+      "w": "Most",
+      "start": 0.1,
+      "end": 0.44
+     },
+     {
+      "w": "exam",
+      "start": 0.452,
+      "end": 0.767
+     },
+     {
+      "w": "mistakes",
+      "start": 0.78,
+      "end": 1.192
+     },
+     {
+      "w": "don't",
+      "start": 1.204,
+      "end": 1.423
+     },
+     {
+      "w": "happen",
+      "start": 1.435,
+      "end": 1.75
+     },
+     {
+      "w": "on",
+      "start": 1.763,
+      "end": 1.835
+     },
+     {
+      "w": "the",
+      "start": 1.848,
+      "end": 1.933
+     },
+     {
+      "w": "Autobahn.",
+      "start": 1.945,
+      "end": 2.491
+     },
+     {
+      "w": "They",
+      "start": 2.841,
+      "end": 3.011
+     },
+     {
+      "w": "happen",
+      "start": 3.023,
+      "end": 3.339
+     },
+     {
+      "w": "at",
+      "start": 3.351,
+      "end": 3.436
+     },
+     {
+      "w": "intersections.",
+      "start": 3.448,
+      "end": 4.213
+     }
+    ]
+   },
+   {
+    "id": "slips",
+    "text": "Typical slips: no shoulder check, no look to the right, too fast into the junction, rolling through a stop sign.",
+    "audio": "vo-reel/intersections/en/slips.mp3",
+    "durationSec": 6.84,
+    "words": [
+     {
+      "w": "Typical",
+      "start": 0.1,
+      "end": 0.537
+     },
+     {
+      "w": "slips:",
+      "start": 0.549,
+      "end": 1.022
+     },
+     {
+      "w": "no",
+      "start": 1.35,
+      "end": 1.459
+     },
+     {
+      "w": "shoulder",
+      "start": 1.471,
+      "end": 1.823
+     },
+     {
+      "w": "check,",
+      "start": 1.835,
+      "end": 2.212
+     },
+     {
+      "w": "no",
+      "start": 2.564,
+      "end": 2.721
+     },
+     {
+      "w": "look",
+      "start": 2.733,
+      "end": 2.879
+     },
+     {
+      "w": "to",
+      "start": 2.891,
+      "end": 2.952
+     },
+     {
+      "w": "the",
+      "start": 2.964,
+      "end": 3.073
+     },
+     {
+      "w": "right,",
+      "start": 3.085,
+      "end": 3.377
+     },
+     {
+      "w": "too",
+      "start": 3.656,
+      "end": 3.862
+     },
+     {
+      "w": "fast",
+      "start": 3.874,
+      "end": 4.226
+     },
+     {
+      "w": "into",
+      "start": 4.238,
+      "end": 4.372
+     },
+     {
+      "w": "the",
+      "start": 4.384,
+      "end": 4.457
+     },
+     {
+      "w": "junction,",
+      "start": 4.469,
+      "end": 4.93
+     },
+     {
+      "w": "rolling",
+      "start": 5.294,
+      "end": 5.598
+     },
+     {
+      "w": "through",
+      "start": 5.61,
+      "end": 5.731
+     },
+     {
+      "w": "a",
+      "start": 5.743,
+      "end": 5.792
+     },
+     {
+      "w": "stop",
+      "start": 5.804,
+      "end": 6.095
+     },
+     {
+      "w": "sign.",
+      "start": 6.107,
+      "end": 6.471
+     }
+    ]
+   },
+   {
+    "id": "routine",
+    "text": "Before every junction: slow down, look right, look left, check your mirrors.",
+    "audio": "vo-reel/intersections/en/routine.mp3",
+    "durationSec": 5.016,
+    "words": [
+     {
+      "w": "Before",
+      "start": 0.1,
+      "end": 0.44
+     },
+     {
+      "w": "every",
+      "start": 0.452,
+      "end": 0.622
+     },
+     {
+      "w": "junction:",
+      "start": 0.634,
+      "end": 1.083
+     },
+     {
+      "w": "slow",
+      "start": 1.423,
+      "end": 1.69
+     },
+     {
+      "w": "down,",
+      "start": 1.702,
+      "end": 2.066
+     },
+     {
+      "w": "look",
+      "start": 2.369,
+      "end": 2.491
+     },
+     {
+      "w": "right,",
+      "start": 2.503,
+      "end": 2.77
+     },
+     {
+      "w": "look",
+      "start": 3.134,
+      "end": 3.255
+     },
+     {
+      "w": "left,",
+      "start": 3.267,
+      "end": 3.559
+     },
+     {
+      "w": "check",
+      "start": 3.874,
+      "end": 4.093
+     },
+     {
+      "w": "your",
+      "start": 4.105,
+      "end": 4.19
+     },
+     {
+      "w": "mirrors.",
+      "start": 4.202,
+      "end": 4.651
+     }
+    ]
+   },
+   {
+    "id": "turning",
+    "text": "Turning? Shoulder check, every single time. Cyclists come from behind.",
+    "audio": "vo-reel/intersections/en/turning.mp3",
+    "durationSec": 4.968,
+    "words": [
+     {
+      "w": "Turning?",
+      "start": 0.1,
+      "end": 0.476
+     },
+     {
+      "w": "Shoulder",
+      "start": 0.827,
+      "end": 1.239
+     },
+     {
+      "w": "check,",
+      "start": 1.251,
+      "end": 1.591
+     },
+     {
+      "w": "every",
+      "start": 1.98,
+      "end": 2.15
+     },
+     {
+      "w": "single",
+      "start": 2.162,
+      "end": 2.453
+     },
+     {
+      "w": "time.",
+      "start": 2.465,
+      "end": 2.781
+     },
+     {
+      "w": "Cyclists",
+      "start": 3.133,
+      "end": 3.739
+     },
+     {
+      "w": "come",
+      "start": 3.751,
+      "end": 3.933
+     },
+     {
+      "w": "from",
+      "start": 3.946,
+      "end": 4.079
+     },
+     {
+      "w": "behind.",
+      "start": 4.091,
+      "end": 4.601
+     }
+    ]
+   },
+   {
+    "id": "cta",
+    "text": "Practise it step by step. Seven days free, no account needed. drivede dot app",
+    "audio": "vo-reel/intersections/en/cta.mp3",
+    "durationSec": 5.544,
+    "words": [
+     {
+      "w": "Practise",
+      "start": 0.1,
+      "end": 0.585
+     },
+     {
+      "w": "it",
+      "start": 0.598,
+      "end": 0.683
+     },
+     {
+      "w": "step",
+      "start": 0.695,
+      "end": 0.986
+     },
+     {
+      "w": "by",
+      "start": 0.998,
+      "end": 1.144
+     },
+     {
+      "w": "step.",
+      "start": 1.156,
+      "end": 1.52
+     },
+     {
+      "w": "Seven",
+      "start": 1.87,
+      "end": 2.21
+     },
+     {
+      "w": "days",
+      "start": 2.222,
+      "end": 2.441
+     },
+     {
+      "w": "free,",
+      "start": 2.453,
+      "end": 2.781
+     },
+     {
+      "w": "no",
+      "start": 3.084,
+      "end": 3.205
+     },
+     {
+      "w": "account",
+      "start": 3.217,
+      "end": 3.497
+     },
+     {
+      "w": "needed.",
+      "start": 3.509,
+      "end": 3.836
+     },
+     {
+      "w": "drivede",
+      "start": 4.188,
+      "end": 4.686
+     },
+     {
+      "w": "dot",
+      "start": 4.698,
+      "end": 4.892
+     },
+     {
+      "w": "app",
+      "start": 4.904,
+      "end": 5.183
+     }
+    ]
+   }
+  ]
+ },
+ "de": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Die meisten Prüfungsfehler passieren nicht auf der Autobahn. Sondern an Kreuzungen.",
+    "audio": "vo-reel/intersections/de/hook.mp3",
+    "durationSec": 5.832,
+    "words": [
+     {
+      "w": "Die",
+      "start": 0.099,
+      "end": 0.208
+     },
+     {
+      "w": "meisten",
+      "start": 0.22,
+      "end": 0.596
+     },
+     {
+      "w": "Prüfungsfehler",
+      "start": 0.608,
+      "end": 1.251
+     },
+     {
+      "w": "passieren",
+      "start": 1.264,
+      "end": 1.761
+     },
+     {
+      "w": "nicht",
+      "start": 1.773,
+      "end": 1.967
+     },
+     {
+      "w": "auf",
+      "start": 1.98,
+      "end": 2.089
+     },
+     {
+      "w": "der",
+      "start": 2.101,
+      "end": 2.247
+     },
+     {
+      "w": "Autobahn.",
+      "start": 2.259,
+      "end": 2.841
+     },
+     {
+      "w": "Sondern",
+      "start": 3.677,
+      "end": 4.138
+     },
+     {
+      "w": "an",
+      "start": 4.151,
+      "end": 4.272
+     },
+     {
+      "w": "Kreuzungen.",
+      "start": 4.284,
+      "end": 4.988
+     }
+    ]
+   },
+   {
+    "id": "slips",
+    "text": "Typische Fehler: kein Schulterblick, kein Blick nach rechts, zu schnell in die Kreuzung, über das Stoppschild gerollt.",
+    "audio": "vo-reel/intersections/de/slips.mp3",
+    "durationSec": 7.2,
+    "words": [
+     {
+      "w": "Typische",
+      "start": 0.099,
+      "end": 0.523
+     },
+     {
+      "w": "Fehler:",
+      "start": 0.535,
+      "end": 0.899
+     },
+     {
+      "w": "kein",
+      "start": 1.118,
+      "end": 1.349
+     },
+     {
+      "w": "Schulterblick,",
+      "start": 1.361,
+      "end": 2.004
+     },
+     {
+      "w": "kein",
+      "start": 2.162,
+      "end": 2.404
+     },
+     {
+      "w": "Blick",
+      "start": 2.417,
+      "end": 2.647
+     },
+     {
+      "w": "nach",
+      "start": 2.659,
+      "end": 2.853
+     },
+     {
+      "w": "rechts,",
+      "start": 2.866,
+      "end": 3.278
+     },
+     {
+      "w": "zu",
+      "start": 3.46,
+      "end": 3.642
+     },
+     {
+      "w": "schnell",
+      "start": 3.654,
+      "end": 3.994
+     },
+     {
+      "w": "in",
+      "start": 4.006,
+      "end": 4.115
+     },
+     {
+      "w": "die",
+      "start": 4.128,
+      "end": 4.237
+     },
+     {
+      "w": "Kreuzung,",
+      "start": 4.249,
+      "end": 4.795
+     },
+     {
+      "w": "über",
+      "start": 4.941,
+      "end": 5.135
+     },
+     {
+      "w": "das",
+      "start": 5.147,
+      "end": 5.305
+     },
+     {
+      "w": "Stoppschild",
+      "start": 5.317,
+      "end": 5.851
+     },
+     {
+      "w": "gerollt.",
+      "start": 5.863,
+      "end": 6.349
+     }
+    ]
+   },
+   {
+    "id": "routine",
+    "text": "Vor jeder Kreuzung: langsamer werden, rechts schauen, links schauen, Spiegel prüfen.",
+    "audio": "vo-reel/intersections/de/routine.mp3",
+    "durationSec": 6.024,
+    "words": [
+     {
+      "w": "Vor",
+      "start": 0.099,
+      "end": 0.341
+     },
+     {
+      "w": "jeder",
+      "start": 0.353,
+      "end": 0.62
+     },
+     {
+      "w": "Kreuzung:",
+      "start": 0.633,
+      "end": 1.154
+     },
+     {
+      "w": "langsamer",
+      "start": 1.324,
+      "end": 1.834
+     },
+     {
+      "w": "werden,",
+      "start": 1.846,
+      "end": 2.259
+     },
+     {
+      "w": "rechts",
+      "start": 2.441,
+      "end": 2.72
+     },
+     {
+      "w": "schauen,",
+      "start": 2.732,
+      "end": 3.157
+     },
+     {
+      "w": "links",
+      "start": 3.278,
+      "end": 3.606
+     },
+     {
+      "w": "schauen,",
+      "start": 3.618,
+      "end": 4.018
+     },
+     {
+      "w": "Spiegel",
+      "start": 4.237,
+      "end": 4.613
+     },
+     {
+      "w": "prüfen.",
+      "start": 4.625,
+      "end": 5.184
+     }
+    ]
+   },
+   {
+    "id": "turning",
+    "text": "Abbiegen? Schulterblick, jedes Mal. Radfahrer kommen von hinten.",
+    "audio": "vo-reel/intersections/de/turning.mp3",
+    "durationSec": 6.576,
+    "words": [
+     {
+      "w": "Abbiegen?",
+      "start": 0.099,
+      "end": 0.766
+     },
+     {
+      "w": "Schulterblick,",
+      "start": 1.602,
+      "end": 2.306
+     },
+     {
+      "w": "jedes",
+      "start": 2.524,
+      "end": 2.876
+     },
+     {
+      "w": "Mal.",
+      "start": 2.888,
+      "end": 3.265
+     },
+     {
+      "w": "Radfahrer",
+      "start": 4.102,
+      "end": 4.709
+     },
+     {
+      "w": "kommen",
+      "start": 4.721,
+      "end": 5.012
+     },
+     {
+      "w": "von",
+      "start": 5.024,
+      "end": 5.206
+     },
+     {
+      "w": "hinten.",
+      "start": 5.218,
+      "end": 5.74
+     }
+    ]
+   },
+   {
+    "id": "cta",
+    "text": "Übe es Schritt für Schritt. Sieben Tage kostenlos, ohne Konto. drivede punkt app",
+    "audio": "vo-reel/intersections/de/cta.mp3",
+    "durationSec": 7.32,
+    "words": [
+     {
+      "w": "Übe",
+      "start": 0.099,
+      "end": 0.341
+     },
+     {
+      "w": "es",
+      "start": 0.353,
+      "end": 0.487
+     },
+     {
+      "w": "Schritt",
+      "start": 0.499,
+      "end": 0.778
+     },
+     {
+      "w": "für",
+      "start": 0.79,
+      "end": 0.936
+     },
+     {
+      "w": "Schritt.",
+      "start": 0.948,
+      "end": 1.385
+     },
+     {
+      "w": "Sieben",
+      "start": 2.221,
+      "end": 2.609
+     },
+     {
+      "w": "Tage",
+      "start": 2.621,
+      "end": 2.961
+     },
+     {
+      "w": "kostenlos,",
+      "start": 2.973,
+      "end": 3.629
+     },
+     {
+      "w": "ohne",
+      "start": 3.859,
+      "end": 4.078
+     },
+     {
+      "w": "Konto.",
+      "start": 4.09,
+      "end": 4.563
+     },
+     {
+      "w": "drivede",
+      "start": 5.401,
+      "end": 5.862
+     },
+     {
+      "w": "punkt",
+      "start": 5.874,
+      "end": 6.201
+     },
+     {
+      "w": "app",
+      "start": 6.214,
+      "end": 6.468
+     }
+    ]
+   }
+  ]
+ }
+}

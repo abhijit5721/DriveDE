@@ -1,0 +1,297 @@
+{
+ "title": "What happens in the practical exam",
+ "en": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Your practical exam takes at least 55 minutes. Here's what happens.",
+    "headline": "Exam day, explained",
+    "keyword": "55",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "stats",
+     "items": [
+      {
+       "big": "55 min",
+       "label": "exam in total",
+       "src": "Anlage 7 FeV"
+      },
+      {
+       "big": "30+ min",
+       "label": "pure driving"
+      },
+      {
+       "big": "3",
+       "label": "basic manoeuvres"
+      }
+     ]
+    }
+   },
+   {
+    "id": "safety",
+    "text": "First a short safety check: lights, tyres, brakes. Then set your seat and mirrors.",
+    "headline": "Before you drive",
+    "keyword": "safety",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "checklist",
+     "items": [
+      {
+       "t": "Lights",
+       "word": "lights"
+      },
+      {
+       "t": "Tyres",
+       "word": "tyres"
+      },
+      {
+       "t": "Brakes",
+       "word": "brakes"
+      },
+      {
+       "t": "Seat and mirrors",
+       "word": "seat"
+      }
+     ]
+    }
+   },
+   {
+    "id": "drive",
+    "text": "At least 30 minutes of driving: in town, on country roads, ideally the Autobahn. Your examiner and your instructor ride along.",
+    "headline": "The drive",
+    "keyword": "examiner",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "timeline",
+     "title": "At least 30 min",
+     "steps": [
+      {
+       "t": "Town",
+       "word": "town"
+      },
+      {
+       "t": "Country road",
+       "word": "country"
+      },
+      {
+       "t": "Autobahn",
+       "d": "if possible",
+       "word": "autobahn"
+      }
+     ]
+    }
+   },
+   {
+    "id": "manoeuvres",
+    "text": "Three basic manoeuvres: one reversing task, and two more, like parking or an emergency stop.",
+    "headline": "3 manoeuvres",
+    "keyword": "three",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "numbered",
+     "tag": "IN THE EXAM",
+     "title": "Basic manoeuvres",
+     "steps": [
+      {
+       "t": "Reversing task",
+       "word": "reversing"
+      },
+      {
+       "t": "Parking",
+       "word": "parking"
+      },
+      {
+       "t": "Emergency stop",
+       "word": "emergency"
+      }
+     ]
+    }
+   },
+   {
+    "id": "passed",
+    "text": "Passed? Your examiner usually hands you the licence right away.",
+    "headline": "Passed!",
+    "keyword": "licence",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "versus",
+     "sep": "→",
+     "a": {
+      "label": "After the exam",
+      "title": "Passed?"
+     },
+     "b": {
+      "label": "Usually right away",
+      "title": "Licence in your hand",
+      "tone": "green",
+      "mark": "tick"
+     }
+    }
+   },
+   {
+    "id": "cta",
+    "text": "Practise it step by step. Seven days free, no account needed. drivede dot app",
+    "headline": "drivede.app",
+    "keyword": "free",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "cta",
+     "pill": "7 days free · no account"
+    }
+   }
+  ]
+ },
+ "de": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Deine praktische Prüfung dauert mindestens 55 Minuten. So läuft sie ab.",
+    "headline": "Prüfungstag erklärt",
+    "keyword": "55",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "stats",
+     "items": [
+      {
+       "big": "55 min",
+       "label": "Prüfung gesamt",
+       "src": "Anlage 7 FeV"
+      },
+      {
+       "big": "30+ min",
+       "label": "reine Fahrzeit"
+      },
+      {
+       "big": "3",
+       "label": "Grundfahraufgaben"
+      }
+     ]
+    }
+   },
+   {
+    "id": "safety",
+    "text": "Zuerst eine kurze Sicherheitskontrolle: Licht, Reifen, Bremsen. Dann Sitz und Spiegel einstellen.",
+    "headline": "Vor dem Losfahren",
+    "keyword": "Sicherheitskontrolle",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "checklist",
+     "items": [
+      {
+       "t": "Licht",
+       "word": "licht"
+      },
+      {
+       "t": "Reifen",
+       "word": "reifen"
+      },
+      {
+       "t": "Bremsen",
+       "word": "bremsen"
+      },
+      {
+       "t": "Sitz und Spiegel",
+       "word": "sitz"
+      }
+     ]
+    }
+   },
+   {
+    "id": "drive",
+    "text": "Mindestens 30 Minuten Fahrt: in der Stadt, über Land, möglichst auf der Autobahn. Prüfer und Fahrlehrer fahren mit.",
+    "headline": "Die Fahrt",
+    "keyword": "Prüfer",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "timeline",
+     "title": "Mindestens 30 Min.",
+     "steps": [
+      {
+       "t": "Stadt",
+       "word": "stadt"
+      },
+      {
+       "t": "Landstraße",
+       "word": "land"
+      },
+      {
+       "t": "Autobahn",
+       "d": "wenn möglich",
+       "word": "autobahn"
+      }
+     ]
+    }
+   },
+   {
+    "id": "manoeuvres",
+    "text": "Drei Grundfahraufgaben: eine beim Rückwärtsfahren und zwei weitere, zum Beispiel Einparken oder Gefahrbremsung.",
+    "headline": "3 Grundfahraufgaben",
+    "keyword": "Drei",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "numbered",
+     "tag": "IN DER PRÜFUNG",
+     "title": "Grundfahraufgaben",
+     "steps": [
+      {
+       "t": "Rückwärtsfahren",
+       "word": "rückwärtsfahren"
+      },
+      {
+       "t": "Einparken",
+       "word": "einparken"
+      },
+      {
+       "t": "Gefahrbremsung",
+       "word": "gefahrbremsung"
+      }
+     ]
+    }
+   },
+   {
+    "id": "passed",
+    "text": "Bestanden? Der Prüfer gibt dir den Führerschein meist direkt mit.",
+    "headline": "Bestanden!",
+    "keyword": "Führerschein",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "versus",
+     "sep": "→",
+     "a": {
+      "label": "Nach der Prüfung",
+      "title": "Bestanden?"
+     },
+     "b": {
+      "label": "Meist direkt",
+      "title": "Führerschein in der Hand",
+      "tone": "green",
+      "mark": "tick"
+     }
+    }
+   },
+   {
+    "id": "cta",
+    "text": "Übe es Schritt für Schritt. Sieben Tage kostenlos, ohne Konto. drivede punkt app",
+    "headline": "drivede.app",
+    "keyword": "kostenlos",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "cta",
+     "pill": "7 Tage gratis · ohne Konto"
+    }
+   }
+  ]
+ }
+}

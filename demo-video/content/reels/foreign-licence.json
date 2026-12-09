@@ -1,0 +1,227 @@
+{
+ "title": "Foreign licence in Germany",
+ "en": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Moved to Germany? Your foreign licence is only valid for six months.",
+    "headline": "6 months",
+    "keyword": "six",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "stats",
+     "items": [
+      {
+       "big": "6 months",
+       "label": "valid after you move here",
+       "src": "ADAC"
+      }
+     ]
+    }
+   },
+   {
+    "id": "eu",
+    "text": "EU licence? You can keep it. From outside the EU? You need to convert it.",
+    "headline": "EU or not?",
+    "keyword": "convert",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "versus",
+     "a": {
+      "label": "EU licence",
+      "title": "Keep it",
+      "tone": "green",
+      "mark": "tick"
+     },
+     "b": {
+      "label": "Non-EU",
+      "title": "Convert it",
+      "tone": "blue"
+     }
+    }
+   },
+   {
+    "id": "anlage",
+    "text": "Check Anlage 11. Some countries convert without an exam, some need theory, others need both exams.",
+    "headline": "Anlage 11",
+    "keyword": "Anlage",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "numbered",
+     "tag": "ANLAGE 11",
+     "title": "Depends on your country",
+     "steps": [
+      {
+       "t": "No exam",
+       "word": "exam"
+      },
+      {
+       "t": "Theory only",
+       "word": "theory"
+      },
+      {
+       "t": "Theory + practical",
+       "word": "both"
+      }
+     ]
+    }
+   },
+   {
+    "id": "docs",
+    "text": "Usually needed: a biometric photo, your ID, your licence, often a translation. Ask your local office.",
+    "headline": "Documents",
+    "keyword": "office",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "checklist",
+     "items": [
+      {
+       "t": "Biometric photo",
+       "word": "biometric"
+      },
+      {
+       "t": "ID",
+       "word": "id"
+      },
+      {
+       "t": "Your licence",
+       "word": "licence"
+      },
+      {
+       "t": "Translation",
+       "word": "translation"
+      }
+     ]
+    }
+   },
+   {
+    "id": "cta",
+    "text": "Need the practical exam? DriveDE prepares you for German exam situations. Seven days free, no account needed. drivede dot app",
+    "headline": "drivede.app",
+    "keyword": "practical",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "cta",
+     "pill": "7 days free · no account"
+    }
+   }
+  ]
+ },
+ "de": {
+  "scenes": [
+   {
+    "id": "hook",
+    "text": "Nach Deutschland gezogen? Dein ausländischer Führerschein gilt nur sechs Monate.",
+    "headline": "6 Monate",
+    "keyword": "sechs",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "stats",
+     "items": [
+      {
+       "big": "6 Monate",
+       "label": "gültig ab Wohnsitz in Deutschland",
+       "src": "ADAC"
+      }
+     ]
+    }
+   },
+   {
+    "id": "eu",
+    "text": "EU-Führerschein? Den behältst du. Von außerhalb der EU? Dann musst du ihn umschreiben.",
+    "headline": "EU oder nicht?",
+    "keyword": "umschreiben",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "versus",
+     "a": {
+      "label": "EU-Führerschein",
+      "title": "Behalten",
+      "tone": "green",
+      "mark": "tick"
+     },
+     "b": {
+      "label": "Nicht-EU",
+      "title": "Umschreiben",
+      "tone": "blue"
+     }
+    }
+   },
+   {
+    "id": "anlage",
+    "text": "Prüf die Anlage 11. Manche Länder brauchen keine Prüfung, manche nur Theorie, andere beide Prüfungen.",
+    "headline": "Anlage 11",
+    "keyword": "Anlage",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "numbered",
+     "tag": "ANLAGE 11",
+     "title": "Hängt vom Land ab",
+     "steps": [
+      {
+       "t": "Keine Prüfung",
+       "word": "prüfung"
+      },
+      {
+       "t": "Nur Theorie",
+       "word": "theorie"
+      },
+      {
+       "t": "Theorie + Praxis",
+       "word": "beide"
+      }
+     ]
+    }
+   },
+   {
+    "id": "docs",
+    "text": "Meist brauchst du: biometrisches Foto, Ausweis, deinen Führerschein, oft eine Übersetzung. Frag deine Führerscheinstelle.",
+    "headline": "Unterlagen",
+    "keyword": "Führerscheinstelle",
+    "palette": "blue",
+    "stepLabel": true,
+    "block": {
+     "type": "checklist",
+     "items": [
+      {
+       "t": "Biometrisches Foto",
+       "word": "biometrisches"
+      },
+      {
+       "t": "Ausweis",
+       "word": "ausweis"
+      },
+      {
+       "t": "Dein Führerschein",
+       "word": "führerschein"
+      },
+      {
+       "t": "Übersetzung",
+       "word": "übersetzung"
+      }
+     ]
+    }
+   },
+   {
+    "id": "cta",
+    "text": "Musst du in die Praxisprüfung? DriveDE bereitet dich auf deutsche Prüfungssituationen vor. Sieben Tage kostenlos, ohne Konto. drivede punkt app",
+    "headline": "drivede.app",
+    "keyword": "Praxisprüfung",
+    "palette": "blue",
+    "stepLabel": false,
+    "block": {
+     "type": "cta",
+     "pill": "7 Tage gratis · ohne Konto"
+    }
+   }
+  ]
+ }
+}
