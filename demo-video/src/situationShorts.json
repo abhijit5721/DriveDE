@@ -314,5 +314,637 @@
    "totalFrames": 1423,
    "fps": 30
   }
+ },
+ "bahnuebergang": {
+  "de": {
+   "title": "Bahnübergang mit Andreaskreuz und Blinklicht",
+   "situation": "Landstraße. Vor dir ein Bahnübergang mit Andreaskreuz, Halbschranken und Lichtzeichen. Gerade beginnt das rote Licht zu blinken, die Schranken sind noch oben. Hinter dir fährt ein Auto.",
+   "examinerDe": "Fahren Sie bitte weiter geradeaus.",
+   "examinerEn": "Please continue straight ahead.",
+   "points": [
+    {
+     "label": "Mit mäßiger Geschwindigkeit und bremsbereit heranfahren",
+     "severe": false
+    },
+    {
+     "label": "Rotes Blinklicht heißt: Halt, ein Zug kommt",
+     "severe": true
+    },
+    {
+     "label": "Vor dem Andreaskreuz oder der Haltlinie anhalten, nicht auf den Gleisen",
+     "severe": true
+    },
+    {
+     "label": "Der Zug hat immer Vorrang",
+     "severe": false
+    }
+   ],
+   "severe": {
+    "text": "Schnell noch rüberfahren, die Schranken sind ja noch oben",
+    "why": "Rotes Blinklicht bedeutet Halt, unabhängig von der Schranke. Der Zug ist schon unterwegs."
+   },
+   "law": "§ 19 StVO",
+   "segments": {
+    "hook": {
+     "from": 9,
+     "frames": 153,
+     "text": "Bahnübergang mit Andreaskreuz und Blinklicht. Was der Prüfer sehen will."
+    },
+    "situation": {
+     "from": 176,
+     "frames": 359,
+     "text": "Landstraße. Vor dir ein Bahnübergang mit Andreaskreuz, Halbschranken und Lichtzeichen. Gerade beginnt das rote Licht zu blinken, die Schranken sind noch oben. Hinter dir fährt ein Auto."
+    },
+    "examiner": {
+     "from": 548,
+     "frames": 74,
+     "text": "Fahren Sie bitte weiter geradeaus."
+    },
+    "p1": {
+     "from": 636,
+     "frames": 107,
+     "text": "Mit mäßiger Geschwindigkeit und bremsbereit heranfahren"
+    },
+    "p2": {
+     "from": 756,
+     "frames": 102,
+     "text": "Rotes Blinklicht heißt: Halt, ein Zug kommt"
+    },
+    "p3": {
+     "from": 871,
+     "frames": 132,
+     "text": "Vor dem Andreaskreuz oder der Haltlinie anhalten, nicht auf den Gleisen"
+    },
+    "p4": {
+     "from": 1017,
+     "frames": 63,
+     "text": "Der Zug hat immer Vorrang"
+    },
+    "severe": {
+     "from": 1093,
+     "frames": 302,
+     "text": "Schwerer Fehler: Schnell noch rüberfahren, die Schranken sind ja noch oben. Rotes Blinklicht bedeutet Halt, unabhängig von der Schranke. Der Zug ist schon unterwegs."
+    },
+    "cta": {
+     "from": 1409,
+     "frames": 148,
+     "text": "Alle zwanzig Situationen, kostenlos, ohne Konto: drive dee ee punkt app."
+    }
+   },
+   "totalFrames": 1648,
+   "fps": 30
+  },
+  "en": {
+   "title": "Level crossing with Saint Andrew's cross and flashing light",
+   "situation": "Country road. Ahead is a level crossing with a Saint Andrew's cross, half barriers and light signals. The red light has just started flashing, the barriers are still up. A car is driving behind you.",
+   "examinerDe": "Fahren Sie bitte weiter geradeaus.",
+   "examinerEn": "Please continue straight ahead.",
+   "points": [
+    {
+     "label": "Approach at moderate speed, ready to brake",
+     "severe": false
+    },
+    {
+     "label": "Flashing red means: stop, a train is coming",
+     "severe": true
+    },
+    {
+     "label": "Stop before the cross or the stop line, not on the tracks",
+     "severe": true
+    },
+    {
+     "label": "The train always has priority",
+     "severe": false
+    }
+   ],
+   "severe": {
+    "text": "Quickly cross, the barriers are still up",
+    "why": "Flashing red means stop, regardless of the barrier. The train is already on its way."
+   },
+   "law": "§ 19 StVO",
+   "segments": {
+    "hook": {
+     "from": 9,
+     "frames": 162,
+     "text": "Level crossing with Saint Andrew's cross and flashing light. What the examiner wants to see."
+    },
+    "situation": {
+     "from": 185,
+     "frames": 356,
+     "text": "Country road. Ahead is a level crossing with a Saint Andrew's cross, half barriers and light signals. The red light has just started flashing, the barriers are still up. A car is driving behind you."
+    },
+    "examiner": {
+     "from": 554,
+     "frames": 83,
+     "text": "Fahren Sie bitte weiter geradeaus."
+    },
+    "p1": {
+     "from": 650,
+     "frames": 86,
+     "text": "Approach at moderate speed, ready to brake"
+    },
+    "p2": {
+     "from": 749,
+     "frames": 99,
+     "text": "Flashing red means: stop, a train is coming"
+    },
+    "p3": {
+     "from": 862,
+     "frames": 109,
+     "text": "Stop before the cross or the stop line, not on the tracks"
+    },
+    "p4": {
+     "from": 984,
+     "frames": 66,
+     "text": "The train always has priority"
+    },
+    "severe": {
+     "from": 1063,
+     "frames": 269,
+     "text": "Severe mistake: Quickly cross, the barriers are still up. Flashing red means stop, regardless of the barrier. The train is already on its way."
+    },
+    "cta": {
+     "from": 1346,
+     "frames": 143,
+     "text": "All twenty situations, free, no account: drive dee ee dot app."
+    }
+   },
+   "totalFrames": 1581,
+   "fps": 30
+  }
+ },
+ "strassenbahnhaltestelle": {
+  "de": {
+   "title": "Straßenbahn an der Haltestelle ohne Insel",
+   "situation": "Stadtstraße. Die Gleise liegen in der Fahrbahnmitte. Vor dir hält eine Straßenbahn an einer Haltestelle ohne Haltestelleninsel. Fahrgäste steigen aus und gehen über deinen Fahrstreifen zum Gehweg.",
+   "examinerDe": "Fahren Sie bitte weiter geradeaus.",
+   "examinerEn": "Please continue straight ahead.",
+   "points": [
+    {
+     "label": "Haltende Bahn ohne Insel erkennen: Fahrgäste kommen über die Fahrbahn",
+     "severe": false
+    },
+    {
+     "label": "Nur mit Schrittgeschwindigkeit rechts vorbeifahren",
+     "severe": true
+    },
+    {
+     "label": "So viel Abstand, dass niemand gefährdet wird",
+     "severe": false
+    },
+    {
+     "label": "Ein- und aussteigende Fahrgäste nicht behindern oder gefährden, wenn nötig warten",
+     "severe": true
+    }
+   ],
+   "severe": {
+    "text": "Mit 30 km/h vorbeifahren, solange gerade niemand auf der Straße ist",
+    "why": "Solange Fahrgäste ein- oder aussteigen, gilt Schrittgeschwindigkeit, und ohne Insel treten sie direkt auf deine Fahrbahn."
+   },
+   "law": "§ 20 Abs. 1 StVO",
+   "segments": {
+    "hook": {
+     "from": 9,
+     "frames": 146,
+     "text": "Straßenbahn an der Haltestelle ohne Insel. Was der Prüfer sehen will."
+    },
+    "situation": {
+     "from": 169,
+     "frames": 366,
+     "text": "Stadtstraße. Die Gleise liegen in der Fahrbahnmitte. Vor dir hält eine Straßenbahn an einer Haltestelle ohne Haltestelleninsel. Fahrgäste steigen aus und gehen über deinen Fahrstreifen zum Gehweg."
+    },
+    "examiner": {
+     "from": 549,
+     "frames": 74,
+     "text": "Fahren Sie bitte weiter geradeaus."
+    },
+    "p1": {
+     "from": 636,
+     "frames": 125,
+     "text": "Haltende Bahn ohne Insel erkennen: Fahrgäste kommen über die Fahrbahn"
+    },
+    "p2": {
+     "from": 775,
+     "frames": 92,
+     "text": "Nur mit Schrittgeschwindigkeit rechts vorbeifahren"
+    },
+    "p3": {
+     "from": 881,
+     "frames": 97,
+     "text": "So viel Abstand, dass niemand gefährdet wird"
+    },
+    "p4": {
+     "from": 991,
+     "frames": 142,
+     "text": "Ein- und aussteigende Fahrgäste nicht behindern oder gefährden, wenn nötig warten"
+    },
+    "severe": {
+     "from": 1147,
+     "frames": 375,
+     "text": "Schwerer Fehler: Mit 30 km/h vorbeifahren, solange gerade niemand auf der Straße ist. Solange Fahrgäste ein- oder aussteigen, gilt Schrittgeschwindigkeit, und ohne Insel treten sie direkt auf deine Fahrbahn."
+    },
+    "cta": {
+     "from": 1535,
+     "frames": 148,
+     "text": "Alle zwanzig Situationen, kostenlos, ohne Konto: drive dee ee punkt app."
+    }
+   },
+   "totalFrames": 1774,
+   "fps": 30
+  },
+  "en": {
+   "title": "Tram at a stop without an island",
+   "situation": "City road. The tram tracks run in the middle of the road. Ahead, a tram has stopped at a stop without a platform island. Passengers get off and walk across your lane to the pavement.",
+   "examinerDe": "Fahren Sie bitte weiter geradeaus.",
+   "examinerEn": "Please continue straight ahead.",
+   "points": [
+    {
+     "label": "Notice the stopped tram without an island: passengers cross the road",
+     "severe": false
+    },
+    {
+     "label": "Pass on the right only at walking speed",
+     "severe": true
+    },
+    {
+     "label": "Enough distance that nobody is endangered",
+     "severe": false
+    },
+    {
+     "label": "Do not hinder or endanger passengers getting on or off, wait if necessary",
+     "severe": true
+    }
+   ],
+   "severe": {
+    "text": "Pass at 30 km/h while nobody is in the road",
+    "why": "While passengers are getting on or off, walking speed applies, and without an island they step straight onto your lane."
+   },
+   "law": "§ 20 (1) StVO",
+   "segments": {
+    "hook": {
+     "from": 9,
+     "frames": 118,
+     "text": "Tram at a stop without an island. What the examiner wants to see."
+    },
+    "situation": {
+     "from": 141,
+     "frames": 320,
+     "text": "City road. The tram tracks run in the middle of the road. Ahead, a tram has stopped at a stop without a platform island. Passengers get off and walk across your lane to the pavement."
+    },
+    "examiner": {
+     "from": 474,
+     "frames": 83,
+     "text": "Fahren Sie bitte weiter geradeaus."
+    },
+    "p1": {
+     "from": 570,
+     "frames": 123,
+     "text": "Notice the stopped tram without an island: passengers cross the road"
+    },
+    "p2": {
+     "from": 707,
+     "frames": 73,
+     "text": "Pass on the right only at walking speed"
+    },
+    "p3": {
+     "from": 793,
+     "frames": 78,
+     "text": "Enough distance that nobody is endangered"
+    },
+    "p4": {
+     "from": 884,
+     "frames": 138,
+     "text": "Do not hinder or endanger passengers getting on or off, wait if necessary"
+    },
+    "severe": {
+     "from": 1036,
+     "frames": 329,
+     "text": "Severe mistake: Pass at 30 km/h while nobody is in the road. While passengers are getting on or off, walking speed applies, and without an island they step straight onto your lane."
+    },
+    "cta": {
+     "from": 1378,
+     "frames": 143,
+     "text": "All twenty situations, free, no account: drive dee ee dot app."
+    }
+   },
+   "totalFrames": 1613,
+   "fps": 30
+  }
+ },
+ "radfahrer-ueberholen": {
+  "de": {
+   "title": "Radfahrer überholen",
+   "situation": "Landstraße, Tempo 100. Vor dir fährt ein Radfahrer mit etwa 20 km/h am rechten Rand. Die Straße ist schmal, in der Ferne kommt dir ein Auto entgegen.",
+   "examinerDe": "Fahren Sie bitte weiter geradeaus. Wenn es die Verkehrslage zulässt, dürfen Sie überholen.",
+   "examinerEn": "Please continue straight ahead. If the traffic situation allows it, you may overtake.",
+   "points": [
+    {
+     "label": "Außerorts mindestens 2 m Seitenabstand (innerorts 1,5 m)",
+     "severe": true
+    },
+    {
+     "label": "Nur überholen, wenn der Gegenverkehr es zulässt und die Strecke übersichtlich ist",
+     "severe": true
+    },
+    {
+     "label": "Sonst hinter dem Radfahrer bleiben und warten",
+     "severe": false
+    },
+    {
+     "label": "Dahinter genug Abstand halten und mit Schlenkern rechnen",
+     "severe": false
+    }
+   ],
+   "severe": {
+    "text": "Mit einem Meter Abstand in der eigenen Spur vorbeifahren",
+    "why": "Außerorts sind mindestens 2 m Seitenabstand vorgeschrieben. Das geht auf einer schmalen Straße nur über die Gegenfahrbahn."
+   },
+   "law": "§ 5 Abs. 4 StVO",
+   "segments": {
+    "hook": {
+     "from": 9,
+     "frames": 117,
+     "text": "Radfahrer überholen. Was der Prüfer sehen will."
+    },
+    "situation": {
+     "from": 139,
+     "frames": 326,
+     "text": "Landstraße, Tempo 100. Vor dir fährt ein Radfahrer mit etwa 20 km/h am rechten Rand. Die Straße ist schmal, in der Ferne kommt dir ein Auto entgegen."
+    },
+    "examiner": {
+     "from": 479,
+     "frames": 179,
+     "text": "Fahren Sie bitte weiter geradeaus. Wenn es die Verkehrslage zulässt, dürfen Sie überholen."
+    },
+    "p1": {
+     "from": 671,
+     "frames": 131,
+     "text": "Außerorts mindestens 2 m Seitenabstand (innerorts 1,5 m)"
+    },
+    "p2": {
+     "from": 815,
+     "frames": 138,
+     "text": "Nur überholen, wenn der Gegenverkehr es zulässt und die Strecke übersichtlich ist"
+    },
+    "p3": {
+     "from": 967,
+     "frames": 91,
+     "text": "Sonst hinter dem Radfahrer bleiben und warten"
+    },
+    "p4": {
+     "from": 1072,
+     "frames": 107,
+     "text": "Dahinter genug Abstand halten und mit Schlenkern rechnen"
+    },
+    "severe": {
+     "from": 1192,
+     "frames": 343,
+     "text": "Schwerer Fehler: Mit einem Meter Abstand in der eigenen Spur vorbeifahren. Außerorts sind mindestens 2 m Seitenabstand vorgeschrieben. Das geht auf einer schmalen Straße nur über die Gegenfahrbahn."
+    },
+    "cta": {
+     "from": 1548,
+     "frames": 148,
+     "text": "Alle zwanzig Situationen, kostenlos, ohne Konto: drive dee ee punkt app."
+    }
+   },
+   "totalFrames": 1787,
+   "fps": 30
+  },
+  "en": {
+   "title": "Overtaking a cyclist",
+   "situation": "Country road, 100 km/h limit. A cyclist is riding at about 20 km/h on the right edge ahead of you. The road is narrow, and a car is coming towards you in the distance.",
+   "examinerDe": "Fahren Sie bitte weiter geradeaus. Wenn es die Verkehrslage zulässt, dürfen Sie überholen.",
+   "examinerEn": "Please continue straight ahead. If the traffic situation allows it, you may overtake.",
+   "points": [
+    {
+     "label": "Outside town at least 2 m side distance (1.5 m in town)",
+     "severe": true
+    },
+    {
+     "label": "Only overtake when oncoming traffic allows it and the view is clear",
+     "severe": true
+    },
+    {
+     "label": "Otherwise stay behind the cyclist and wait",
+     "severe": false
+    },
+    {
+     "label": "Keep enough distance behind him and expect swerving",
+     "severe": false
+    }
+   ],
+   "severe": {
+    "text": "Pass within your own lane with one metre of distance",
+    "why": "Outside town at least 2 m of side distance is required. On a narrow road that only works by using the oncoming lane."
+   },
+   "law": "§ 5 (4) StVO",
+   "segments": {
+    "hook": {
+     "from": 9,
+     "frames": 111,
+     "text": "Overtaking a cyclist. What the examiner wants to see."
+    },
+    "situation": {
+     "from": 133,
+     "frames": 343,
+     "text": "Country road, 100 km/h limit. A cyclist is riding at about 20 km/h on the right edge ahead of you. The road is narrow, and a car is coming towards you in the distance."
+    },
+    "examiner": {
+     "from": 490,
+     "frames": 201,
+     "text": "Fahren Sie bitte weiter geradeaus. Wenn es die Verkehrslage zulässt, dürfen Sie überholen."
+    },
+    "p1": {
+     "from": 704,
+     "frames": 144,
+     "text": "Outside town at least 2 m side distance (1.5 m in town)"
+    },
+    "p2": {
+     "from": 861,
+     "frames": 119,
+     "text": "Only overtake when oncoming traffic allows it and the view is clear"
+    },
+    "p3": {
+     "from": 994,
+     "frames": 86,
+     "text": "Otherwise stay behind the cyclist and wait"
+    },
+    "p4": {
+     "from": 1094,
+     "frames": 91,
+     "text": "Keep enough distance behind him and expect swerving"
+    },
+    "severe": {
+     "from": 1199,
+     "frames": 326,
+     "text": "Severe mistake: Pass within your own lane with one metre of distance. Outside town at least 2 m of side distance is required. On a narrow road that only works by using the oncoming lane."
+    },
+    "cta": {
+     "from": 1538,
+     "frames": 143,
+     "text": "All twenty situations, free, no account: drive dee ee dot app."
+    }
+   },
+   "totalFrames": 1773,
+   "fps": 30
+  }
+ },
+ "polizist-handzeichen": {
+  "de": {
+   "title": "Handzeichen eines Polizisten",
+   "situation": "Kreuzung, die Ampel ist ausgefallen. Ein Polizist regelt den Verkehr in der Mitte der Kreuzung. Er steht mit der Brust zu dir und hat beide Arme seitlich ausgestreckt. Die Vorfahrtsschilder zeigen, dass du eigentlich Vorfahrt hättest.",
+   "examinerDe": "An der Kreuzung bitte geradeaus.",
+   "examinerEn": "Go straight on at the junction, please.",
+   "points": [
+    {
+     "label": "Zeichen des Polizisten gehen vor Ampeln, Schildern und Vorfahrtsregeln",
+     "severe": true
+    },
+    {
+     "label": "Brust oder Rücken zu dir heißt Halt: anhalten",
+     "severe": true
+    },
+    {
+     "label": "Vor der Kreuzung anhalten, nicht in ihr",
+     "severe": false
+    },
+    {
+     "label": "Seitlich zu dir (Arm in deine Richtung) heißt Frei: fahren",
+     "severe": false
+    }
+   ],
+   "severe": {
+    "text": "Weiterfahren, die Schilder geben dir Vorfahrt",
+    "why": "Zeichen und Weisungen der Polizei gehen allen anderen Regeln vor. Die Brust zu dir ist ein Haltegebot."
+   },
+   "law": "§ 36 StVO",
+   "segments": {
+    "hook": {
+     "from": 9,
+     "frames": 128,
+     "text": "Handzeichen eines Polizisten. Was der Prüfer sehen will."
+    },
+    "situation": {
+     "from": 151,
+     "frames": 413,
+     "text": "Kreuzung, die Ampel ist ausgefallen. Ein Polizist regelt den Verkehr in der Mitte der Kreuzung. Er steht mit der Brust zu dir und hat beide Arme seitlich ausgestreckt. Die Vorfahrtsschilder zeigen, dass du eigentlich Vorfahrt hättest."
+    },
+    "examiner": {
+     "from": 577,
+     "frames": 73,
+     "text": "An der Kreuzung bitte geradeaus."
+    },
+    "p1": {
+     "from": 664,
+     "frames": 130,
+     "text": "Zeichen des Polizisten gehen vor Ampeln, Schildern und Vorfahrtsregeln"
+    },
+    "p2": {
+     "from": 807,
+     "frames": 94,
+     "text": "Brust oder Rücken zu dir heißt Halt: anhalten"
+    },
+    "p3": {
+     "from": 915,
+     "frames": 87,
+     "text": "Vor der Kreuzung anhalten, nicht in ihr"
+    },
+    "p4": {
+     "from": 1015,
+     "frames": 122,
+     "text": "Seitlich zu dir (Arm in deine Richtung) heißt Frei: fahren"
+    },
+    "severe": {
+     "from": 1150,
+     "frames": 310,
+     "text": "Schwerer Fehler: Weiterfahren, die Schilder geben dir Vorfahrt. Zeichen und Weisungen der Polizei gehen allen anderen Regeln vor. Die Brust zu dir ist ein Haltegebot."
+    },
+    "cta": {
+     "from": 1474,
+     "frames": 148,
+     "text": "Alle zwanzig Situationen, kostenlos, ohne Konto: drive dee ee punkt app."
+    }
+   },
+   "totalFrames": 1713,
+   "fps": 30
+  },
+  "en": {
+   "title": "Hand signals from a police officer",
+   "situation": "Junction, the traffic lights have failed. A police officer is directing traffic in the middle of the junction. He is facing you with his chest and has both arms stretched out to the sides. The priority signs would normally give you priority.",
+   "examinerDe": "An der Kreuzung bitte geradeaus.",
+   "examinerEn": "Go straight on at the junction, please.",
+   "points": [
+    {
+     "label": "The officer's signals override lights, signs and right-of-way rules",
+     "severe": true
+    },
+    {
+     "label": "Chest or back towards you means stop: halt",
+     "severe": true
+    },
+    {
+     "label": "Stop before the junction, not inside it",
+     "severe": false
+    },
+    {
+     "label": "Side towards you (arm in your direction) means go: drive",
+     "severe": false
+    }
+   ],
+   "severe": {
+    "text": "Carry on, the signs give you priority",
+    "why": "Police signals and instructions override all other rules. His chest towards you is a stop order."
+   },
+   "law": "§ 36 StVO",
+   "segments": {
+    "hook": {
+     "from": 9,
+     "frames": 124,
+     "text": "Hand signals from a police officer. What the examiner wants to see."
+    },
+    "situation": {
+     "from": 146,
+     "frames": 391,
+     "text": "Junction, the traffic lights have failed. A police officer is directing traffic in the middle of the junction. He is facing you with his chest and has both arms stretched out to the sides. The priority signs would normally give you priority."
+    },
+    "examiner": {
+     "from": 551,
+     "frames": 82,
+     "text": "An der Kreuzung bitte geradeaus."
+    },
+    "p1": {
+     "from": 646,
+     "frames": 132,
+     "text": "The officer's signals override lights, signs and right-of-way rules"
+    },
+    "p2": {
+     "from": 792,
+     "frames": 88,
+     "text": "Chest or back towards you means stop: halt"
+    },
+    "p3": {
+     "from": 893,
+     "frames": 77,
+     "text": "Stop before the junction, not inside it"
+    },
+    "p4": {
+     "from": 984,
+     "frames": 117,
+     "text": "Side towards you (arm in your direction) means go: drive"
+    },
+    "severe": {
+     "from": 1114,
+     "frames": 279,
+     "text": "Severe mistake: Carry on, the signs give you priority. Police signals and instructions override all other rules. His chest towards you is a stop order."
+    },
+    "cta": {
+     "from": 1407,
+     "frames": 143,
+     "text": "All twenty situations, free, no account: drive dee ee dot app."
+    }
+   },
+   "totalFrames": 1641,
+   "fps": 30
+  }
  }
 }

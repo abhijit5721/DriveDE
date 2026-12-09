@@ -15,6 +15,7 @@ import { ShortExaminerEp3, EP3_TOTAL_FRAMES } from './ShortExaminerEp3.tsx';
 import { ShortExaminerEp3Answer, EP3ANS_TOTAL_FRAMES } from './ShortExaminerEp3Answer.tsx';
 import { FPS, TOTAL_FRAMES } from './timings.ts';
 import { Tutorial, tutorialFrames } from './Tutorial.tsx';
+import { ShortWhyDrivede, whyFrames } from './ShortWhyDrivede.tsx';
 
 export const Root: React.FC = () => (
   <>
@@ -164,6 +165,18 @@ export const Root: React.FC = () => (
         fps={FPS}
         width={1920}
         height={1080}
+        defaultProps={{ lang }}
+      />
+    ))}
+    {(['en', 'de'] as const).map((lang) => (
+      <Composition
+        key={`why-${lang}`}
+        id={`why-drivede-${lang}`}
+        component={ShortWhyDrivede}
+        durationInFrames={whyFrames(lang)}
+        fps={FPS}
+        width={1080}
+        height={1920}
         defaultProps={{ lang }}
       />
     ))}
