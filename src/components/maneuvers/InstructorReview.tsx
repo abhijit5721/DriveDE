@@ -200,7 +200,7 @@ function LessonPacket({ lesson, language, xt }: { lesson: Lesson; language: 'de'
 }
 
 export function InstructorReview({ onBack, onOpenPaywall }: InstructorReviewProps) {
-  const { language, licenseType, userProgress, removeMistake, isPremium, isProActive } = useAppStore();
+  const { language, licenseType, userProgress, removeMistake, isProActive } = useAppStore();
   const proActive = isProActive();
   const t = TRANSLATIONS[language];
   const xt = t.instructor;
@@ -230,6 +230,7 @@ export function InstructorReview({ onBack, onOpenPaywall }: InstructorReviewProp
         question,
       }))
     )
+    .filter((item, index, all) => all.findIndex((x) => x.question.id === item.question.id) === index)
     .slice(0, 8);
 
   const selectionLabel = xt.licenseTypes[licenseType as keyof typeof xt.licenseTypes] || licenseType;
@@ -448,7 +449,7 @@ export function InstructorReview({ onBack, onOpenPaywall }: InstructorReviewProp
             onClick={handlePrintReview}
             className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
           >
-            {isPremium ? <Printer className="h-4 w-4" /> : <Lock className="h-4 w-4 text-amber-500" />}
+            {proActive ? <Printer className="h-4 w-4" /> : <Lock className="h-4 w-4 text-amber-500" />}
             <span className="hidden sm:inline">{xt.print}</span>
           </button>
           <button
@@ -456,7 +457,7 @@ export function InstructorReview({ onBack, onOpenPaywall }: InstructorReviewProp
             disabled={isDownloadingPdf}
             className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
           >
-            {isPremium ? <Download className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
+            {proActive ? <Download className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
             <span className="hidden sm:inline">
               {isDownloadingPdf ? xt.generating : xt.downloadPdf}
             </span>

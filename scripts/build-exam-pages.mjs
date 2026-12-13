@@ -84,7 +84,7 @@ const T = {
     section: 'Exam simulation',
     dir: 'exam',
     indexTitle: 'German practical driving test situations explained | DriveDE',
-    indexDesc: '20 German practical driving test situations explained: what the examiner wants to see, the right order, typical mistakes and the StVO rule. Test yourself.',
+    indexDesc: '28 German practical driving test situations explained: what the examiner wants to see, the right order, typical mistakes and the StVO rule. Test yourself.',
     indexH1: 'What the examiner wants to see in each situation',
     indexIntro: 'The German practical test consists of fixed driving tasks. For each situation this page explains what the examiner watches for, the order in which you act and the mistakes candidates make. In the app you tap the steps in the right order or explain in your own words what you would do, and get an instant check.',
     title: (t) => `${t} in the German driving test: what the examiner looks for`,

@@ -166,7 +166,7 @@ ${head}
 <main>${body}</main>
 <footer><div class="inner">
   <span>© ${new Date().getFullYear()} DriveDE · Hamburg, Germany</span>
-  <span><a href="/">Home</a> · <a href="${lang === 'de' ? '/blog/' : '/blog/en/'}">Blog</a> · <a href="/">Impressum &amp; Datenschutz</a></span>
+  <span><a href="/">Home</a> · <a href="${lang === 'de' ? '/blog/' : '/blog/en/'}">Blog</a> · <a href="/?legal=impressum">Impressum</a> · <a href="/?legal=privacy">Datenschutz</a></span>
 </div></footer>
 </body>
 </html>`;

@@ -33,7 +33,7 @@ You cannot go far wrong here. The questions are the same everywhere, so choose b
 | FahrPRAXIS | videos of the spots examiners like to use locally, a practice test per video, technique tests | only through a driving school, price not published | iOS, Android, web | German | no public list of covered test areas |
 | Smart Bestehen | 360-degree videos of your test area, daily challenge, basics | via partner schools, otherwise in-app purchase (60 euros quoted in 2024) | iOS, Android, web | 14 | very small distribution, 9 ratings across both stores |
 | SteerClear | GPS practice routes around the test centre, sensor scoring of your driving, mock test | free tier, purchases from 3.99 to 14.99 euros, weekly pass 7.99 euros | iOS, Android | English (German interface not confirmed) | UK product, few German test centres, no videos, no German exam situations |
-| DriveDE | 20 exam situations explained and checked, your own test protocol on the examiner's scale, manoeuvres, mistake log per lesson | free without an account, Pro passes 9.99 to 29.99 euros one-time | web app on any device | English, German | no videos of your test route, no link to your driving school |
+| DriveDE | 28 exam situations explained and checked, your own test protocol on the examiner's scale, manoeuvres, mistake log per lesson | free without an account, Pro passes 9.99 to 29.99 euros one-time | web app on any device | English, German | no videos of your test route, no link to your driving school |
 
 Sources: [Drivers Cam on the App Store](https://apps.apple.com/de/app/drivers-cam/id934464161), [FahrPRAXIS](https://fahr.app/), [Smart Bestehen](https://www.smartbestehen.de/preise), [SteerClear](https://www.steerclear.io/de), [DriveDE pricing](/pricing.md).
 

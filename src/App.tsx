@@ -237,8 +237,8 @@ export default function App() {
     document.querySelector('meta[name="description"]')?.setAttribute(
       'content',
       isDe
-        ? 'Kostenlose App für die praktische Fahrprüfung: 20 Prüfungssituationen, Rechts vor links, Kreisverkehr, Einparken. Ohne Anmeldung, auch auf Englisch.'
-        : 'Free app for the German practical driving test: 20 exam situations, right of way, roundabouts, parking. Start without an account, in English and German.'
+        ? 'Kostenlose App für die praktische Fahrprüfung: 28 Prüfungssituationen, Rechts vor links, Kreisverkehr, Einparken. Ohne Anmeldung, auch auf Englisch.'
+        : 'Free app for the German practical driving test: 28 exam situations, right of way, roundabouts, parking. Start without an account, in English and German.'
     );
     syncStructuredData(language);
   }, [language]);
