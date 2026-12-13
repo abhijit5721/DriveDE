@@ -135,7 +135,7 @@ export function Maneuvers({ onLessonSelect, onOpenPaywall }: ManeuversProps) {
                   <div className="mb-3">
                     <ManeuverIcon className="h-8 w-8 text-white" aria-hidden="true" />
                   </div>
-                  {maneuver.isPremium && (
+                  {maneuver.isPremium && !proActive && (
                     <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
                       Pro
                     </span>

@@ -139,7 +139,7 @@ export default function ExamSimulation({ onBack, onOpenPaywall, initialScenarioI
           <ChevronLeft className="h-6 w-6" />
         </button>
         <div className="min-w-0">
-          <h2 className="truncate text-lg font-bold">{showInfo ? (de ? 'So bewertet der Prüfer' : 'How the examiner grades') : current ? current.title[language] : 'Prüfungssimulation'}</h2>
+          <h2 className="truncate text-lg font-bold">{showInfo ? (de ? 'So bewertet der Prüfer' : 'How the examiner grades') : current ? current.title[language] : (de ? 'Prüfungssimulation' : 'Exam simulation')}</h2>
           {!current && !showInfo && <p className="text-xs text-blue-100/70">{de ? 'Erkläre, was du tust. Die App prüft deine Antwort.' : 'Explain what you would do. The app checks your answer.'}</p>}
         </div>
       </header>

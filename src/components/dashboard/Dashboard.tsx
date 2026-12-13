@@ -38,7 +38,7 @@ interface DashboardProps {
 let dashboardIntroPlayed = false;
 
 export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimulation, onDirectLessonSelect, onOpenAuth, onOpenReadiness, onOpenHotspots, userLat = 52.52, userLng = 13.405 }: DashboardProps) {
-  const { language, userProgress, licenseType, isPremium, isProActive, isOnTrial, getRemainingTrialDays, authStatus } = useAppStore();
+  const { language, userProgress, licenseType, isProActive, isOnTrial, getRemainingTrialDays, authStatus } = useAppStore();
   const proActive = isProActive();
   const onTrial = isOnTrial();
   const trialDaysLeft = getRemainingTrialDays();
@@ -371,7 +371,7 @@ export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimu
                   {t.dashboard.conversionQuickstart}
                 </h3>
                 <div className="flex items-center gap-2">
-                  {!isPremium && (
+                  {!proActive && (
                     <span className="inline-flex rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-semibold text-white">
                       Pro
                     </span>

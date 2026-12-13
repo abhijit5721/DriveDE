@@ -2353,7 +2353,7 @@ export function Tracker({ onOpenPaywall }: TrackerProps) {
             {[
               { id: 'all', label: language === 'de' ? 'Alle Fehler' : 'All Faults', icon: <AlertTriangle className="h-3 w-3" /> },
               { id: 'auto', label: language === 'de' ? 'Auto-Detektiert' : 'Auto-Detected', icon: <Zap className="h-3 w-3" /> },
-              { id: 'manual', label: language === 'de' ? 'Manuell' : 'Manual Entry', icon: <Pencil className="h-3 w-3" /> }
+              { id: 'manual', label: language === 'de' ? 'Manuelle Fehler' : 'Manual faults', icon: <Pencil className="h-3 w-3" /> }
             ].map(filter => (
               <button
                 key={filter.id}
