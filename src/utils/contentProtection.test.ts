@@ -17,6 +17,8 @@ describe('isBlockedShortcut', () => {
     expect(isBlockedShortcut({ key: 'p' })).toBe(false);
     expect(isBlockedShortcut({ key: 'a', ctrlKey: true })).toBe(false);
     expect(isBlockedShortcut({ key: 'p', ctrlKey: true, altKey: true })).toBe(false);
+    // Ctrl+Shift+P is private-window, not print.
+    expect(isBlockedShortcut({ key: 'P', ctrlKey: true, shiftKey: true })).toBe(false);
   });
 });
 
@@ -28,5 +30,10 @@ describe('isEditableTarget', () => {
     expect(isEditableTarget(input)).toBe(true);
     expect(isEditableTarget(div)).toBe(false);
     expect(isEditableTarget(null)).toBe(false);
+    const editable = document.createElement('div');
+    editable.setAttribute('contenteditable', '');
+    expect(isEditableTarget(editable)).toBe(true);
+    editable.setAttribute('contenteditable', 'false');
+    expect(isEditableTarget(editable)).toBe(false);
   });
 });

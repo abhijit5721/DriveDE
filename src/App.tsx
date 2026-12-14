@@ -842,7 +842,7 @@ export default function App() {
     if (selectedLesson) {
       return (
         <Suspense fallback={<div className="p-8"><Skeleton className="h-64 w-full rounded-2xl" /></div>}>
-          <ProtectedContent>
+          <ProtectedContent language={language}>
             <LessonDetail
               lesson={selectedLesson}
               onBack={handleLessonBack}
@@ -877,13 +877,13 @@ export default function App() {
       case 'curriculum':
         return (
           <Suspense fallback={<div className="p-8"><Skeleton className="h-64 w-full rounded-2xl" /></div>}>
-            <ProtectedContent><Curriculum onLessonSelect={handleLessonSelect} /></ProtectedContent>
+            <ProtectedContent language={language}><Curriculum onLessonSelect={handleLessonSelect} /></ProtectedContent>
           </Suspense>
         );
       case 'maneuvers':
         return (
           <Suspense fallback={<div className="p-8"><Skeleton className="h-64 w-full rounded-2xl" /></div>}>
-            <ProtectedContent>
+            <ProtectedContent language={language}>
               <Maneuvers
                 onLessonSelect={handleLessonSelect}
                 onOpenPaywall={() => setShowPaywall(true)}
@@ -932,7 +932,7 @@ export default function App() {
       case 'review':
         return (
           <Suspense fallback={<div className="p-8"><Skeleton className="h-64 w-full rounded-2xl" /></div>}>
-            <ProtectedContent allowPrint><InstructorReview onBack={() => setActiveTab('maneuvers')} /></ProtectedContent>
+            <ProtectedContent allowPrint language={language}><InstructorReview onBack={() => setActiveTab('maneuvers')} /></ProtectedContent>
           </Suspense>
         );
       default:
@@ -984,7 +984,7 @@ export default function App() {
     if (showExamSimulation) {
       return (
         <Suspense fallback={<div className="min-h-screen bg-slate-900 flex items-center justify-center text-white">Loading...</div>}>
-          <ProtectedContent><ExamSimulation initialScenarioId={examStartId} onBack={() => { setShowExamSimulation(false); setExamStartId(null); }} onOpenPaywall={() => { setShowExamSimulation(false); setExamStartId(null); setShowPaywall(true); }} /></ProtectedContent>
+          <ProtectedContent language={language}><ExamSimulation initialScenarioId={examStartId} onBack={() => { setShowExamSimulation(false); setExamStartId(null); }} onOpenPaywall={() => { setShowExamSimulation(false); setExamStartId(null); setShowPaywall(true); }} /></ProtectedContent>
         </Suspense>
       );
     }

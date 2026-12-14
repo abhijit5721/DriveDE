@@ -10,7 +10,7 @@ import { isBlockedShortcut, isEditableTarget } from '../../utils/contentProtecti
  * `allowPrint` preserves legitimate export (Instructor Review PDF/print).
  * Landing, legal and form screens are not wrapped, so they stay unaffected.
  */
-export function ProtectedContent({ children, allowPrint = false }: { children: ReactNode; allowPrint?: boolean }) {
+export function ProtectedContent({ children, allowPrint = false, language = 'en' }: { children: ReactNode; allowPrint?: boolean; language?: 'de' | 'en' }) {
   const [obscured, setObscured] = useState(() => typeof document !== 'undefined' && document.hidden);
 
   useEffect(() => {
@@ -26,6 +26,11 @@ export function ProtectedContent({ children, allowPrint = false }: { children: R
     window.addEventListener('focus', show);
     window.addEventListener('pagehide', hide);
     window.addEventListener('pageshow', show);
+    // Opening print preview blurs the window; export screens must not print blurred.
+    const onBeforePrint = () => { if (allowPrint) setObscured(false); };
+    const onAfterPrint = () => { if (document.hidden || !document.hasFocus()) hide(); };
+    window.addEventListener('beforeprint', onBeforePrint);
+    window.addEventListener('afterprint', onAfterPrint);
     return () => {
       document.removeEventListener('visibilitychange', onVisibility);
       document.removeEventListener('keydown', onKeyDown, true);
@@ -33,6 +38,8 @@ export function ProtectedContent({ children, allowPrint = false }: { children: R
       window.removeEventListener('focus', show);
       window.removeEventListener('pagehide', hide);
       window.removeEventListener('pageshow', show);
+      window.removeEventListener('beforeprint', onBeforePrint);
+      window.removeEventListener('afterprint', onAfterPrint);
     };
   }, [allowPrint]);
 
@@ -48,12 +55,12 @@ export function ProtectedContent({ children, allowPrint = false }: { children: R
         onContextMenu={guard}
         onDragStart={guard}
       >
-        <div className={obscured ? 'protected-content__blurred' : undefined} aria-hidden={obscured || undefined}>
+        <div className={obscured ? 'protected-content__blurred' : undefined} aria-hidden={obscured || undefined} inert={obscured || undefined}>
           {children}
         </div>
         {obscured && <div className="protected-content__veil" aria-hidden="true" />}
       </div>
-      {!allowPrint && <p className="protected-print-notice">DriveDE content cannot be printed.</p>}
+      {!allowPrint && <p className="protected-print-notice">{language === 'de' ? 'DriveDE-Inhalte können nicht gedruckt werden.' : 'DriveDE content cannot be printed.'}</p>}
     </>
   );
 }

@@ -328,7 +328,7 @@ summary:focus-visible,
 .protected-content input,
 .protected-content textarea,
 .protected-content select,
-.protected-content [contenteditable="true"] {
+.protected-content [contenteditable]:not([contenteditable="false"]) {
   -webkit-user-select: text;
   user-select: text;
 }
@@ -354,6 +354,13 @@ summary:focus-visible,
   }
   .protected-print-notice {
     display: block;
+  }
+  /* Export screens print unblurred even if print preview blurred the window. */
+  .protected-content--allow-print .protected-content__blurred {
+    filter: none;
+  }
+  .protected-content--allow-print .protected-content__veil {
+    display: none;
   }
 }
 

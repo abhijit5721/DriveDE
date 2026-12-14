@@ -23,6 +23,21 @@ describe('ProtectedContent', () => {
     expect(fireEvent.contextMenu(screen.getByLabelText('note'))).toBe(true);
   });
 
+  it('makes obscured content inert and unblurs for print on export screens', () => {
+    render(<ProtectedContent allowPrint><button>Export</button></ProtectedContent>);
+    const btn = screen.getByText('Export');
+    fireEvent.blur(window);
+    expect(btn.parentElement?.className).toContain('protected-content__blurred');
+    expect(btn.parentElement?.hasAttribute('inert')).toBe(true);
+    fireEvent(window, new Event('beforeprint'));
+    expect(btn.parentElement?.className).not.toContain('protected-content__blurred');
+  });
+
+  it('blocks drag start outside form fields', () => {
+    render(<ProtectedContent><p>Secret lesson</p></ProtectedContent>);
+    expect(fireEvent.dragStart(screen.getByText('Secret lesson'))).toBe(false);
+  });
+
   it('blocks Ctrl+P unless allowPrint', () => {
     const { unmount } = render(<ProtectedContent><p>a</p></ProtectedContent>);
     expect(fireEvent.keyDown(document, { key: 'p', ctrlKey: true })).toBe(false);
