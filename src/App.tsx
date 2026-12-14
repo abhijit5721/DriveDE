@@ -75,6 +75,7 @@ const BudgetEstimator = lazy(() => import('./components/finance/BudgetEstimator'
 const Paywall = lazy(() => import('./components/finance/Paywall').then(m => ({ default: m.Paywall })));
 const TrialEndedModal = lazy(() => import('./components/finance/TrialEndedModal').then(m => ({ default: m.TrialEndedModal })));
 import { Skeleton } from './components/common/Skeleton';
+import { ProtectedContent } from './components/common/ProtectedContent';
 import { AchievementOverlay } from './components/common/AchievementOverlay';
 import type { TabType, Lesson, LegalPageType } from './types';
 const PublicReport = lazy(() => import('./components/maneuvers/PublicReport').then(m => ({ default: m.PublicReport })));
@@ -841,10 +842,12 @@ export default function App() {
     if (selectedLesson) {
       return (
         <Suspense fallback={<div className="p-8"><Skeleton className="h-64 w-full rounded-2xl" /></div>}>
-          <LessonDetail 
-            lesson={selectedLesson} 
-            onBack={handleLessonBack} 
-          />
+          <ProtectedContent language={language}>
+            <LessonDetail
+              lesson={selectedLesson}
+              onBack={handleLessonBack}
+            />
+          </ProtectedContent>
         </Suspense>
       );
     }
@@ -874,16 +877,18 @@ export default function App() {
       case 'curriculum':
         return (
           <Suspense fallback={<div className="p-8"><Skeleton className="h-64 w-full rounded-2xl" /></div>}>
-            <Curriculum onLessonSelect={handleLessonSelect} />
+            <ProtectedContent language={language}><Curriculum onLessonSelect={handleLessonSelect} /></ProtectedContent>
           </Suspense>
         );
       case 'maneuvers':
         return (
           <Suspense fallback={<div className="p-8"><Skeleton className="h-64 w-full rounded-2xl" /></div>}>
-            <Maneuvers 
-              onLessonSelect={handleLessonSelect}
-              onOpenPaywall={() => setShowPaywall(true)}
-            />
+            <ProtectedContent language={language}>
+              <Maneuvers
+                onLessonSelect={handleLessonSelect}
+                onOpenPaywall={() => setShowPaywall(true)}
+              />
+            </ProtectedContent>
           </Suspense>
         );
       case 'tracker':
@@ -927,7 +932,7 @@ export default function App() {
       case 'review':
         return (
           <Suspense fallback={<div className="p-8"><Skeleton className="h-64 w-full rounded-2xl" /></div>}>
-            <InstructorReview onBack={() => setActiveTab('maneuvers')} />
+            <ProtectedContent allowPrint language={language}><InstructorReview onBack={() => setActiveTab('maneuvers')} /></ProtectedContent>
           </Suspense>
         );
       default:
@@ -979,7 +984,7 @@ export default function App() {
     if (showExamSimulation) {
       return (
         <Suspense fallback={<div className="min-h-screen bg-slate-900 flex items-center justify-center text-white">Loading...</div>}>
-          <ExamSimulation initialScenarioId={examStartId} onBack={() => { setShowExamSimulation(false); setExamStartId(null); }} onOpenPaywall={() => { setShowExamSimulation(false); setExamStartId(null); setShowPaywall(true); }} />
+          <ProtectedContent language={language}><ExamSimulation initialScenarioId={examStartId} onBack={() => { setShowExamSimulation(false); setExamStartId(null); }} onOpenPaywall={() => { setShowExamSimulation(false); setExamStartId(null); setShowPaywall(true); }} /></ProtectedContent>
         </Suspense>
       );
     }
