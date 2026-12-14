@@ -44,7 +44,6 @@ const initialAuthError = (() => {
   }
   return code ? { code, description: (params.get('error_description') || '').slice(0, 120) } : null;
 })();
-import { chapters } from './data/curriculum';
 import { Header } from './components/layout/Header';
 import { BottomNav } from './components/layout/BottomNav';
 import { DesktopNav } from './components/layout/DesktopNav';
@@ -56,7 +55,7 @@ const AuthModal = lazy(() => import('./components/auth/AuthModal').then(m => ({ 
 import { MobileSplash } from './components/common/MobileSplash';
 import { ReadinessBreakdownModal } from './components/dashboard/ReadinessBreakdownModal';
 import { calculateTotalReadiness } from './utils/readiness';
-import { getAllLessons } from './data/curriculum';
+import { LESSON_INDEX } from './data/lessonIndex';
 import { filterLessonsForSelection } from './utils/contentFilter';
 import { getLearningPathFromLicenseType, getTransmissionFromLicenseType } from './utils/license';
 
@@ -116,7 +115,7 @@ let authTurn: Promise<void> = Promise.resolve();
 
 
 export default function App() {
-  const [selectedLesson, setSelectedLesson] = useState<Lesson | null>(null);
+  const [selectedLesson, setSelectedLesson] = useState<string | null>(null);
   const [selectedLegalPage, setSelectedLegalPage] = useState<LegalPageType | null>(null);
   const [showPaywall, setShowPaywall] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -180,7 +179,7 @@ export default function App() {
 
   const learningPathVal = getLearningPathFromLicenseType(licenseType);
   const transmissionTypeVal = getTransmissionFromLicenseType(licenseType);
-  const visibleLessons = filterLessonsForSelection(getAllLessons(), transmissionTypeVal, learningPathVal);
+  const visibleLessons = filterLessonsForSelection(LESSON_INDEX, transmissionTypeVal, learningPathVal);
   const totalLessons = visibleLessons.length;
   const completedLessons = userProgress.completedLessons.length;
 
@@ -791,18 +790,17 @@ export default function App() {
       setShowPaywall(true);
       return;
     }
-    setSelectedLesson(lesson);
+    setSelectedLesson(lesson.id);
   };
 
   const handleDirectLessonSelect = (lessonId: string) => {
-    const allLessons = chapters.flatMap(c => c.lessons);
-    const lesson = allLessons.find(l => l.id === lessonId);
+    const lesson = LESSON_INDEX.find(l => l.id === lessonId);
     if (lesson) {
       if (lesson.isPremium && !proActive) {
         setShowPaywall(true);
         return;
       }
-      setSelectedLesson(lesson);
+      setSelectedLesson(lesson.id);
     }
   };
 
@@ -884,7 +882,7 @@ export default function App() {
         <Suspense fallback={<div className="p-8"><Skeleton className="h-64 w-full rounded-2xl" /></div>}>
           <ProtectedContent language={language}>
             <LessonDetail
-              lesson={selectedLesson}
+              lessonId={selectedLesson}
               onBack={handleLessonBack}
             />
           </ProtectedContent>
@@ -1050,7 +1048,7 @@ export default function App() {
                   </div>
                 }>
                   <div 
-                    key={`${activeTab}-${selectedLesson?.id || 'none'}-${selectedLegalPage || 'none'}`}
+                    key={`${activeTab}-${selectedLesson || 'none'}-${selectedLegalPage || 'none'}`}
                     className="animate-scale-in"
                   >
                     {renderContent()}

@@ -3,7 +3,7 @@
  * This source code is proprietary and protected under international copyright law.
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -46,6 +46,7 @@ import {
 import { useAppStore } from '../../store/useAppStore';
 import { cn } from '../../utils/cn';
 import { TRANSLATIONS } from '../../data/translations';
+import { getLessonById } from '../../data/curriculum';
 import { ParkingDiagram } from '../maneuvers/ParkingDiagram';
 import AnimatedManeuver from '../maneuvers/AnimatedManeuver';
 import { TrafficSignIcon } from '../common/TrafficSignIcon';
@@ -63,7 +64,7 @@ import PreDriveCheckTrainer from '../maneuvers/PreDriveCheckTrainer';
 import type { Lesson } from '../../types';
 
 interface LessonDetailProps {
-  lesson: Lesson;
+  lessonId: string;
   onBack: () => void;
 }
 
@@ -81,7 +82,19 @@ const getAnimationType = (lessonId: string): AnimationType | null => {
   return mapping[lessonId] || null;
 };
 
-export function LessonDetail({ lesson, onBack }: LessonDetailProps) {
+// Resolves the lesson by id. App only holds the id so the lesson text stays out of the entry chunk.
+export function LessonDetail({ lessonId, onBack }: LessonDetailProps) {
+  const lesson = getLessonById(lessonId);
+
+  useEffect(() => {
+    if (!lesson) onBack();
+  }, [lesson, onBack]);
+
+  if (!lesson) return null;
+  return <LessonDetailContent lesson={lesson} onBack={onBack} />;
+}
+
+function LessonDetailContent({ lesson, onBack }: { lesson: Lesson; onBack: () => void }) {
   const { language, completeLesson, userProgress, setQuizScore } = useAppStore();
   const isDE = language === 'de';
   const [activeLessonTab, setActiveLessonTab] = useState<'learn' | 'rules' | 'quiz'>('learn');

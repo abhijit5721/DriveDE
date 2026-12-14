@@ -5,8 +5,11 @@
 
 import type { Chapter, Lesson, LearningPathType, TransmissionType } from '../types';
 
+// Helpers only read these flags, so the lightweight lesson index entries work too.
+type LessonFlags = Pick<Lesson, 'manualOnly' | 'automaticOnly' | 'learningPath'>;
+
 export const isLessonVisibleForTransmission = (
-  lesson: Lesson,
+  lesson: LessonFlags,
   transmissionType: TransmissionType
 ) => {
   if (!transmissionType) return false;
@@ -16,7 +19,7 @@ export const isLessonVisibleForTransmission = (
 };
 
 export const isLessonVisibleForLearningPath = (
-  lesson: Lesson,
+  lesson: LessonFlags,
   learningPath: LearningPathType
 ) => {
   if (!learningPath) return false;
@@ -25,7 +28,7 @@ export const isLessonVisibleForLearningPath = (
 };
 
 export const isLessonVisible = (
-  lesson: Lesson,
+  lesson: LessonFlags,
   transmissionType: TransmissionType,
   learningPath: LearningPathType
 ) => {
@@ -35,18 +38,18 @@ export const isLessonVisible = (
   );
 };
 
-export const filterLessonsForSelection = (
-  lessons: Lesson[],
+export const filterLessonsForSelection = <T extends LessonFlags>(
+  lessons: T[],
   transmissionType: TransmissionType,
   learningPath: LearningPathType
-) => {
+): T[] => {
   return lessons.filter((lesson) => isLessonVisible(lesson, transmissionType, learningPath));
 };
 
-export const filterLessonsForTransmission = (
-  lessons: Lesson[],
+export const filterLessonsForTransmission = <T extends LessonFlags>(
+  lessons: T[],
   transmissionType: TransmissionType
-) => {
+): T[] => {
   return lessons.filter((lesson) => isLessonVisibleForTransmission(lesson, transmissionType));
 };
 

@@ -4,18 +4,19 @@
  */
 
 import type { Chapter, Lesson, ManeuverStep, QuizQuestion, GuidedPoint, LessonScenario, TrafficSign } from '../types';
-import { TRANSLATIONS } from './translations';
+import { CURRICULUM_DATA } from './curriculumData';
+import { lessonMeta } from './lessonIndex';
 
 // Helper to map scenarios from translations
 const getScenario = (id: string, arrayName: 'scenarios' | 'vehicleCheckScenarios' = 'scenarios'): LessonScenario => {
-  const deArray = (TRANSLATIONS.de.curriculumData[arrayName] || []) as any[];
-  const enArray = (TRANSLATIONS.en.curriculumData[arrayName] || []) as any[];
+  const deArray = (CURRICULUM_DATA.de[arrayName] || []) as any[];
+  const enArray = (CURRICULUM_DATA.en[arrayName] || []) as any[];
   
   let de = deArray?.find(s => s.id === id);
   let en = enArray?.find(s => s.id === id);
 
   if (!de) {
-    const deLessons = (TRANSLATIONS.de.curriculumData as any).lessons;
+    const deLessons = (CURRICULUM_DATA.de as any).lessons;
     if (deLessons) {
       for (const lessonId in deLessons) {
         const lesson = deLessons[lessonId];
@@ -32,7 +33,7 @@ const getScenario = (id: string, arrayName: 'scenarios' | 'vehicleCheckScenarios
   }
 
   if (!en) {
-    const enLessons = (TRANSLATIONS.en.curriculumData as any).lessons;
+    const enLessons = (CURRICULUM_DATA.en as any).lessons;
     if (enLessons) {
       for (const lessonId in enLessons) {
         const lesson = enLessons[lessonId];
@@ -87,9 +88,9 @@ const getScenario = (id: string, arrayName: 'scenarios' | 'vehicleCheckScenarios
 };
 
 // Helper to map guided points from translations
-const getGuidedPoints = (key: keyof typeof TRANSLATIONS.de.curriculumData.guidedPoints, prefix: string): GuidedPoint[] => {
-  const dePoints = (TRANSLATIONS.de.curriculumData.guidedPoints?.[key] || []) as any[];
-  const enPoints = (TRANSLATIONS.en.curriculumData.guidedPoints?.[key] || []) as any[];
+const getGuidedPoints = (key: keyof typeof CURRICULUM_DATA.de.guidedPoints, prefix: string): GuidedPoint[] => {
+  const dePoints = (CURRICULUM_DATA.de.guidedPoints?.[key] || []) as any[];
+  const enPoints = (CURRICULUM_DATA.en.guidedPoints?.[key] || []) as any[];
   
   return dePoints.filter(Boolean).map((point, index) => ({
     id: `${prefix}-${index}`,
@@ -103,11 +104,11 @@ const getGuidedPoints = (key: keyof typeof TRANSLATIONS.de.curriculumData.guided
 
 // Helper to map traffic signs from translations
 const getTrafficSign = (id: string, overrides: Partial<TrafficSign> = {}): TrafficSign => {
-  let de = (TRANSLATIONS.de.curriculumData.trafficSigns as any)?.[id];
-  let en = (TRANSLATIONS.en.curriculumData.trafficSigns as any)?.[id];
+  let de = (CURRICULUM_DATA.de.trafficSigns as any)?.[id];
+  let en = (CURRICULUM_DATA.en.trafficSigns as any)?.[id];
 
   if (!de) {
-    const deLessons = (TRANSLATIONS.de.curriculumData as any).lessons;
+    const deLessons = (CURRICULUM_DATA.de as any).lessons;
     // Check lessons
     if (deLessons) {
       for (const lessonId in deLessons) {
@@ -120,7 +121,7 @@ const getTrafficSign = (id: string, overrides: Partial<TrafficSign> = {}): Traff
     }
     // Check top-level vehicleCheckVisuals if still not found
     if (!de) {
-      const deVCV = (TRANSLATIONS.de.curriculumData as any).vehicleCheckVisuals;
+      const deVCV = (CURRICULUM_DATA.de as any).vehicleCheckVisuals;
       if (deVCV) {
         const found = deVCV.find((s: any) => s.id === id);
         if (found) de = found;
@@ -129,7 +130,7 @@ const getTrafficSign = (id: string, overrides: Partial<TrafficSign> = {}): Traff
   }
 
   if (!en) {
-    const enLessons = (TRANSLATIONS.en.curriculumData as any).lessons;
+    const enLessons = (CURRICULUM_DATA.en as any).lessons;
     // Check lessons
     if (enLessons) {
       for (const lessonId in enLessons) {
@@ -142,7 +143,7 @@ const getTrafficSign = (id: string, overrides: Partial<TrafficSign> = {}): Traff
     }
     // Check top-level vehicleCheckVisuals if still not found
     if (!en) {
-      const enVCV = (TRANSLATIONS.en.curriculumData as any).vehicleCheckVisuals;
+      const enVCV = (CURRICULUM_DATA.en as any).vehicleCheckVisuals;
       if (enVCV) {
         const found = enVCV.find((s: any) => s.id === id);
         if (found) en = found;
@@ -173,8 +174,8 @@ const getTrafficSign = (id: string, overrides: Partial<TrafficSign> = {}): Traff
 
 
 const getLessonStrings = (id: string) => {
-  const de = (TRANSLATIONS.de.curriculumData as any).lessons[id];
-  const en = (TRANSLATIONS.en.curriculumData as any).lessons[id];
+  const de = (CURRICULUM_DATA.de as any).lessons[id];
+  const en = (CURRICULUM_DATA.en as any).lessons[id];
   
   if (!de) return { titleDe: id, titleEn: id, descriptionDe: '', descriptionEn: '' };
 
@@ -265,18 +266,18 @@ const getLessonStrings = (id: string) => {
 
 // Helper to map arrays from curriculumData
 const getTranslatedArray = <T>(
-  arrayName: keyof typeof TRANSLATIONS.de.curriculumData,
+  arrayName: keyof typeof CURRICULUM_DATA.de,
   mapper: (de: any, en: any, index: number) => T
 ): T[] => {
-  const de = TRANSLATIONS.de.curriculumData[arrayName] as any[];
-  const en = TRANSLATIONS.en.curriculumData[arrayName] as any[];
+  const de = CURRICULUM_DATA.de[arrayName] as any[];
+  const en = CURRICULUM_DATA.en[arrayName] as any[];
   if (!de || !en) return [];
   return de.map((item, index) => mapper(item, en[index], index));
 };
 
 // Helper to map steps from curriculumData
 const getSteps = (
-  arrayName: keyof typeof TRANSLATIONS.de.curriculumData,
+  arrayName: keyof typeof CURRICULUM_DATA.de,
   icons: string[],
   criticalFlags: boolean[]
 ): ManeuverStep[] => {
@@ -314,6 +315,36 @@ const basics2aSteps: ManeuverStep[] = getSteps(
   'basics2aSteps',
   ['Activity', 'Circle', 'Gauge', 'Eye', 'ArrowUp', 'Square', 'Lock'],
   [false, true, false, true, false, false, true]
+);
+
+const basics3Steps: ManeuverStep[] = getSteps(
+  'basics3Steps',
+  ['Square', 'RefreshCw', 'Gauge', 'ArrowUp', 'Activity', 'AlertTriangle'],
+  [true, false, false, false, false, false]
+);
+
+const basics3aSteps: ManeuverStep[] = getSteps(
+  'basics3aSteps',
+  ['Circle', 'Lock', 'Gauge', 'Activity', 'Square'],
+  [false, true, false, false, false]
+);
+
+const basics4Steps: ManeuverStep[] = getSteps(
+  'basics4Steps',
+  ['Target', 'AlertTriangle', 'Search', 'Activity', 'Eye'],
+  [true, false, false, false, false]
+);
+
+const basics5Steps: ManeuverStep[] = getSteps(
+  'basics5Steps',
+  ['Lock', 'Gauge', 'Target', 'ArrowUp', 'Activity', 'Square'],
+  [false, false, true, false, false, true]
+);
+
+const basics5aSteps: ManeuverStep[] = getSteps(
+  'basics5aSteps',
+  ['Square', 'Gauge', 'Circle', 'Lock', 'Square'],
+  [false, true, false, false, true]
 );
 
 // City / country lesson steps
@@ -432,62 +463,62 @@ const emergencyBrakingStepsAutomatic: ManeuverStep[] = getSteps(
 
 
 
-const wendenGuidedPoints: GuidedPoint[] = (TRANSLATIONS.de.curriculumData.wendenGuidedPoints || []).map((item, index) => ({
+const wendenGuidedPoints: GuidedPoint[] = (CURRICULUM_DATA.de.wendenGuidedPoints || []).map((item, index) => ({
   id: `wenden-gp${index + 1}`,
   titleDe: item.title,
-  titleEn: TRANSLATIONS.en.curriculumData.wendenGuidedPoints?.[index]?.title || item.title,
+  titleEn: CURRICULUM_DATA.en.wendenGuidedPoints?.[index]?.title || item.title,
   contentDe: item.content,
-  contentEn: TRANSLATIONS.en.curriculumData.wendenGuidedPoints?.[index]?.content || item.content,
+  contentEn: CURRICULUM_DATA.en.wendenGuidedPoints?.[index]?.content || item.content,
   emphasis: (['exam', 'look', 'safety', 'exam', 'safety', 'priority', 'exam'] as const)[index],
 }));
 
-const leftTurnGuidedPoints: GuidedPoint[] = (TRANSLATIONS.de.curriculumData.leftTurnGuidedPoints || []).map((item, index) => ({
+const leftTurnGuidedPoints: GuidedPoint[] = (CURRICULUM_DATA.de.leftTurnGuidedPoints || []).map((item, index) => ({
   id: `left-turn-gp${index + 1}`,
   titleDe: item.title,
-  titleEn: TRANSLATIONS.en.curriculumData.leftTurnGuidedPoints?.[index]?.title || item.title,
+  titleEn: CURRICULUM_DATA.en.leftTurnGuidedPoints?.[index]?.title || item.title,
   contentDe: item.content,
-  contentEn: TRANSLATIONS.en.curriculumData.leftTurnGuidedPoints?.[index]?.content || item.content,
+  contentEn: CURRICULUM_DATA.en.leftTurnGuidedPoints?.[index]?.content || item.content,
   emphasis: (['safety', 'look', 'priority', 'exam', 'priority', 'safety', 'exam'] as const)[index],
 }));
 
-const germanRoadGlossary = (TRANSLATIONS.de.curriculumData.glossary || []).map((item, index) => ({
+const germanRoadGlossary = (CURRICULUM_DATA.de.glossary || []).map((item, index) => ({
   id: `glossary-${item.term.toLowerCase().replace(/[^a-z]/g, '-')}`,
   german: item.term,
-  english: TRANSLATIONS.en.curriculumData.glossary?.[index]?.term || item.term,
+  english: CURRICULUM_DATA.en.glossary?.[index]?.term || item.term,
   noteDe: item.note,
-  noteEn: TRANSLATIONS.en.curriculumData.glossary?.[index]?.note || item.note,
+  noteEn: CURRICULUM_DATA.en.glossary?.[index]?.note || item.note,
 }));
 
-const examinerCommandsCore = (TRANSLATIONS.de.curriculumData.examinerCommands || []).map((item, index) => ({
+const examinerCommandsCore = (CURRICULUM_DATA.de.examinerCommands || []).map((item, index) => ({
   id: `cmd-${index}`,
   commandDe: item.command,
-  commandEn: TRANSLATIONS.en.curriculumData.examinerCommands?.[index]?.command || item.command,
+  commandEn: CURRICULUM_DATA.en.examinerCommands?.[index]?.command || item.command,
   noteDe: item.note,
-  noteEn: TRANSLATIONS.en.curriculumData.examinerCommands?.[index]?.note || item.note,
+  noteEn: CURRICULUM_DATA.en.examinerCommands?.[index]?.note || item.note,
 }));
 
 const signGreenArrow: TrafficSign = {
   id: 'sign-green-arrow',
   code: 'Zeichen 720',
-  titleDe: TRANSLATIONS.de.curriculumData.trafficSigns.greenArrow.title,
-  titleEn: TRANSLATIONS.en.curriculumData.trafficSigns.greenArrow.title,
-  descriptionDe: TRANSLATIONS.de.curriculumData.trafficSigns.greenArrow.description,
-  descriptionEn: TRANSLATIONS.en.curriculumData.trafficSigns.greenArrow.description,
+  titleDe: CURRICULUM_DATA.de.trafficSigns.greenArrow.title,
+  titleEn: CURRICULUM_DATA.en.trafficSigns.greenArrow.title,
+  descriptionDe: CURRICULUM_DATA.de.trafficSigns.greenArrow.description,
+  descriptionEn: CURRICULUM_DATA.en.trafficSigns.greenArrow.description,
   category: 'traffic-light',
 };
 
 const signGreenArrowSignal: TrafficSign = {
   id: 'sign-green-arrow-signal',
   code: 'Lichtzeichen',
-  titleDe: TRANSLATIONS.de.curriculumData.trafficSigns.greenArrowSignal.title,
-  titleEn: TRANSLATIONS.en.curriculumData.trafficSigns.greenArrowSignal.title,
-  descriptionDe: TRANSLATIONS.de.curriculumData.trafficSigns.greenArrowSignal.description,
-  descriptionEn: TRANSLATIONS.en.curriculumData.trafficSigns.greenArrowSignal.description,
+  titleDe: CURRICULUM_DATA.de.trafficSigns.greenArrowSignal.title,
+  titleEn: CURRICULUM_DATA.en.trafficSigns.greenArrowSignal.title,
+  descriptionDe: CURRICULUM_DATA.de.trafficSigns.greenArrowSignal.description,
+  descriptionEn: CURRICULUM_DATA.en.trafficSigns.greenArrowSignal.description,
   category: 'traffic-light',
   variant: 'left', // Protected left-turn arrow signal, matches "Turning (Left)" lesson context
 };
 
-const leftTurnScenarios: LessonScenario[] = TRANSLATIONS.de.curriculumData.scenarios
+const leftTurnScenarios: LessonScenario[] = CURRICULUM_DATA.de.scenarios
   .filter(s => s.id.startsWith('left-turn-'))
   .map(s => getScenario(s.id));
 
@@ -1682,132 +1713,340 @@ const examFailReasonsQuiz: QuizQuestion[] = [
   ),
 ];
 
+// basics-3: own question set
+const shiftingQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-shift-rpm',
+    'Wann schaltest du beim sparsamen Fahren hoch?',
+    'When do you shift up for economical driving?',
+    [['Bei etwa 1000 U/min', 'At about 1000 rpm'], ['Bei etwa 2000 bis 2500 U/min', 'At about 2000 to 2500 rpm'], ['Bei etwa 4000 U/min', 'At about 4000 rpm']],
+    'b',
+    'Für sparsames Fahren schaltest du früh hoch, bei etwa 2000 bis 2500 U/min.',
+    'For economical driving you shift up early, at around 2000 to 2500 rpm.'
+  ),
+  makeQuiz(
+    'quiz-shift-skip',
+    'Darfst du von 2 direkt in 4 schalten?',
+    'May you shift from 2 straight into 4?',
+    [['Nein, nie', 'No, never'], ['Ja', 'Yes'], ['Nur auf der Autobahn', 'Only on the motorway']],
+    'b',
+    'Beim Hochschalten darfst du Gänge überspringen.',
+    'You may skip gears when shifting up.'
+  ),
+  makeQuiz(
+    'quiz-shift-clutch',
+    'Wie weit trittst du beim Schalten die Kupplung?',
+    'How far do you press the clutch when changing gear?',
+    [['Halb', 'Halfway'], ['Ganz durch', 'All the way down'], ['Bis zum Schleifpunkt', 'To the biting point']],
+    'b',
+    'Zum Schalten trittst du die Kupplung immer ganz durch.',
+    'You always press the clutch all the way down to change gear.'
+  ),
+  makeQuiz(
+    'quiz-shift-downhill',
+    'Was nutzt du auf langen Gefällstrecken?',
+    'What do you use on long downhill stretches?',
+    [['Nur die Bremse', 'Only the brake'], ['Die Motorbremse im passenden Gang', 'Engine braking in a suitable gear'], ['Leerlauf', 'Neutral']],
+    'b',
+    'Bergab bleibst du im Gang und nutzt die Motorbremse.',
+    'Downhill you stay in gear and use engine braking.'
+  ),
+  makeQuiz(
+    'quiz-shift-foot',
+    'Was passiert, wenn der Fuß dauernd auf der Kupplung liegt?',
+    'What happens if your foot keeps resting on the clutch?',
+    [['Nichts', 'Nothing'], ['Die Kupplung verschleißt', 'The clutch wears out'], ['Der Motor wird leiser', 'The engine gets quieter']],
+    'b',
+    'Ein Fuß, der auf der Kupplung ruht, verschleißt sie.',
+    'A foot resting on the clutch wears it out.'
+  ),
+];
+
+// basics-3a: own question set
+const driveModesQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-mode-kickdown',
+    'Was löst der Kickdown aus?',
+    'What does kickdown trigger?',
+    [['Eine Vollbremsung', 'Full braking'], ['Zurückschalten und kräftiges Beschleunigen', 'Shifting down and strong acceleration'], ['Den Sportmodus dauerhaft', 'Sport mode permanently']],
+    'b',
+    'Der Kickdown lässt das Getriebe zurückschalten und kräftig beschleunigen.',
+    'Kickdown makes the gearbox shift down and accelerate strongly.'
+  ),
+  makeQuiz(
+    'quiz-mode-dr',
+    'Wann darfst du von D auf R schalten?',
+    'When may you shift from D to R?',
+    [['Bei langsamer Fahrt', 'At slow speed'], ['Nur im Stand', 'Only when stationary'], ['Jederzeit', 'Any time']],
+    'b',
+    'Zwischen D und R schaltest du nur, wenn das Auto steht.',
+    'You switch between D and R only when the car is stationary.'
+  ),
+  makeQuiz(
+    'quiz-mode-downhill',
+    'Was tust du auf einer langen Gefällstrecke mit Automatik?',
+    'What do you do on a long downhill stretch in an automatic?',
+    [['N einlegen', 'Select N'], ['Einen kleineren Gang wählen', 'Pick a lower gear'], ['Nur bremsen', 'Only brake']],
+    'b',
+    'Mit einem kleineren Gang bremst der Motor mit.',
+    'With a lower gear the engine helps you brake.'
+  ),
+  makeQuiz(
+    'quiz-mode-n',
+    'Wofür steht N?',
+    'What does N stand for?',
+    [['Normal', 'Normal'], ['Neutral', 'Neutral'], ['Nacht', 'Night']],
+    'b',
+    'N steht für Neutral.',
+    'N stands for neutral.'
+  ),
+  makeQuiz(
+    'quiz-mode-light',
+    'Du stehst an der Ampel in D. Was empfiehlt der ADAC?',
+    'You are stopped at a light in D. What does the ADAC recommend?',
+    [['Fuß von der Bremse, kriechen lassen', 'Foot off the brake, let the car creep'], ['Auf der Bremse bleiben', 'Stay on the brake'], ['Auf P schalten', 'Shift to P']],
+    'b',
+    'An der Ampel bleibst du in D und auf der Bremse.',
+    'At the light you stay in D with your foot on the brake.'
+  ),
+];
+
+// basics-4: own question set (the shared seat question stays on basics-1)
+const steeringQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-steer-hands',
+    'Wo sind deine Hände am Lenkrad?',
+    'Where are your hands on the wheel?',
+    [['10 und 2', '10 and 2'], ['9 und 3', '9 and 3'], ['Eine Hand auf 12', 'One hand at 12']],
+    'b',
+    'Beide Hände auf 9 und 3 Uhr geben dir die beste Kontrolle.',
+    'Both hands at 9 and 3 give you the best control.'
+  ),
+  makeQuiz(
+    'quiz-steer-airbag',
+    'Warum nicht oben auf 12 Uhr greifen?',
+    'Why not grip at the top, at 12 o\'clock?',
+    [['Unbequem', 'Uncomfortable'], ['Der Airbag kann den Arm ins Gesicht schlagen', 'The airbag can throw your arm into your face'], ['Das Lenkrad dreht schwerer', 'The wheel turns harder']],
+    'b',
+    'Beim Auslösen kann der Airbag deinen Arm ins Gesicht schlagen.',
+    'When it deploys, the airbag can throw your arm into your face.'
+  ),
+  makeQuiz(
+    'quiz-steer-distance',
+    'Wie viel Abstand zwischen Brust und Lenkrad?',
+    'How much distance between your chest and the wheel?',
+    [['10 cm', '10 cm'], ['25 bis 30 cm', '25 to 30 cm'], ['50 cm', '50 cm']],
+    'b',
+    'Zwischen Brust und Lenkrad sind etwa 25 bis 30 cm richtig.',
+    'About 25 to 30 cm between your chest and the wheel is right.'
+  ),
+  makeQuiz(
+    'quiz-steer-look',
+    'Wohin schaust du in einer Kurve?',
+    'Where do you look in a bend?',
+    [['Auf die Motorhaube', 'At the bonnet'], ['Dorthin, wo du hinfahren willst', 'Where you want to go'], ['Auf den Mittelstreifen', 'At the centre line']],
+    'b',
+    'Du schaust dorthin, wo du hinfahren willst, die Hände folgen dem Blick.',
+    'You look where you want to go and your hands follow your eyes.'
+  ),
+  makeQuiz(
+    'quiz-steer-shift',
+    'Wie lenkst du beim Schalten?',
+    'How do you steer while changing gear?',
+    [['Gar nicht', 'Not at all'], ['Kurz mit einer Hand, dann wieder mit beiden', 'Briefly with one hand, then with both again'], ['Mit dem Knie', 'With your knee']],
+    'b',
+    'Beim Schalten lenkt eine Hand kurz allein, danach sofort wieder beide Hände ans Lenkrad.',
+    'When shifting, one hand steers briefly, then both hands go straight back on the wheel.'
+  ),
+];
+
+// basics-5: own question set
+const hillStartManualQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-hill-release',
+    'Wann löst du am Berg die Handbremse?',
+    'When do you release the handbrake on a hill?',
+    [['Vor dem Gang einlegen', 'Before selecting gear'], ['Wenn das Auto am Schleifpunkt zieht', 'When the car pulls at the biting point'], ['Wenn das Auto zurückrollt', 'When the car rolls back']],
+    'b',
+    'Erst wenn das Auto am Schleifpunkt zieht, löst du die Handbremse.',
+    'You release the handbrake only once the car pulls at the biting point.'
+  ),
+  makeQuiz(
+    'quiz-hill-gas',
+    'Brauchst du am Berg mehr Gas als in der Ebene?',
+    'Do you need more gas on a hill than on the flat?',
+    [['Nein', 'No'], ['Ja, etwas mehr', 'Yes, a little more'], ['Nur bei Automatik', 'Only in an automatic']],
+    'b',
+    'Am Berg gibst du etwas mehr Gas als in der Ebene.',
+    'On a hill you give a little more gas than on the flat.'
+  ),
+  makeQuiz(
+    'quiz-hill-assist',
+    'Ersetzt die Berganfahrhilfe die Handbremse beim Parken?',
+    'Does hill-start assist replace the handbrake when parking?',
+    [['Ja', 'Yes'], ['Nein, sie hält nur wenige Sekunden', 'No, it only holds for a few seconds'], ['Nur nachts', 'Only at night']],
+    'b',
+    'Die Berganfahrhilfe hält nur wenige Sekunden und ersetzt die Handbremse nicht.',
+    'Hill-start assist only holds for a few seconds and does not replace the handbrake.'
+  ),
+  makeQuiz(
+    'quiz-hill-wheels',
+    'Du parkst bergab mit der Front nach unten. Wie drehst du die Räder?',
+    'You park facing downhill with the front pointing down. How do you turn the wheels?',
+    [['Gerade', 'Straight'], ['Zum Bordstein', 'Towards the kerb'], ['Vom Bordstein weg', 'Away from the kerb']],
+    'b',
+    'Zeigt die Front bergab, drehst du die Räder zum Bordstein.',
+    'With the front pointing downhill, you turn the wheels towards the kerb.'
+  ),
+  makeQuiz(
+    'quiz-hill-exam',
+    'Ist Anfahren am Berg eine eigene Grundfahraufgabe in der Prüfung?',
+    'Is a hill start a separate basic manoeuvre in the exam?',
+    [['Ja', 'Yes'], ['Nein, aber es kann auf der Prüfungsstrecke vorkommen', 'No, but it can come up on the exam route'], ['Nur bei Automatik', 'Only in an automatic']],
+    'b',
+    'Anfahren am Berg ist keine eigene Grundfahraufgabe, kann aber auf der Prüfungsstrecke vorkommen.',
+    'A hill start is not a separate basic manoeuvre, but it can come up on the exam route.'
+  ),
+];
+
+// basics-5a: own question set
+const hillStartAutoQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-hillauto-rollback',
+    'Wie verhinderst du am Berg das Zurückrollen ohne Auto Hold?',
+    'How do you prevent rolling back on a hill without Auto Hold?',
+    [['In N warten', 'Wait in N'], ['Zügig von Bremse auf Gas wechseln', 'Move from brake to gas without hesitating'], ['Kriechen lassen', 'Let it creep']],
+    'b',
+    'Ohne Auto Hold wechselst du zügig von der Bremse aufs Gas.',
+    'Without Auto Hold you move from brake to gas without hesitating.'
+  ),
+  makeQuiz(
+    'quiz-hillauto-hold',
+    'Was macht Auto Hold?',
+    'What does Auto Hold do?',
+    [['Hält das Auto, bis du Gas gibst', 'Holds the car until you press the gas'], ['Bremst automatisch vor Hindernissen', 'Brakes automatically for obstacles'], ['Schaltet in P', 'Shifts into P']],
+    'a',
+    'Mit Auto Hold hält das Auto von selbst und fährt los, sobald du Gas gibst.',
+    'With Auto Hold the car holds itself and moves off as soon as you press the gas.'
+  ),
+  makeQuiz(
+    'quiz-hillauto-secure',
+    'Wie sicherst du das Automatikauto am Berg?',
+    'How do you secure an automatic on a hill?',
+    [['N und Fuß weg', 'N and feet off'], ['P und Feststellbremse', 'P and parking brake'], ['D und Motor aus', 'D and engine off']],
+    'b',
+    'Du schaltest auf P und ziehst die Feststellbremse an.',
+    'You shift to P and set the parking brake.'
+  ),
+  makeQuiz(
+    'quiz-hillauto-creep',
+    'Reicht die Kriechfunktion an einem steilen Berg?',
+    'Is creep enough on a steep hill?',
+    [['Immer', 'Always'], ['Oft nicht', 'Often not'], ['Nur rückwärts', 'Only in reverse']],
+    'b',
+    'An steilen Stellen reicht die Kriechfunktion allein oft nicht.',
+    'On steep slopes creep alone is often not enough.'
+  ),
+  makeQuiz(
+    'quiz-hillauto-foot',
+    'Mit welchem Fuß bremst und gibst du Gas?',
+    'Which foot do you use to brake and to press the gas?',
+    [['Links bremsen, rechts Gas', 'Left to brake, right for gas'], ['Nur rechts', 'Right foot only'], ['Egal', 'Either']],
+    'b',
+    'Gas und Bremse bedienst du nur mit dem rechten Fuß.',
+    'You work gas and brake with your right foot only.'
+  ),
+];
+
 const basicsLessons: Lesson[] = [
   {
-    id: 'basics-0',
-    chapterId: 'chapter-1',
+    ...lessonMeta('basics-0'),
     ...getLessonStrings('basics-0'),
     completed: false,
-    licenseType: 'both',
-    learningPath: 'both',
-    isPremium: true,
     glossary: [...germanRoadGlossary],
     examinerCommands: [...examinerCommandsCore],
     steps: basics0Steps,
     quiz: basics0Quiz,
   },
   {
-    id: 'basics-1',
-    chapterId: 'chapter-1',
+    ...lessonMeta('basics-1'),
     ...getLessonStrings('basics-1'),
     completed: false,
-    licenseType: 'both',
-    isPremium: false,
     steps: basics1Steps,
     quiz: seatingQuiz,
   },
   {
-    id: 'basics-1b',
-    chapterId: 'chapter-1',
+    ...lessonMeta('basics-1b'),
     ...getLessonStrings('basics-1b'),
     completed: false,
-    licenseType: 'both',
-    isPremium: false,
     steps: basics1bSteps,
     quiz: shoulderCheckQuiz,
   },
   {
-    id: 'basics-1a',
-    chapterId: 'chapter-1',
+    ...lessonMeta('basics-1a'),
     ...getLessonStrings('basics-1a'),
     completed: false,
-    licenseType: 'both',
-    isPremium: true,
-    isInteractive: true,
     scenarios: vehicleCheckScenarios,
     guidedPoints: vehicleCheckGuidedPoints,
     trafficSigns: vehicleCheckVisuals,
     quiz: techQuiz,
   },
   {
-    id: 'basics-2',
-    chapterId: 'chapter-1',
+    ...lessonMeta('basics-2'),
     ...getLessonStrings('basics-2'),
     completed: false,
-    manualOnly: true,
-    licenseType: 'manual',
-    isPremium: false,
     steps: basics2Steps,
     quiz: startStopManualQuiz,
   },
   {
-    id: 'basics-2a',
-    chapterId: 'chapter-1',
+    ...lessonMeta('basics-2a'),
     ...getLessonStrings('basics-2a'),
     completed: false,
-    automaticOnly: true,
-    licenseType: 'automatic',
-    isPremium: false,
     steps: basics2aSteps,
     quiz: startStopAutoQuiz,
   },
   {
-    id: 'basics-3',
-    chapterId: 'chapter-1',
+    ...lessonMeta('basics-3'),
     ...getLessonStrings('basics-3'),
     completed: false,
-    manualOnly: true,
-    licenseType: 'manual',
-    isPremium: true,
-    quiz: basicsQuiz,
+    steps: basics3Steps,
+    quiz: shiftingQuiz,
   },
   {
-    id: 'basics-3a',
-    chapterId: 'chapter-1',
+    ...lessonMeta('basics-3a'),
     ...getLessonStrings('basics-3a'),
     completed: false,
-    automaticOnly: true,
-    licenseType: 'automatic',
-    isPremium: true,
-    quiz: basicsQuiz,
+    steps: basics3aSteps,
+    quiz: driveModesQuiz,
   },
   {
-    id: 'basics-4',
-    chapterId: 'chapter-1',
+    ...lessonMeta('basics-4'),
     ...getLessonStrings('basics-4'),
     completed: false,
-    licenseType: 'both',
-    isPremium: true,
-    quiz: basicsQuiz,
+    steps: basics4Steps,
+    quiz: steeringQuiz,
   },
   {
-    id: 'basics-5',
-    chapterId: 'chapter-1',
+    ...lessonMeta('basics-5'),
     ...getLessonStrings('basics-5'),
     completed: false,
-    manualOnly: true,
-    licenseType: 'manual',
-    isPremium: true,
+    steps: basics5Steps,
+    quiz: hillStartManualQuiz,
   },
   {
-    id: 'basics-5a',
-    chapterId: 'chapter-1',
+    ...lessonMeta('basics-5a'),
     ...getLessonStrings('basics-5a'),
     completed: false,
-    automaticOnly: true,
-    licenseType: 'automatic',
-    isPremium: true,
+    steps: basics5aSteps,
+    quiz: hillStartAutoQuiz,
   },
 ];
 
 const maneuverLessons: Lesson[] = [
   {
-    id: 'maneuver-1',
-    chapterId: 'chapter-2',
+    ...lessonMeta('maneuver-1'),
     ...getLessonStrings('maneuver-1'),
     completed: false,
-    isPremium: false,
-    isInteractive: true,
     steps: parallelParkingSteps,
     guidedPoints: parkingGuidedPoints,
     scenarios: parkingScenarios,
@@ -1815,11 +2054,9 @@ const maneuverLessons: Lesson[] = [
     quiz: maneuverQuiz,
   },
   {
-    id: 'maneuver-2',
-    chapterId: 'chapter-2',
+    ...lessonMeta('maneuver-2'),
     ...getLessonStrings('maneuver-2'),
     completed: false,
-    isPremium: true,
     steps: reverseParkingSteps,
     guidedPoints: parkingGuidedPoints,
     scenarios: parkingScenarios,
@@ -1827,36 +2064,24 @@ const maneuverLessons: Lesson[] = [
     quiz: maneuverQuiz,
   },
   {
-    id: 'maneuver-3',
-    chapterId: 'chapter-2',
+    ...lessonMeta('maneuver-3'),
     ...getLessonStrings('maneuver-3'),
     completed: false,
-    isPremium: true,
     steps: threePointTurnSteps,
     guidedPoints: wendenGuidedPoints,
     quiz: maneuverQuiz,
   },
   {
-    id: 'maneuver-4',
-    chapterId: 'chapter-2',
+    ...lessonMeta('maneuver-4'),
     ...getLessonStrings('maneuver-4'),
     completed: false,
-    manualOnly: true,
-    licenseType: 'manual',
-    isPremium: true,
-    isInteractive: true,
     steps: emergencyBrakingStepsManual,
     quiz: emergencyBrakeQuiz,
   },
   {
-    id: 'maneuver-4a',
-    chapterId: 'chapter-2',
+    ...lessonMeta('maneuver-4a'),
     ...getLessonStrings('maneuver-4a'),
     completed: false,
-    automaticOnly: true,
-    licenseType: 'automatic',
-    isPremium: true,
-    isInteractive: true,
     steps: emergencyBrakingStepsAutomatic,
     quiz: emergencyBrakeQuiz,
   },
@@ -1864,12 +2089,9 @@ const maneuverLessons: Lesson[] = [
 
 const cityLessons: Lesson[] = [
   {
-    id: 'city-1',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-1'),
     ...getLessonStrings('city-1'),
     completed: false,
-    isPremium: false,
-    isInteractive: true,
     simulatorScenario: {
       id: 'rvl-default',
       factKey: 'rvl',
@@ -1886,12 +2108,9 @@ const cityLessons: Lesson[] = [
     quiz: rightBeforeLeftQuiz,
   },
   {
-    id: 'city-2',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-2'),
     ...getLessonStrings('city-2'),
     completed: false,
-    isPremium: false,
-    isInteractive: true,
     simulatorScenario: {
       id: 'bending-priority',
       factKey: 'bending',
@@ -1912,126 +2131,95 @@ const cityLessons: Lesson[] = [
     quiz: leftTurnQuiz,
   },
   {
-    id: 'city-3',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-3'),
     ...getLessonStrings('city-3'),
     completed: false,
-    isPremium: true,
-    isInteractive: true,
     guidedPoints: roundaboutGuidedPoints,
     scenarios: roundaboutScenarios,
     trafficSigns: [signRoundabout, signYield],
     quiz: roundaboutQuiz,
   },
   {
-    id: 'city-4',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-4'),
     ...getLessonStrings('city-4'),
     completed: false,
-    isPremium: true,
     guidedPoints: zebraGuidedPoints,
     scenarios: zebraScenarios,
     trafficSigns: [signPedestrianCrossing],
     quiz: pedestrianQuiz,
   },
   {
-    id: 'city-5',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-5'),
     ...getLessonStrings('city-5'),
     completed: false,
-    isPremium: true,
-    isInteractive: true,
     guidedPoints: rightTurnGuidedPoints,
     scenarios: rightTurnScenarios,
     trafficSigns: [signPedestrianCrossing],
     quiz: mirrorQuiz,
   },
   {
-    id: 'city-5a',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-5a'),
     ...getLessonStrings('city-5a'),
     completed: false,
-    learningPath: 'both',
-    isPremium: true,
     quiz: cityQuiz,
   },
   {
-    id: 'city-5b',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-5b'),
     ...getLessonStrings('city-5b'),
     completed: false,
-    isPremium: true,
     quiz: cityQuiz,
   },
   {
-    id: 'city-5c',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-5c'),
     ...getLessonStrings('city-5c'),
     completed: false,
-    isPremium: true,
     quiz: cityQuiz,
   },
   {
-    id: 'city-6',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-6'),
     ...getLessonStrings('city-6'),
     completed: false,
-    isPremium: true,
-    isInteractive: true,
     guidedPoints: laneChangeGuidedPoints,
     scenarios: [getScenario('city-lane-change-dense')],
     quiz: mirrorQuiz,
   },
   {
-    id: 'city-7',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-7'),
     ...getLessonStrings('city-7'),
     completed: false,
-    isPremium: true,
   },
   {
-    id: 'city-8',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-8'),
     ...getLessonStrings('city-8'),
     completed: false,
-    isPremium: true,
     steps: city8Steps,
     quiz: propertyExitQuiz,
   },
   {
-    id: 'city-9',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-9'),
     ...getLessonStrings('city-9'),
     completed: false,
-    isPremium: true,
     steps: city9Steps,
     quiz: railCrossingQuiz,
   },
   {
-    id: 'city-10',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-10'),
     ...getLessonStrings('city-10'),
     completed: false,
-    isPremium: true,
     steps: city10Steps,
     quiz: emergencyVehicleQuiz,
   },
   {
-    id: 'city-11',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-11'),
     ...getLessonStrings('city-11'),
     completed: false,
-    isPremium: true,
     steps: city11Steps,
     quiz: roadworksQuiz,
   },
   {
-    id: 'city-12',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-12'),
     ...getLessonStrings('city-12'),
     completed: false,
-    isPremium: false,
-    isInteractive: true,
     simulatorScenario: {
       id: 'stop-standard',
       factKey: 'stop',
@@ -2132,11 +2320,9 @@ const cityLessons: Lesson[] = [
     quiz: stopSignQuiz,
   },
   {
-    id: 'city-13',
-    chapterId: 'chapter-3',
+    ...lessonMeta('city-13'),
     ...getLessonStrings('city-13'),
     completed: false,
-    isPremium: true,
     trafficSigns: [signOneWay, signNoEntry, signCyclistsAllowed],
     quiz: specialRulesQuiz,
   },
@@ -2144,47 +2330,38 @@ const cityLessons: Lesson[] = [
 
 const specialLessons: Lesson[] = [
   {
-    id: 'special-1',
-    chapterId: 'chapter-4',
+    ...lessonMeta('special-1'),
     ...getLessonStrings('special-1'),
     scenarios: countryRoadScenarios,
     steps: special1Steps,
     quiz: countryRoadLessonQuiz,
   },
   {
-    id: 'special-2',
-    chapterId: 'chapter-4',
+    ...lessonMeta('special-2'),
     ...getLessonStrings('special-2'),
     completed: false,
-    isPremium: true,
     trafficSigns: [signMotorway],
     scenarios: highwayMergeScenarios,
     quiz: highwayQuiz,
   },
   {
-    id: 'special-2a',
-    chapterId: 'chapter-4',
+    ...lessonMeta('special-2a'),
     ...getLessonStrings('special-2a'),
     completed: false,
-    isPremium: true,
     quiz: highwayQuiz,
   },
   {
-    id: 'special-3',
-    chapterId: 'chapter-4',
+    ...lessonMeta('special-3'),
     ...getLessonStrings('special-3'),
     completed: false,
-    isPremium: true,
     guidedPoints: nightDrivingGuidedPoints,
     scenarios: [getScenario('night-pedestrian')],
     quiz: countryRoadQuiz,
   },
   {
-    id: 'special-4',
-    chapterId: 'chapter-4',
+    ...lessonMeta('special-4'),
     ...getLessonStrings('special-4'),
     completed: false,
-    isPremium: true,
     steps: special4Steps,
     quiz: hazardQuiz,
   },
@@ -2192,54 +2369,41 @@ const specialLessons: Lesson[] = [
 
 const examLessons: Lesson[] = [
   {
-    id: 'exam-1',
-    chapterId: 'chapter-5',
+    ...lessonMeta('exam-1'),
     ...getLessonStrings('exam-1'),
     completed: false,
-    isPremium: true,
     quiz: examPrepQuiz,
   },
   {
-    id: 'exam-1a',
-    chapterId: 'chapter-5',
+    ...lessonMeta('exam-1a'),
     ...getLessonStrings('exam-1a'),
     completed: false,
-    isPremium: true,
     steps: exam1aSteps,
     quiz: exitVehicleQuiz,
   },
   {
-    id: 'exam-2',
-    chapterId: 'chapter-5',
+    ...lessonMeta('exam-2'),
     ...getLessonStrings('exam-2'),
     completed: false,
-    isPremium: true,
     quiz: examPrepQuiz,
   },
   {
-    id: 'exam-2a',
-    chapterId: 'chapter-5',
+    ...lessonMeta('exam-2a'),
     ...getLessonStrings('exam-2a'),
     completed: false,
-    isPremium: true,
     steps: exam2aSteps,
     quiz: examFailReasonsQuiz,
   },
   {
-    id: 'exam-3',
-    chapterId: 'chapter-5',
+    ...lessonMeta('exam-3'),
     ...getLessonStrings('exam-3'),
     completed: false,
-    isPremium: true,
     quiz: examPrepQuiz,
   },
   {
-    id: 'exam-sim',
-    chapterId: 'chapter-5',
+    ...lessonMeta('exam-sim'),
     ...getLessonStrings('exam-sim'),
     completed: false,
-    isPremium: true,
-    isInteractive: true,
   },
 ];
 

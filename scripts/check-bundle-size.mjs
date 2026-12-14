@@ -11,10 +11,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
-// Raised from 900 on 2026-12-14: the lesson step/quiz content added to
-// translations.ts and curriculum.ts lives in the entry chunk. The real fix is to
-// lazy-load curriculumData (lessons only render inside lazy LessonDetail).
-const MAX_RAW_KB = Number(process.env.BUNDLE_MAX_RAW_KB) || 960;
+// Lowered to 695 on 2026-12-14 (entry 653.5 KB): lesson text now lives in
+// curriculumData.ts, reachable only from lazy chunks; the entry reads lessonIndex.ts.
+const MAX_RAW_KB = Number(process.env.BUNDLE_MAX_RAW_KB) || 695;
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const html = readFileSync(path.join(dist, 'index.html'), 'utf8');
