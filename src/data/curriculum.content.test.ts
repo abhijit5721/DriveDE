@@ -9,6 +9,15 @@ const LESSONS: Record<string, string> = {
   'basics-2a': 'basics2aSteps',
 };
 
+// Batch 2: city / country lessons (5+ steps)
+const BATCH2: Record<string, string> = {
+  'city-1': 'city1Steps',
+  'city-2': 'city2Steps',
+  'city-12': 'city12Steps',
+  'special-1': 'special1Steps',
+  'city-11': 'city11Steps',
+};
+
 const all = getAllLessons();
 const get = (id: string) => all.find((l) => l.id === id)!;
 
@@ -51,6 +60,49 @@ describe('basics lesson content', () => {
           tips: lesson.tips,
           de: (TRANSLATIONS.de.curriculumData as any)[arrayName],
           en: (TRANSLATIONS.en.curriculumData as any)[arrayName],
+          lessonDe: (TRANSLATIONS.de.curriculumData as any).lessons[lessonId],
+          lessonEn: (TRANSLATIONS.en.curriculumData as any).lessons[lessonId],
+        });
+        expect(text).not.toMatch(/[–—]/);
+      });
+    });
+  });
+
+  it('city-2 quiz no longer contains the stop-sign questions used by city-12', () => {
+    const cityTwoIds = get('city-2').quiz!.map((q) => q.id);
+    const stopIds = get('city-12').quiz!.map((q) => q.id);
+    expect(stopIds).toContain('quiz-stop-line');
+    stopIds.forEach((id) => expect(cityTwoIds).not.toContain(id));
+  });
+});
+
+describe('batch 2 lesson content', () => {
+  Object.entries(BATCH2).forEach(([lessonId, arrayName]) => {
+    describe(lessonId, () => {
+      const lesson = get(lessonId);
+      const de = (TRANSLATIONS.de.curriculumData as any)[arrayName] as any[];
+      const en = (TRANSLATIONS.en.curriculumData as any)[arrayName] as any[];
+
+      it('has at least 5 steps, equal in DE and EN', () => {
+        expect(de.length).toBeGreaterThanOrEqual(5);
+        expect(en.length).toBe(de.length);
+        expect(lesson.steps?.length).toBe(de.length);
+      });
+
+      it('has at least 5 valid quiz questions', () => {
+        expect(lesson.quiz!.length).toBeGreaterThanOrEqual(5);
+        lesson.quiz!.forEach((q) => {
+          expect(q.options.map((o) => o.id)).toContain(q.correctOptionId);
+        });
+      });
+
+      it('has no en or em dashes in its copy', () => {
+        const text = JSON.stringify({
+          steps: lesson.steps,
+          quiz: lesson.quiz,
+          tips: lesson.tips,
+          de,
+          en,
           lessonDe: (TRANSLATIONS.de.curriculumData as any).lessons[lessonId],
           lessonEn: (TRANSLATIONS.en.curriculumData as any).lessons[lessonId],
         });

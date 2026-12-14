@@ -316,6 +316,37 @@ const basics2aSteps: ManeuverStep[] = getSteps(
   [false, true, false, true, false, false, true]
 );
 
+// City / country lesson steps
+const city1Steps: ManeuverStep[] = getSteps(
+  'city1Steps',
+  ['Search', 'Gauge', 'Eye', 'ArrowRight', 'AlertTriangle', 'Circle'],
+  [false, true, true, false, true, false]
+);
+
+const city2Steps: ManeuverStep[] = getSteps(
+  'city2Steps',
+  ['ArrowLeft', 'AlignCenter', 'AlertTriangle', 'Square', 'CornerDownRight', 'Eye'],
+  [false, true, true, false, false, true]
+);
+
+const city12Steps: ManeuverStep[] = getSteps(
+  'city12Steps',
+  ['Search', 'Target', 'Square', 'Eye', 'CheckCircle'],
+  [false, true, true, false, false]
+);
+
+const special1Steps: ManeuverStep[] = getSteps(
+  'special1Steps',
+  ['Gauge', 'Eye', 'ArrowRight', 'Activity', 'ArrowUp', 'Circle'],
+  [false, true, false, false, true, false]
+);
+
+const city11Steps: ManeuverStep[] = getSteps(
+  'city11Steps',
+  ['AlertTriangle', 'Target', 'Search', 'Eye', 'AlertTriangle', 'ArrowRight'],
+  [false, true, false, false, true, false]
+);
+
 // Parallel Parking Steps
 const parallelParkingSteps: ManeuverStep[] = getSteps(
   'parallelParkingSteps',
@@ -1076,6 +1107,206 @@ const vehicleCheckScenarios: LessonScenario[] = [
 const vehicleCheckGuidedPoints: GuidedPoint[] = getGuidedPoints('vehicleCheck', 'vehicle-check-gp');
 
 // Lessons Data
+// city-1: keeps the shared city question, adds four more
+const rightBeforeLeftQuiz: QuizQuestion[] = [...cityQuiz,
+  makeQuiz(
+    'quiz-rvl-farm',
+    'Ein Auto kommt von rechts aus einem Feldweg. Wer hat Vorfahrt?',
+    'A car comes from a farm track on your right. Who has priority?',
+    [['Das Auto aus dem Feldweg', 'The car from the track'], ['Du', 'You'], ['Wer zuerst da ist', 'Whoever is there first']],
+    'b',
+    'Wer aus einem Feldweg kommt, muss allen anderen Vorrang gewähren.',
+    'Anyone coming out of a farm track must give way to everyone else.'
+  ),
+  makeQuiz(
+    'quiz-rvl-zone30',
+    'Tempo-30-Zone ohne Schilder. Was gilt an der Kreuzung?',
+    'Tempo 30 zone, no signs. What applies at the junction?',
+    [['Rechts vor links', 'Right before left'], ['Die breitere Straße hat Vorfahrt', 'The wider road has priority'], ['Links vor rechts', 'Left before right']],
+    'a',
+    'Ohne Schilder und Ampeln gilt rechts vor links, auch in Tempo-30-Zonen.',
+    'Without signs or lights, right before left applies, in Tempo 30 zones too.'
+  ),
+  makeQuiz(
+    'quiz-rvl-calmed',
+    'Du verlässt einen verkehrsberuhigten Bereich. Was gilt?',
+    'You leave a traffic-calmed area. What applies?',
+    [['Rechts vor links', 'Right before left'], ['Du musst allen Vorrang gewähren', 'You must give way to everyone'], ['Du hast Vorfahrt', 'You have priority']],
+    'b',
+    'Beim Verlassen eines verkehrsberuhigten Bereichs gilt § 10 StVO: Du wartest.',
+    'When leaving a traffic-calmed area, § 10 StVO applies: you wait.'
+  ),
+  makeQuiz(
+    'quiz-rvl-allfour',
+    'Vier Autos kommen gleichzeitig an eine Kreuzung ohne Schilder. Was tust du?',
+    'Four cars arrive at once at an unsigned junction. What do you do?',
+    [['Wer zuerst da war, fährt', 'First to arrive goes'], ['Verständigung, zum Beispiel per Handzeichen', 'Agree, for example by hand signal'], ['Hupen und fahren', 'Honk and go']],
+    'b',
+    'Kommt von allen Seiten jemand, verständigt ihr euch.',
+    'If cars arrive from every side, you agree among yourselves.'
+  ),
+];
+
+// city-2: own question set (the stop-sign questions stay on city-12)
+const leftTurnQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-lt-oncoming',
+    'Du willst links abbiegen. Der Gegenverkehr fährt geradeaus. Wer fährt zuerst?',
+    'You want to turn left, oncoming traffic goes straight. Who goes first?',
+    [['Du', 'You'], ['Der Gegenverkehr', 'Oncoming'], ['Wer zuerst blinkt', 'Whoever signals first']],
+    'b',
+    'Der Gegenverkehr, der geradeaus fährt, hat Vorrang vor dem Linksabbieger.',
+    'Oncoming traffic going straight has priority over a left-turner.'
+  ),
+  makeQuiz(
+    'quiz-lt-position',
+    'Wie ordnest du dich auf einer Straße mit Gegenverkehr zum Linksabbiegen ein?',
+    'How do you position to turn left on a two-way road?',
+    [['Ganz rechts', 'Far right'], ['Bis zur Fahrbahnmitte', 'Up to the centre of the road'], ['Auf der Gegenfahrbahn', 'In the oncoming lane']],
+    'b',
+    'Zum Linksabbiegen ordnest du dich bis zur Fahrbahnmitte ein.',
+    'To turn left you move to the centre of the road.'
+  ),
+  makeQuiz(
+    'quiz-lt-tangent',
+    'Zwei Autos biegen sich gegenüber links ab, keine Markierung. Wie fahren sie normalerweise?',
+    'Two cars turn left facing each other, no markings. How do they normally turn?',
+    [['Voreinander', 'In front of each other'], ['Hintereinander, umeinander herum', 'Around each other'], ['Wer schneller ist', 'Whoever is faster']],
+    'a',
+    'Ohne andere Markierungen oder Vorgaben fahren sie in der Regel voreinander ab.',
+    'Without other markings or instructions they normally pass in front of each other.'
+  ),
+  makeQuiz(
+    'quiz-lt-tram',
+    'Eine Straßenbahn kommt dir entgegen, während du links abbiegen willst.',
+    'A tram comes towards you while you want to turn left.',
+    [['Du lässt sie durch', 'You let it pass'], ['Du darfst vor ihr abbiegen, wenn du schneller bist', 'You may turn first if you\'re faster'], ['Sie muss warten', 'It has to wait']],
+    'a',
+    'Entgegenkommende Straßenbahnen lässt du beim Linksabbiegen zuerst durch.',
+    'You let oncoming trams go first when turning left.'
+  ),
+  makeQuiz(
+    'quiz-lt-pedestrians',
+    'Fußgänger überqueren die Straße, in die du abbiegst.',
+    'Pedestrians are crossing the street you turn into.',
+    [['Kurz hupen und fahren', 'Honk and go'], ['Warten, bis sie drüben sind', 'Wait until they\'ve crossed'], ['Sie müssen warten, du hast Grün', 'They must wait, you have green']],
+    'b',
+    'Fußgänger, die die Straße überqueren, in die du abbiegst, lässt du zuerst gehen.',
+    'You let pedestrians crossing the street you turn into go first.'
+  ),
+];
+
+// city-12: keeps the three shared priority questions, adds two more
+const stopSignQuiz: QuizQuestion[] = [...priorityQuiz,
+  makeQuiz(
+    'quiz-stop-light-sign',
+    'Die Ampel zeigt Grün, an der Kreuzung steht aber ‚Vorfahrt gewähren‘. Was gilt?',
+    'The light is green but there is a give-way sign. What applies?',
+    [['Das Schild', 'The sign'], ['Die Ampel', 'The light'], ['Rechts vor links', 'Right before left']],
+    'b',
+    'Ampeln gehen vor Schildern.',
+    'Traffic lights override signs.'
+  ),
+  makeQuiz(
+    'quiz-giveway-stop',
+    '‚Vorfahrt gewähren‘ (Dreieck auf der Spitze): Musst du immer anhalten?',
+    'Give-way sign (inverted triangle): must you always stop?',
+    [['Ja, immer', 'Yes, always'], ['Nur wenn nötig, um Vorfahrt zu gewähren', 'Only if needed to give way'], ['Nein, du hast Vorfahrt', 'No, you have priority']],
+    'b',
+    'Du hältst nur an, wenn es nötig ist, um Vorfahrt zu gewähren.',
+    'You stop only if needed to give way.'
+  ),
+];
+
+// special-1: keeps the shared country-road question, adds four more
+const countryRoadLessonQuiz: QuizQuestion[] = [...countryRoadQuiz,
+  makeQuiz(
+    'quiz-cr-speed',
+    'Höchstgeschwindigkeit für Pkw außerorts ohne Schild?',
+    'Maximum speed for cars outside towns without a sign?',
+    [['80', '80'], ['100', '100'], ['120 km/h', '120 km/h']],
+    'b',
+    'Außerorts gilt für Pkw ohne Schild höchstens 100 km/h.',
+    'Outside towns, cars may go at most 100 km/h unless a sign says otherwise.'
+  ),
+  makeQuiz(
+    'quiz-cr-cyclist',
+    'Mindestabstand beim Überholen eines Radfahrers außerorts?',
+    'Minimum distance when overtaking a cyclist outside towns?',
+    [['1 m', '1 m'], ['1,5 m', '1.5 m'], ['2 m', '2 m']],
+    'c',
+    'Außerorts gilt beim Überholen von Radfahrern mindestens 2 m Abstand.',
+    'Outside towns, keep at least 2 m when overtaking cyclists.'
+  ),
+  makeQuiz(
+    'quiz-cr-highbeam',
+    'Darfst du auf einer durchgehend beleuchteten Landstraße Fernlicht nutzen?',
+    'May you use high beam on a continuously lit country road?',
+    [['Ja', 'Yes'], ['Nein', 'No'], ['Nur über 80 km/h', 'Only above 80 km/h']],
+    'b',
+    'Auf durchgehend beleuchteten Straßen ist Fernlicht nicht erlaubt.',
+    'High beam is not allowed on continuously lit roads.'
+  ),
+  makeQuiz(
+    'quiz-cr-keepright',
+    'Wann gilt das Rechtsfahrgebot?',
+    'When does the keep-right rule apply?',
+    [['Nur bei Gegenverkehr', 'Only with oncoming traffic'], ['Immer, auch in Kurven', 'Always, in bends too'], ['Nur auf Autobahnen', 'Only on motorways']],
+    'b',
+    'Das Rechtsfahrgebot gilt immer, besonders in Kurven.',
+    'The keep-right rule always applies, especially in bends.'
+  ),
+];
+
+// city-11: five questions
+const roadworksQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-rw-obstacle',
+    'Das Hindernis steht auf deiner Seite, kein Schild. Wer fährt zuerst?',
+    'The obstacle is on your side, no sign. Who goes first?',
+    [['Du', 'You'], ['Der Gegenverkehr', 'Oncoming traffic'], ['Das größere Fahrzeug', 'The larger vehicle']],
+    'b',
+    'Liegt das Hindernis auf deiner Seite, hat der Gegenverkehr Vorrang.',
+    'If the obstacle is on your side, oncoming traffic has priority.'
+  ),
+  makeQuiz(
+    'quiz-rw-arrows',
+    'Rote und schwarze Pfeile auf dem Schild vor der Engstelle bedeuten:',
+    'Red and black arrows on the sign before the bottleneck mean:',
+    [['Du hast Vorrang', 'You have priority'], ['Gegenverkehr hat Vorrang', 'Oncoming traffic has priority'], ['Einbahnstraße', 'One-way street']],
+    'b',
+    'Rot und schwarz heißt: Gegenverkehr hat Vorrang.',
+    'Red and black means oncoming traffic has priority.'
+  ),
+  makeQuiz(
+    'quiz-rw-yellow',
+    'Gelbe und weiße Markierungen sind beide sichtbar. Welche gelten?',
+    'Yellow and white markings are both visible. Which apply?',
+    [['Weiße', 'White'], ['Gelbe', 'Yellow'], ['Keine', 'Neither']],
+    'b',
+    'Gelbe Baustellenmarkierungen gelten vor den weißen.',
+    'Yellow roadwork markings override white ones.'
+  ),
+  makeQuiz(
+    'quiz-rw-zip',
+    'Wo fädelst du beim Reißverschluss ein?',
+    'Where do you merge in a zip merge?',
+    [['So früh wie möglich', 'As early as possible'], ['Unmittelbar am Beginn der Verengung', 'Right at the start of the narrowing'], ['Erst nach der Baustelle', 'Only after the roadworks']],
+    'b',
+    'Du fährst bis zum Beginn der Verengung und fädelst dort abwechselnd ein.',
+    'You drive up to where it narrows and merge alternately there.'
+  ),
+  makeQuiz(
+    'quiz-rw-width',
+    'Die Breitenangabe auf dem Schild gilt:',
+    'The width on the sign applies:',
+    [['Ohne Spiegel', 'Without mirrors'], ['Inklusive Spiegel', 'Including mirrors'], ['Nur für Lkw', 'Only for trucks']],
+    'b',
+    'Die Breitenangabe meint die tatsächliche Breite inklusive Spiegel.',
+    'The width means the real width including mirrors.'
+  ),
+];
+
 const basicsLessons: Lesson[] = [
   {
     id: 'basics-0',
@@ -1275,7 +1506,8 @@ const cityLessons: Lesson[] = [
     scenarios: [
       getScenario('rvl-hidden-right'),
     ],
-    quiz: cityQuiz,
+    steps: city1Steps,
+    quiz: rightBeforeLeftQuiz,
   },
   {
     id: 'city-2',
@@ -1300,7 +1532,8 @@ const cityLessons: Lesson[] = [
     guidedPoints: leftTurnGuidedPoints,
     scenarios: leftTurnScenarios,
     trafficSigns: [signPriorityRoadBending, signGreenArrow, signGreenArrowSignal],
-    quiz: priorityQuiz,
+    steps: city2Steps,
+    quiz: leftTurnQuiz,
   },
   {
     id: 'city-3',
@@ -1409,6 +1642,8 @@ const cityLessons: Lesson[] = [
     ...getLessonStrings('city-11'),
     completed: false,
     isPremium: true,
+    steps: city11Steps,
+    quiz: roadworksQuiz,
   },
   {
     id: 'city-12',
@@ -1513,7 +1748,8 @@ const cityLessons: Lesson[] = [
       getScenario('bending-priority-right-turn'),
     ],
     trafficSigns: [signStop, signYield, signPriorityRoadBending, signStopBending, signYieldBending],
-    quiz: priorityQuiz,
+    steps: city12Steps,
+    quiz: stopSignQuiz,
   },
   {
     id: 'city-13',
@@ -1532,7 +1768,8 @@ const specialLessons: Lesson[] = [
     chapterId: 'chapter-4',
     ...getLessonStrings('special-1'),
     scenarios: countryRoadScenarios,
-    quiz: countryRoadQuiz,
+    steps: special1Steps,
+    quiz: countryRoadLessonQuiz,
   },
   {
     id: 'special-2',

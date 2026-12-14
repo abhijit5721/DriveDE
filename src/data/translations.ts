@@ -1510,7 +1510,7 @@ export const TRANSLATIONS = {
                 title: 'Rechts vor Links',
                 description: 'Vorfahrt an Kreuzungen ohne Schilder (§ 8 StVO)',
                 tips: [
-                  { id: 'rvl-tip1', title: 'Überall möglich!', content: 'An Kreuzungen OHNE Ampel, Schilder oder Polizei. Auch in 30er-Zonen und verkehrsberuhigten Bereichen!', type: 'info' },
+                  { id: 'rvl-tip1', title: 'Überall möglich!', content: 'An Kreuzungen OHNE Ampel, Schilder oder Polizei. Auch in 30er-Zonen und verkehrsberuhigten Bereichen! Beim Verlassen eines verkehrsberuhigten Bereichs gilt aber § 10: Du wartest.', type: 'info' },
                   { id: 'rvl-tip2', title: '§ 10 StVO-Ausnahmen beachten!', content: 'Wer aus Grundstücken, Fußgängerzonen, verkehrsberuhigten Bereichen, Feld-/Waldwegen oder über einen abgesenkten Bordstein auf die Fahrbahn einfährt, muss allen anderen Vorrang gewähren.', type: 'warning' }
                 ],
                 scenarioSectionTitle: 'Spezielle Rechts-vor-Links Situationen',
@@ -1660,17 +1660,21 @@ export const TRANSLATIONS = {
               'city-11': {
                 title: 'Baustellen & Engstellen',
                 description: 'Einspurige Verkehrsführung und Hindernisse (§ 6 StVO)',
+                tips: [
+                  { id: 'cs-tip1', title: 'Breite beachten', content: 'Das Schild mit der Breitenangabe meint die tatsächliche Breite inklusive Spiegel.', type: 'warning' },
+                  { id: 'cs-tip2', title: 'Abstand halten', content: 'In Baustellen bremst der Verkehr oft plötzlich. Mehr Abstand als sonst.', type: 'info' }
+                ],
               },
               'city-12': {
                 title: 'Stoppschild & Vorfahrtzeichen',
                 description: 'Verhalten an Stoppschildern (§ 8 StVO) und Vorfahrtregelungen.',
                 guidedPoints: [
                   { id: 'stop-gp1', title: 'Das achteckige Stoppschild', content: 'An einem Stoppschild müssen Sie das Fahrzeug zum vollständigen Stillstand bringen, auch wenn kein anderes Auto kommt.' },
-                  { id: 'stop-gp2', title: 'Die 21-22-23-Regel', content: 'Zählen Sie im Geiste "21, 22, 23", wenn Sie stehen. Das stellt sicher, dass der Prüfer den Stillstand als solchen erkennt.' },
+                  { id: 'stop-gp2', title: 'Bewusst anhalten', content: 'Eine feste Sekundenzahl schreibt kein Gesetz vor. Fahrschulen raten zu etwa drei Sekunden, damit der Stillstand deutlich erkennbar ist.' },
                   { id: 'stop-gp3', title: 'Haltlinie vs. Sichtlinie', content: 'Zuerst an der Haltlinie stoppen. Wenn man dort nichts sieht, muss man sich vorsichtig zur Sichtlinie vortasten und ggf. erneut stoppen.' }
                 ],
                 tips: [
-                  { id: 'stop-tip1', title: 'Haltlinie missachten = Durchgefallen', content: 'Das Überrollen der Haltlinie ohne Stopp führt in der Prüfung sofort zum Nichtbestehen.', type: 'warning' }
+                  { id: 'stop-tip1', title: 'Rollen ist kein Halt', content: 'Alle Räder müssen stillstehen. Rollst du über die Haltlinie, gilt das in der Prüfung als schwerer Fehler und kann zum Nichtbestehen führen.', type: 'warning' }
                 ]
               },
               'city-13': {
@@ -1692,7 +1696,7 @@ export const TRANSLATIONS = {
                 scenarioSectionTitle: 'Landstraßen-Szenarien',
                 scenarioSectionSubtitle: 'Gefahren und Besonderheiten außerorts meistern',
                 tips: [
-                  { id: 'country-tip1', title: 'Überholverbot beachten', content: 'Durchgezogene Linie = Absolutes Überholverbot!', type: 'warning' }
+                  { id: 'country-tip1', title: 'Durchgezogene Linie', content: 'Du darfst sie nicht überfahren, auch nicht teilweise. Ein Überholen, bei dem du die Linie kreuzen müsstest, ist damit verboten.', type: 'warning' }
                 ]
               },
               'special-2': {
@@ -1814,6 +1818,45 @@ export const TRANSLATIONS = {
                 description: 'Realistische Simulation mit Zeitdruck und Feedback.'
               }
             },
+            city1Steps: [
+              { title: 'Kreuzung erkennen', description: 'Keine Ampel, kein Vorfahrtsschild, keine Polizei: Dann gilt rechts vor links (§ 8 StVO). Auch in Tempo-30-Zonen.' },
+              { title: 'Früh vom Gas', description: 'Wer warten muss, zeigt das durch mäßige Geschwindigkeit. Fahr so heran, dass du sicher anhalten kannst.' },
+              { title: 'Nach rechts schauen', description: 'Rechts zuerst, dann links. Verdeckt etwas die Sicht, tastest du dich langsam vor.' },
+              { title: 'Vorfahrt gewähren', description: 'Kommt jemand von rechts, lässt du ihn fahren. Er darf weder gefährdet noch wesentlich behindert werden.' },
+              { title: 'Ausnahmen', description: 'Wer aus Feld- oder Waldwegen, Grundstücken, Fußgängerzonen oder verkehrsberuhigten Bereichen kommt, muss immer warten, auch wenn er von rechts kommt.' },
+              { title: 'Alle gleichzeitig', description: 'Kommen von allen Seiten Autos, verständigt ihr euch, zum Beispiel per Handzeichen. Wer zuerst da war, hat keinen Vorrang.' },
+            ],
+            city2Steps: [
+              { title: 'Früh ankündigen', description: 'Spiegel, Blinker links, rechtzeitig und deutlich.' },
+              { title: 'Einordnen', description: 'Schulterblick links, dann bis zur Fahrbahnmitte einordnen, in Einbahnstraßen möglichst weit links. Auf Schienen nur, wenn keine Bahn behindert wird.' },
+              { title: 'Gegenverkehr hat Vorrang', description: 'Lass Gegenverkehr durch, der geradeaus fährt oder rechts abbiegt, auch Radfahrer, E-Scooter und Straßenbahnen.' },
+              { title: 'In der Kreuzung warten', description: 'Bei Grün fährst du in die Kreuzung ein und wartest dort mit geraden Rädern, bis eine Lücke kommt.' },
+              { title: 'Voreinander abbiegen', description: 'Biegen dir Autos ebenfalls links ab, fahrt ihr in der Regel voreinander vorbei, wenn Markierungen oder die Lage nichts anderes vorgeben.' },
+              { title: 'Fußgänger beachten', description: 'Überqueren Fußgänger die Straße, in die du abbiegst, wartest du. Danach zügig abbiegen.' },
+            ],
+            city12Steps: [
+              { title: 'Schild erkennen', description: 'Achteckig, rot, STOP: Du musst immer anhalten, auch wenn niemand kommt.' },
+              { title: 'Wo anhalten', description: 'An der Haltlinie. Ohne Haltlinie dort, wo du die Straße einsehen kannst, nicht am Schild.' },
+              { title: 'Vollständig stehen', description: 'Alle Räder stehen still. Rollen zählt nicht als Halt.' },
+              { title: 'Vortasten', description: 'Siehst du an der Haltlinie nicht genug, tastest du dich danach langsam bis zur Sichtlinie vor. Ist dort frei, darfst du ohne zweiten Stopp einfahren.' },
+              { title: 'Was geht vor?', description: 'Polizei vor Ampel, Ampel vor Schildern, Schilder vor rechts vor links.' },
+            ],
+            special1Steps: [
+              { title: 'Tempo', description: 'Außerorts max. 100 km/h für Pkw, wenn nichts anderes ausgeschildert ist. Bei Sicht unter 50 m durch Nebel, Schnee oder Regen max. 50 km/h.' },
+              { title: 'Halte die Sichtweite ein', description: 'Fahr nur so schnell, dass du innerhalb der Strecke anhalten kannst, die du überblickst.' },
+              { title: 'Rechts fahren', description: 'Rechtsfahrgebot gilt immer, besonders in Kurven und vor Kuppen.' },
+              { title: 'Kurven', description: 'Vor der Kurve bremsen, in der Kurve gleichmäßig fahren, den Blick zum Kurvenausgang.' },
+              { title: 'Überholen', description: 'Nur, wenn du die ganze Strecke überblickst, der Gegenverkehr nicht behindert wird und du deutlich schneller bist. Zu Radfahrern mindestens 2 m Abstand.' },
+              { title: 'Licht', description: 'Fernlicht nur ohne Gegenverkehr und nicht auf durchgehend beleuchteten Straßen. Bei Gegenverkehr rechtzeitig abblenden.' },
+            ],
+            city11Steps: [
+              { title: 'Früh erkennen', description: 'Baustellenschilder, Leitbaken und Tempolimits ankündigen. Geschwindigkeit rechtzeitig anpassen.' },
+              { title: 'Wer wartet?', description: 'Liegt das Hindernis auf deiner Seite, lässt du den Gegenverkehr zuerst durch (§ 6 StVO).' },
+              { title: 'Schilder gehen vor', description: 'Das Schild mit rotem und schwarzem Pfeil heißt: Gegenverkehr hat Vorrang. Das Schild mit weißem und rotem Pfeil heißt: Du hast Vorrang.' },
+              { title: 'Vorbeifahren ankündigen', description: 'Ausscheren und Wiedereinordnen wie beim Überholen: Spiegel, Blinker, Schulterblick.' },
+              { title: 'Gelb vor Weiß', description: 'Gelbe Baustellenmarkierungen gelten vor den weißen. Folge den gelben Linien. (§ 39 StVO)' },
+              { title: 'Reißverschluss', description: 'Endet ein Fahrstreifen, fährst du bis zum Beginn der Verengung und fädelst dort abwechselnd ein.' },
+            ],
             basics1Steps: [
               { title: 'Sitzabstand', description: 'Tritt Kupplung (oder Bremse) ganz durch. Dein Knie soll dabei noch leicht gebeugt sein, nicht durchgestreckt.' },
               { title: 'Rückenlehne', description: 'Lehne möglichst aufrecht, Schulterblätter liegen an. Zum Airbag bleiben etwa 25 bis 30 cm.' },
@@ -1979,7 +2022,7 @@ export const TRANSLATIONS = {
               ],
               priority: [
                 { title: 'Das achteckige Stoppschild', content: 'An einem Stoppschild müssen Sie das Fahrzeug zum vollständigen Stillstand bringen, auch wenn kein anderes Auto kommt.' },
-                { title: 'Die 21-22-23-Regel', content: 'Zählen Sie im Geiste "21, 22, 23", wenn Sie stehen. Das stellt sicher, dass der Prüfer den Stillstand als solchen erkennt.' },
+                { title: 'Bewusst anhalten', content: 'Eine feste Sekundenzahl schreibt kein Gesetz vor. Fahrschulen raten zu etwa drei Sekunden, damit der Stillstand deutlich erkennbar ist.' },
                 { title: 'Abknickende Vorfahrt verstehen', content: 'Folgen Sie der dicken Linie, müssen Sie blinken. Fahren Sie geradeaus (verlassen die Vorfahrt), dürfen Sie nicht blinken. Achten Sie auf Vorrang gegenüber anderen Abbiegern.' },
                 { title: 'Haltlinie vs. Sichtlinie', content: 'Zuerst an der Haltlinie stoppen. Wenn man dort nichts sieht, muss man sich vorsichtig zur Sichtlinie vortasten und ggf. erneut stoppen.' },
                 { title: 'Warten an der Nebenstraße', content: 'Wenn Sie von der dünnen Linie in die abknickende Vorfahrt einfahren, müssen Sie allen auf der Hauptstraße (dicke Linie) Vorrang gewähren.' }
@@ -4122,7 +4165,7 @@ export const TRANSLATIONS = {
                 title: 'Right Before Left',
                 description: 'Priority at intersections without signs (§ 8 StVO)',
                 tips: [
-                  { id: 'rvl-tip1', title: 'Possible Everywhere!', content: 'At intersections WITHOUT traffic lights, signs or police. Also in 30-zones and traffic-calmed areas!', type: 'info' },
+                  { id: 'rvl-tip1', title: 'Possible Everywhere!', content: 'At intersections WITHOUT traffic lights, signs or police. Also in 30-zones and traffic-calmed areas! When you leave a traffic-calmed area, § 10 applies instead: you wait.', type: 'info' },
                   { id: 'rvl-tip2', title: 'Note the § 10 StVO exceptions!', content: 'Anyone entering the road from properties, pedestrian zones, traffic-calmed areas, field/forest tracks, or over a lowered curb must yield to all other traffic.', type: 'warning' }
                 ],
                 scenarioSectionTitle: 'Special Right-before-Left Situations',
@@ -4282,17 +4325,21 @@ export const TRANSLATIONS = {
               'city-11': {
                 title: 'Construction Sites & Bottlenecks',
                 description: 'Single-lane traffic and obstacles (§ 6 StVO)',
+                tips: [
+                  { id: 'cs-tip1', title: 'Mind the width', content: 'The width sign gives the real width including mirrors.', type: 'warning' },
+                  { id: 'cs-tip2', title: 'Keep your distance', content: 'Traffic often brakes suddenly in roadworks. Keep more distance than usual.', type: 'info' }
+                ],
               },
               'city-12': {
                 title: 'Stop Sign & Priority Signs',
                 description: 'Behavior at stop signs (§ 8 StVO) and priority regulations.',
                 guidedPoints: [
                   { id: 'stop-gp1', title: 'The octagonal Stop sign', content: 'At a Stop sign, you must bring the vehicle to a complete standstill, even if no other car is coming.' },
-                  { id: 'stop-gp2', title: 'The 21-22-23 rule', content: 'Count "21, 22, 23" in your head when you have stopped. This ensures the examiner recognizes the standstill as such.' },
+                  { id: 'stop-gp2', title: 'Stop on purpose', content: 'No law sets a number of seconds. Driving schools suggest about three seconds so the full stop is clearly visible.' },
                   { id: 'stop-gp3', title: 'Stop line vs. Line of sight', content: 'First stop at the stop line. If you can\'t see anything from there, you must creep forward to the line of sight and stop again if necessary.' }
                 ],
                 tips: [
-                  { id: 'stop-tip1', title: 'Ignoring the stop line = Fail', content: 'Rolling over the stop line without stopping leads to immediate failure in the exam.', type: 'warning' }
+                  { id: 'stop-tip1', title: 'Rolling is not stopping', content: 'All wheels must come to a standstill. Rolling over the stop line counts as a serious error in the exam and can make you fail.', type: 'warning' }
                 ]
               },
               'city-13': {
@@ -4314,7 +4361,7 @@ export const TRANSLATIONS = {
                 scenarioSectionTitle: 'Country Road Scenarios',
                 scenarioSectionSubtitle: 'Mastering hazards and specifics outside built-up areas',
                 tips: [
-                  { id: 'country-tip1', title: 'Observe No Passing Zones', content: 'Solid line = Absolutely no overtaking!', type: 'warning' }
+                  { id: 'country-tip1', title: 'Solid line', content: 'You must not cross it, not even partly. Any overtaking that would need you to cross it is therefore not allowed.', type: 'warning' }
                 ]
               },
               'special-2': {
@@ -4436,6 +4483,45 @@ export const TRANSLATIONS = {
                 description: 'Realistic simulation with time pressure and feedback.'
               }
             },
+            city1Steps: [
+              { title: 'Spot the junction', description: 'No lights, no priority sign, no police: right before left applies (§ 8 StVO). Tempo 30 zones too.' },
+              { title: 'Ease off early', description: 'If you have to wait, show it by approaching at a moderate speed, slow enough to stop safely.' },
+              { title: 'Look right', description: 'Right first, then left. If something blocks your view, edge forward slowly.' },
+              { title: 'Give way', description: 'If someone comes from the right, let them go. They must not be endangered or significantly held up.' },
+              { title: 'Exceptions', description: 'Anyone coming out of a farm or forest track, a driveway, a pedestrian zone or a traffic-calmed area always waits, even from the right.' },
+              { title: 'Everyone at once', description: 'If cars arrive from every side, agree among yourselves, for example by hand signal. Being there first gives no priority.' },
+            ],
+            city2Steps: [
+              { title: 'Signal early', description: 'Mirror, left indicator, early and clearly.' },
+              { title: 'Position', description: 'Left shoulder check, then move to the centre of the road, in one-way streets as far left as possible. Onto tram rails only if no tram is held up.' },
+              { title: 'Oncoming has priority', description: 'Let oncoming traffic go straight or turn right first, including cyclists, e-scooters and trams.' },
+              { title: 'Wait in the junction', description: 'On green, move into the junction and wait there with straight wheels until there is a gap.' },
+              { title: 'Turn in front', description: 'If oncoming cars also turn left, you normally pass in front of each other, unless markings or the situation say otherwise.' },
+              { title: 'Watch pedestrians', description: 'If pedestrians cross the street you turn into, you wait. Then complete the turn smoothly.' },
+            ],
+            city12Steps: [
+              { title: 'Recognise the sign', description: 'Octagonal, red, STOP: you must always stop, even if nobody is coming.' },
+              { title: 'Where to stop', description: 'At the stop line. Without one, where you can see the crossing road, not at the sign post.' },
+              { title: 'Full stop', description: 'All wheels stand still. Rolling does not count as stopping.' },
+              { title: 'Edge forward', description: 'If you can\'t see enough at the line, edge forward slowly to where you can. If it\'s clear, you may go without a second stop.' },
+              { title: 'What wins?', description: 'Police beat traffic lights, lights beat signs, signs beat right before left.' },
+            ],
+            special1Steps: [
+              { title: 'Speed', description: 'Outside towns max 100 km/h for cars unless signed otherwise. Under 50 m visibility in fog, snow or rain, max 50 km/h.' },
+              { title: 'Within sight', description: 'Only drive fast enough to stop within the distance you can see.' },
+              { title: 'Keep right', description: 'Keep right at all times, especially in bends and before crests.' },
+              { title: 'Bends', description: 'Brake before the bend, drive steadily through it, look towards the exit.' },
+              { title: 'Overtaking', description: 'Only if you can see the whole distance, oncoming traffic isn\'t held up and you\'re clearly faster. Keep at least 2 m from cyclists.' },
+              { title: 'Lights', description: 'High beam only without oncoming traffic and not on continuously lit roads. Dip in good time for oncoming traffic.' },
+            ],
+            city11Steps: [
+              { title: 'Spot it early', description: 'Signs, delineator posts and speed limits announce it. Adjust your speed in time.' },
+              { title: 'Who waits?', description: 'If the obstacle is on your side, let oncoming traffic through first (§ 6 StVO).' },
+              { title: 'Signs override', description: 'Sign with a red and a black arrow: oncoming traffic has priority. Sign with a white and a red arrow: you have priority.' },
+              { title: 'Signal the move', description: 'Pulling out and back in work like overtaking: mirror, indicator, shoulder check.' },
+              { title: 'Yellow beats white', description: 'Yellow roadwork markings override white ones. Follow the yellow lines. (§ 39 StVO)' },
+              { title: 'Zip merge', description: 'When a lane ends, drive up to where it narrows and merge alternately there.' },
+            ],
             basics1Steps: [
               { title: 'Seat distance', description: 'Press the clutch (or brake) all the way down. Your knee should still be slightly bent, not locked straight.' },
               { title: 'Backrest', description: 'Backrest as upright as you can, shoulder blades touching it. Keep about 25 to 30 cm to the airbag.' },
@@ -4599,7 +4685,7 @@ export const TRANSLATIONS = {
               ],
               priority: [
                 { title: 'The Octagonal Stop Sign', content: 'At a stop sign, you must come to a complete standstill, even if no other car is coming.' },
-                { title: 'The 21-22-23 Rule', content: 'Count "21, 22, 23" in your head when stopped. This ensures the examiner recognizes the standstill as such.' },
+                { title: 'Stop on purpose', content: 'No law sets a number of seconds. Driving schools suggest about three seconds so the full stop is clearly visible.' },
                 { title: 'Understand Bending Priority', content: 'If you follow the thick line, you must signal. If you go straight (leaving the priority road), you must not signal. Watch for priority over other turners.' },
                 { title: 'Stop Line vs. Sight Line', content: 'First stop at the stop line. If you cannot see from there, creep forward to the line of sight and stop again if necessary.' }
               ],
