@@ -54,9 +54,15 @@ interface FormProps {
   /** Called when the user leaves for the sign-in dialog, so a floating host can close itself. */
   onLeave?: () => void;
   testPrefix?: string;
+  /** Replaces the default button label (t.secureCta) of the email step. */
+  ctaLabel?: string;
+  /** Replaces the default footer line (t.secureFooter). */
+  footerText?: string;
+  /** Called at the start of the email submit and of Google; returning false aborts. */
+  beforeSubmit?: (via: 'email' | 'google') => boolean;
 }
 
-export function SecureAccountForm({ trigger, tone = 'light', onSecured, onLeave, testPrefix = 'secure-sheet' }: FormProps) {
+export function SecureAccountForm({ trigger, tone = 'light', onSecured, onLeave, testPrefix = 'secure-sheet', ctaLabel, footerText, beforeSubmit }: FormProps) {
   const language = useAppStore((s) => s.language);
   const t = TRANSLATIONS[language].account;
   const dark = tone === 'dark';
@@ -93,6 +99,7 @@ export function SecureAccountForm({ trigger, tone = 'light', onSecured, onLeave,
 
   const submitEmail = async (e: FormEvent) => {
     e.preventDefault();
+    if (beforeSubmit && !beforeSubmit('email')) return;
     setError(null);
     if (!(await requestCode())) return;
     trackFunnel('email_added', { via: 'email', from: trigger === 'account' ? 'account' : `prompt_${trigger}` });
@@ -118,6 +125,7 @@ export function SecureAccountForm({ trigger, tone = 'light', onSecured, onLeave,
   };
 
   const google = async () => {
+    if (beforeSubmit && !beforeSubmit('google')) return;
     setError(null);
     setLoading(true);
     setPendingTrigger(trigger);
@@ -198,7 +206,7 @@ export function SecureAccountForm({ trigger, tone = 'light', onSecured, onLeave,
               disabled={loading}
               className="w-full rounded-2xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50"
             >
-              {t.secureCta}
+              {ctaLabel ?? t.secureCta}
             </button>
           </form>
         </>
@@ -235,7 +243,7 @@ export function SecureAccountForm({ trigger, tone = 'light', onSecured, onLeave,
           </div>
         </form>
       )}
-      <p className={`text-center text-[11px] ${muted}`}>{t.secureFooter}</p>
+      <p className={`text-center text-[11px] ${muted}`}>{footerText ?? t.secureFooter}</p>
     </div>
   );
 }

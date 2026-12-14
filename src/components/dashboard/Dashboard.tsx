@@ -14,6 +14,7 @@ import { filterChaptersForSelection, filterLessonsForSelection } from '../../uti
 import type { TabType } from '../../types';
 import { ExamReadinessGauge } from './ExamReadinessGauge';
 import { ExamCountdown } from './ExamCountdown';
+import { ExamPlanCard } from './ExamPlanCard';
 import { TRANSLATIONS } from '../../data/translations';
 import { DrivingInsights } from './DrivingInsights';
 import { calculateTotalReadiness } from '../../utils/readiness';
@@ -199,6 +200,7 @@ export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimu
               </button>
             {/* DRI-50: the exam date entered on the landing page (or here) becomes a daily countdown */}
             <ExamCountdown />
+            <ExamPlanCard />
           </div>
         </div>
         

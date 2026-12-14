@@ -28,6 +28,7 @@ import type {
 } from '../types';
 import {
   ensureProfileFromState,
+  syncExamDate,
   syncCompletedLesson,
   syncDrivingSession,
   deleteDrivingSessionFromCloud,
@@ -150,6 +151,8 @@ export const useAppStore = create<AppState>()(
       darkMode: false,
       isPublicReportEnabled: true,
       examDate: null,
+      examMailOptIn: false,
+      marketingOptIn: false,
       licenseType: null,
       learningPath: null,
       transmissionType: null,
@@ -251,7 +254,15 @@ export const useAppStore = create<AppState>()(
 
       setHasVisited: (hasVisited: boolean) => set({ hasVisited }),
 
-      setExamDate: (date: string | null) => set({ examDate: date }),
+      setExamDate: (date: string | null) => {
+        set({ examDate: date });
+        // signed-in accounts keep the date on the server (exam-plan mail reads it there)
+        if (get().authStatus === 'signed_in') void syncExamDate(date);
+      },
+
+      setExamMailOptIn: (value: boolean) => set({ examMailOptIn: value }),
+
+      setMarketingOptIn: (value: boolean) => set({ marketingOptIn: value }),
 
       setHasCompletedOnboarding: (value: boolean) => set({ hasCompletedOnboarding: value }),
 
@@ -733,6 +744,8 @@ export const useAppStore = create<AppState>()(
           authDisplayName: null,
           authUserId: null,
           authIsAnonymous: false,
+          examMailOptIn: false,
+          marketingOptIn: false,
         });
       },
 

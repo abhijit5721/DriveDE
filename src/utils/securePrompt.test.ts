@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { MAX_PROMPTS, SECURE_PROMPT_KEY, markPromptDismissed, markPromptShown, pickTrigger, readPromptState, setLinkConflict, setPendingSecure, setPendingTrigger, type SecurePromptState } from './securePrompt';
+import { MAX_PROMPTS, setPendingExamPlan, setPendingMarketing, SECURE_PROMPT_KEY, markPromptDismissed, markPromptShown, pickTrigger, readPromptState, setLinkConflict, setPendingSecure, setPendingTrigger, type SecurePromptState } from './securePrompt';
 
 // Node's experimental localStorage global shadows jsdom's here (no clear()), so use a plain map.
 const memoryStorage = (): Storage => {
@@ -15,7 +15,7 @@ const memoryStorage = (): Storage => {
 };
 
 const base = { isAnonymous: true, lessons: 0, drives: 0, onTrial: true, trialDaysLeft: 6 };
-const fresh: SecurePromptState = { shown: [], lastDismissedAt: null, pendingEmail: null, pendingTrigger: null, linkConflict: false };
+const fresh: SecurePromptState = { shown: [], lastDismissedAt: null, pendingEmail: null, pendingTrigger: null, linkConflict: false, pendingExamPlan: null, pendingMarketing: false };
 const st = (o: Partial<SecurePromptState>): SecurePromptState => ({ ...fresh, ...o });
 
 describe('pickTrigger', () => {
@@ -27,8 +27,9 @@ describe('pickTrigger', () => {
     expect(pickTrigger(base, fresh)).toBeNull();
   });
 
-  it('asks after the first lesson, and prefers the first drive when both exist', () => {
-    expect(pickTrigger({ ...base, lessons: 1 }, fresh)).toBe('first_lesson');
+  it('never picks first_lesson (the exam-plan card replaced it) but still asks after a drive', () => {
+    expect(pickTrigger({ ...base, lessons: 1 }, fresh)).toBeNull();
+    expect(pickTrigger({ ...base, lessons: 5, drives: 0, trialDaysLeft: 6 }, fresh)).not.toBe('first_lesson');
     expect(pickTrigger({ ...base, lessons: 1, drives: 1 }, fresh)).toBe('first_drive');
   });
 
@@ -105,5 +106,38 @@ describe('prompt bookkeeping', () => {
     markPromptShown('trial_ended');
     markPromptShown('first_situation');
     expect(readPromptState().shown).toEqual(['trial_ended', 'first_situation']);
+  });
+
+  it('keeps exam_plan as a pending trigger source', () => {
+    localStorage.setItem(SECURE_PROMPT_KEY, '{"pendingTrigger":"exam_plan"}');
+    expect(readPromptState().pendingTrigger).toBe('exam_plan');
+    setPendingTrigger('exam_plan');
+    expect(readPromptState().pendingTrigger).toBe('exam_plan');
+  });
+
+  it('round-trips pendingExamPlan and survives other setters', () => {
+    setPendingExamPlan({ examDate: '2027-01-15', marketing: true });
+    expect(readPromptState().pendingExamPlan).toEqual({ examDate: '2027-01-15', marketing: true });
+    setPendingTrigger('exam_plan');
+    setLinkConflict(false);
+    expect(readPromptState().pendingExamPlan).toEqual({ examDate: '2027-01-15', marketing: true });
+    setPendingExamPlan({ examDate: null, marketing: false });
+    expect(readPromptState().pendingExamPlan).toEqual({ examDate: null, marketing: false });
+    setPendingExamPlan(null);
+    expect(readPromptState().pendingExamPlan).toBeNull();
+  });
+
+  it('reads a malformed pendingExamPlan as null', () => {
+    localStorage.setItem(SECURE_PROMPT_KEY, '{"pendingExamPlan":"x"}');
+    expect(readPromptState().pendingExamPlan).toBeNull();
+  });
+
+  it('round-trips pendingMarketing', () => {
+    setPendingMarketing(true);
+    expect(readPromptState().pendingMarketing).toBe(true);
+    setPendingTrigger('exam_plan');
+    expect(readPromptState().pendingMarketing).toBe(true);
+    setPendingMarketing(false);
+    expect(readPromptState().pendingMarketing).toBe(false);
   });
 });

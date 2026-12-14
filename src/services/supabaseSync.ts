@@ -12,6 +12,7 @@
 
 import type { LicenseType, AppState, DrivingSession, LearningPathType, TransmissionType } from '../types';
 import { getSupabase } from '../lib/supabase';
+import { isSyncableExamDate } from '../utils/examPlan';
 import { deriveIsPremium, deriveActiveExpiry, derivePaidSince } from '../utils/entitlement';
 import { get as getIDB, set as setIDB, del as delIDB } from 'idb-keyval';
 
@@ -254,6 +255,8 @@ export async function ensureProfileFromState(state: AppState, isRetry: boolean =
         fixed_costs: state.userProgress.fixedCosts,
         is_public_report_enabled: state.isPublicReportEnabled,
         has_completed_onboarding: state.hasCompletedOnboarding,
+        // only a date the column accepts: one CHECK violation would fail the whole profile sync
+        ...(isSyncableExamDate(state.examDate) ? { exam_date: state.examDate } : {}),
       });
 
       if (error) {
@@ -282,6 +285,59 @@ export async function ensureProfileFromState(state: AppState, isRetry: boolean =
       }, 2000);
     }
   });
+}
+
+/** Writes (or clears) the exam date on the own profile row. Dates outside the column's range are skipped. */
+export async function syncExamDate(examDate: string | null): Promise<{ error: any }> {
+  if (examDate !== null && !isSyncableExamDate(examDate)) return { error: null };
+  const supabase = await getSupabase();
+  if (!supabase) return { error: new Error('Supabase not configured') };
+  const userId = await getCurrentUserId();
+  if (!userId) return { error: new Error('No user session') };
+  const { error } = await supabase.from('profiles_secure').update({ exam_date: examDate }).eq('id', userId);
+  if (error) console.error('[DB-Sync] FAILED to sync exam date:', error.message);
+  return { error: error ?? null };
+}
+
+/**
+ * Exam-plan opt-in (card on the dashboard). The consent stamps are set by the server
+ * (migration 030 ignores the client's timestamp), so any non-null value means "yes".
+ * marketing is only ever written as true here: leaving it out never revokes an earlier opt-in.
+ */
+export async function syncExamPlan({ examDate, optIn, marketing }: { examDate: string | null; optIn: boolean; marketing: boolean }): Promise<{ error: any }> {
+  const supabase = await getSupabase();
+  if (!supabase) return { error: new Error('Supabase not configured') };
+  const userId = await getCurrentUserId();
+  if (!userId) return { error: new Error('No user session') };
+  const { data, error } = await supabase
+    .from('profiles_secure')
+    .update({
+      ...(isSyncableExamDate(examDate) ? { exam_date: examDate } : {}),
+      exam_mail_opt_in_at: optIn ? new Date().toISOString() : null,
+      ...(marketing ? { marketing_opt_in_at: new Date().toISOString() } : {}),
+    })
+    .eq('id', userId)
+    .select('id');
+  if (error) console.error('[DB-Sync] FAILED to sync exam plan:', error.message);
+  // no row updated (profile not created yet) counts as a failure so the caller retries
+  if (!error && (!data || data.length === 0)) return { error: new Error('No profile row updated') };
+  return { error: error ?? null };
+}
+
+/** Marketing consent (sales mails). true sets the stamp (the server writes now()), false clears it. */
+export async function syncMarketingOptIn(value: boolean): Promise<{ error: any }> {
+  const supabase = await getSupabase();
+  if (!supabase) return { error: new Error('Supabase not configured') };
+  const userId = await getCurrentUserId();
+  if (!userId) return { error: new Error('No user session') };
+  const { data, error } = await supabase
+    .from('profiles_secure')
+    .update({ marketing_opt_in_at: value ? new Date().toISOString() : null })
+    .eq('id', userId)
+    .select('id');
+  if (error) console.error('[DB-Sync] FAILED to sync marketing opt-in:', error.message);
+  if (!error && (!data || data.length === 0)) return { error: new Error('No profile row updated') };
+  return { error: error ?? null };
 }
 
 export async function syncCompletedLesson(lessonId: string, isRetry = false): Promise<{ error: any }> {
@@ -476,6 +532,9 @@ export async function hydrateFromSupabase() {
       visionTest: 7,
     },
     isPublicReportEnabled: profile?.is_public_report_enabled ?? true,
+    examDate: (profile?.exam_date ?? null) as string | null,
+    examMailOptIn: !!profile?.exam_mail_opt_in_at,
+    marketingOptIn: !!profile?.marketing_opt_in_at,
     // Server-side trial record (migration 021). Reconciled with the local copy
     // by resolveTrial() so a wiped device cannot mint a fresh trial.
     serverTrial: {

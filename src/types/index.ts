@@ -298,12 +298,18 @@ export interface AppState {
   hasCompletedOnboarding: boolean;
   /** Practical exam date as YYYY-MM-DD, set from the landing-page trainer or the dashboard (DRI-50). */
   examDate: string | null;
+  /** The account has opted in to the exam-plan mails (server column exam_mail_opt_in_at). Not persisted locally. */
+  examMailOptIn: boolean;
+  /** The account ticked the marketing consent (server column marketing_opt_in_at). Not persisted locally. */
+  marketingOptIn: boolean;
   activeTab: TabType;
   curriculumViewMode: 'quest' | 'list';
   setCurriculumViewMode: (mode: 'quest' | 'list') => void;
   setActiveTab: (tab: TabType) => void;
   setHasVisited: (hasVisited: boolean) => void;
   setExamDate: (date: string | null) => void;
+  setExamMailOptIn: (value: boolean) => void;
+  setMarketingOptIn: (value: boolean) => void;
   setHasCompletedOnboarding: (value: boolean) => void;
   setLanguage: (lang: Language) => void;
   toggleDarkMode: () => void;

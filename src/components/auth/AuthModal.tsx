@@ -9,6 +9,7 @@ import { getSupabase, isSupabaseConfigured } from '../../lib/supabase';
 import { signInWithProvider, isEmailRegisteredLocally, registerEmailLocally, signInWithEmailCode, verifyEmailCode } from '../../services/auth';
 import { trackFunnel } from '../../services/AnalyticsService';
 import { useAppStore } from '../../store/useAppStore';
+import { setPendingMarketing } from '../../utils/securePrompt';
 import { validatePassword, getPasswordErrorMessage } from '../../utils/validation';
 import { cn } from '../../utils/cn';
 
@@ -30,6 +31,8 @@ export function AuthModal({ onClose }: AuthModalProps) {
   // "Mit E-Mail-Code anmelden": email, then the 8-digit code from the mail (no password)
   const [codeStep, setCodeStep] = useState<null | 'ask' | 'enter'>(null);
   const [code, setCode] = useState('');
+  // sign-up only: optional consent for tips and offers by email (written after sign-in, see App.tsx)
+  const [marketing, setMarketing] = useState(false);
 
   const copy = useMemo(() => {
     const isDe = language === 'de';
@@ -77,6 +80,7 @@ export function AuthModal({ onClose }: AuthModalProps) {
       confirmCode: isDe ? 'Code bestätigen' : 'Confirm code',
       codeNoAccount: isDe ? 'Zu dieser E-Mail gibt es kein Konto. Registriere dich zuerst.' : 'There is no account for this email. Sign up first.',
       codeWrong: isDe ? 'Der Code stimmt nicht oder ist abgelaufen.' : 'The code is wrong or expired.',
+      marketing: isDe ? 'Auch Tipps und Angebote zu DriveDE Pro per E-Mail' : 'Also send me tips and offers about DriveDE Pro',
       codeRate: isDe ? 'Zu viele Versuche. Warte eine Minute und versuch es noch einmal.' : 'Too many attempts. Wait a minute and try again.',
     };
   }, [language, mode]);
@@ -97,6 +101,7 @@ export function AuthModal({ onClose }: AuthModalProps) {
       return;
     }
 
+    if (mode === 'signup') setPendingMarketing(marketing);
     setLoading(true);
     trackFunnel('google_started', { from: 'auth_modal' });
 
@@ -208,6 +213,7 @@ export function AuthModal({ onClose }: AuthModalProps) {
       return;
     }
 
+    if (mode === 'signup') setPendingMarketing(marketing);
     setLoading(true);
 
     try {
@@ -287,6 +293,18 @@ export function AuthModal({ onClose }: AuthModalProps) {
         )}
 
         <div className="mb-4 space-y-3">
+          {mode === 'signup' && (
+            <label className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300">
+              <input
+                type="checkbox"
+                checked={marketing}
+                onChange={(e) => setMarketing(e.target.checked)}
+                data-testid="signup-marketing"
+                className="mt-0.5"
+              />
+              {copy.marketing}
+            </label>
+          )}
           <button
             onClick={handleGoogleSignIn}
             disabled={loading}

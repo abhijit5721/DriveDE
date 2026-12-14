@@ -17,14 +17,15 @@ import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp, AppLaunchUrl } from '@capacitor/app';
 import { useAppStore } from './store/useAppStore';
 import { getSupabase } from './lib/supabase';
-import { hydrateFromSupabase, syncDrivingSession, syncCompletedLesson, ensureProfileFromState } from './services/supabaseSync';
+import { hydrateFromSupabase, syncDrivingSession, syncCompletedLesson, ensureProfileFromState, syncExamPlan, syncMarketingOptIn } from './services/supabaseSync';
 import { checkAndUnlockAchievements } from './utils/achievements';
 import { resolveTrial } from './utils/trialSync';
 import { recordDeviceTrial } from './utils/deviceTrial';
 import { startCheckout, consumePendingPurchase } from './services/checkout';
 import { syncStructuredData } from './utils/seoSchema';
 import { signOut, subscribeToAuthChanges, isAnonymousUser, refreshIfPending } from './services/auth';
-import { readPromptState, setLinkConflict, setPendingSecure, setPendingTrigger } from './utils/securePrompt';
+import { readPromptState, setLinkConflict, setPendingExamPlan, setPendingMarketing, setPendingSecure, setPendingTrigger } from './utils/securePrompt';
+import { markExamPlanCardOptedIn } from './utils/examPlanCard';
 import { analyticsService, trackFunnel, scrubAuthUrl } from './services/AnalyticsService';
 
 // A failed Google/email sign-in comes back as #error=...&error_code=... (or ?error=).
@@ -436,11 +437,46 @@ export default function App() {
               trial_day: trialDay,
             });
           }
+          // Exam-plan card: write the opt-in once the account has an email. On failure the
+          // stash (and the trigger) stay, so the next auth event retries.
+          const examPlanStash = readPromptState();
+          let examPlanRetry = false;
+          if (!isAnonymousUser(user) && examPlanStash.pendingExamPlan) {
+            if (examPlanStash.pendingTrigger === 'exam_plan') {
+              const { examDate, marketing } = examPlanStash.pendingExamPlan;
+              const { error: planError } = await syncExamPlan({ examDate, optIn: true, marketing });
+              if (planError) {
+                examPlanRetry = true;
+              } else {
+                trackFunnel('exam_plan_opt_in', { has_exam_date: !!examDate, marketing });
+                if (marketing) {
+                  trackFunnel('marketing_opt_in_changed', { value: true, source: 'exam_plan' });
+                  useAppStore.setState({ marketingOptIn: true });
+                }
+                markExamPlanCardOptedIn();
+                useAppStore.setState({ examMailOptIn: true });
+                setPendingExamPlan(null);
+              }
+            } else {
+              // the account was secured some other way: the card's answers were never confirmed
+              setPendingExamPlan(null);
+            }
+          }
+          // Sign-up form's marketing tick: written once the user is signed in with an email. Kept on failure.
+          if (!isAnonymousUser(user) && readPromptState().pendingMarketing) {
+            const { error: marketingError } = await syncMarketingOptIn(true);
+            if (!marketingError) {
+              trackFunnel('marketing_opt_in_changed', { value: true, source: 'signup' });
+              useAppStore.setState({ marketingOptIn: true });
+              setPendingMarketing(false);
+            }
+          }
           if (!isAnonymousUser(user) && (readPromptState().pendingEmail || readPromptState().pendingTrigger || readPromptState().linkConflict)) {
             setPendingSecure(null, null);
             setPendingTrigger(null);
             setLinkConflict(false);
           }
+          if (examPlanRetry) setPendingTrigger('exam_plan');
           const displayName = user.user_metadata?.full_name || user.email || null;
           console.log(`[App] Auth state changed: ${user.email} (ID: ${user.id})`);
           setAuthState(user.email || null, 'signed_in', displayName, user.id, isAnonymousUser(user));
@@ -572,6 +608,10 @@ export default function App() {
                             intendedPlan: (trial.intendedPlan ?? state.intendedPlan) as typeof state.intendedPlan,
                           }),
                     isPublicReportEnabled: remoteData.isPublicReportEnabled,
+                    // the account's exam date fills an empty device; a local date is pushed by ensureProfileFromState
+                    examDate: state.examDate ?? remoteData.examDate,
+                    examMailOptIn: remoteData.examMailOptIn,
+                    marketingOptIn: remoteData.marketingOptIn,
                     licenseType: remoteData.licenseType || state.licenseType,
                     learningPath: remoteData.learningPath || state.learningPath,
                     transmissionType: remoteData.transmissionType || state.transmissionType,

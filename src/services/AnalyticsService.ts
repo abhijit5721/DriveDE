@@ -38,6 +38,12 @@
  *   secure_code_submitted an emailed 8-digit code was entered (props: ok)
  *   secure_email_error   adding the email failed (props: trigger, code)
  *   account_secured      an anonymous account now has an email or Google identity (props: via, trigger, trial_state: running|expired, trial_day)
+ *   exam_plan_card_shown the dashboard exam-plan card was at least half visible, once per session (props: placement, has_exam_date, lessons_done, trial_day)
+ *   exam_plan_card_dismissed the card was closed (props: seconds_visible, dismiss_count)
+ *   exam_plan_date_set   an exam date was picked in the card (props: source)
+ *   exam_plan_submitted  the card form was submitted (props: via, has_exam_date, marketing)
+ *   exam_plan_opt_in     the opt-in reached the account (props: has_exam_date, marketing)
+ *   marketing_opt_in_changed the marketing consent was switched (props: value, source: signup|account|exam_plan)
  *   first_step_click     a new user used the dashboard's first-step card (props: action, lesson)
  *   scenario_answered    an exam situation answer was checked (props: scenario, covered, total)
  *   scenario_minitest    the quick check after it was answered (props: scenario, correct)
@@ -467,6 +473,12 @@ export type FunnelEvent =
   | 'feedback_dismissed'
   | 'auth_error'
   | 'account_secured'
+  | 'exam_plan_card_shown'
+  | 'exam_plan_card_dismissed'
+  | 'exam_plan_date_set'
+  | 'exam_plan_submitted'
+  | 'exam_plan_opt_in'
+  | 'marketing_opt_in_changed'
   | 'first_step_click'
   | 'scenario_answered'
   | 'scenario_minitest'

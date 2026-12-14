@@ -291,6 +291,31 @@ const getSteps = (
   }));
 };
 
+// Basics chapter steps
+const basics1Steps: ManeuverStep[] = getSteps(
+  'basics1Steps',
+  ['ArrowRight', 'AlignCenter', 'Eye', 'AlertTriangle', 'Target', 'Lock', 'Search'],
+  [false, false, false, true, false, true, true]
+);
+
+const basics1bSteps: ManeuverStep[] = getSteps(
+  'basics1bSteps',
+  ['Eye', 'Search', 'ArrowLeft', 'ArrowRight', 'CornerDownRight', 'CheckCircle'],
+  [false, true, true, true, true, false]
+);
+
+const basics2Steps: ManeuverStep[] = getSteps(
+  'basics2Steps',
+  ['Gauge', 'Eye', 'Target', 'ArrowUp', 'AlertTriangle', 'Square', 'Lock'],
+  [false, true, false, false, false, true, false]
+);
+
+const basics2aSteps: ManeuverStep[] = getSteps(
+  'basics2aSteps',
+  ['Activity', 'Circle', 'Gauge', 'Eye', 'ArrowUp', 'Square', 'Lock'],
+  [false, true, false, true, false, false, true]
+);
+
 // Parallel Parking Steps
 const parallelParkingSteps: ManeuverStep[] = getSteps(
   'parallelParkingSteps',
@@ -630,6 +655,205 @@ const mirrorQuiz: QuizQuestion[] = [
   }
 ];
 
+// Compact builder for three-option questions (ids a/b/c)
+const makeQuiz = (
+  id: string,
+  questionDe: string,
+  questionEn: string,
+  options: [string, string][],
+  correctOptionId: 'a' | 'b' | 'c',
+  explanationDe: string,
+  explanationEn: string
+): QuizQuestion => ({
+  id,
+  questionDe,
+  questionEn,
+  options: options.map(([textDe, textEn], i) => ({ id: ['a', 'b', 'c'][i], textDe, textEn })),
+  correctOptionId,
+  explanationDe,
+  explanationEn,
+});
+
+// basics-1: keeps the shared seat question, adds four more
+const seatingQuiz: QuizQuestion[] = [
+  ...basicsQuiz,
+  makeQuiz(
+    'quiz-seat-hands',
+    'Wo hast du die Hände beim Fahren am Lenkrad?',
+    'Where do your hands go on the wheel?',
+    [['10 und 2 Uhr', '10 and 2'], ['9 und 3 Uhr', '9 and 3'], ['Eine Hand oben auf 12 Uhr', 'One hand at 12']],
+    'b',
+    '9 und 3 Uhr gibt dir die beste Kontrolle und hält die Arme aus dem Airbag-Bereich.',
+    '9 and 3 gives the best control and keeps your arms clear of the airbag.'
+  ),
+  makeQuiz(
+    'quiz-seat-headrest',
+    'Wie hoch stellst du die Kopfstütze ein?',
+    'How high do you set the head restraint?',
+    [['Auf Höhe des Nackens', 'Level with your neck'], ['Oberkante etwa auf Höhe des Scheitels', 'Top edge about level with the top of your head'], ['Ganz unten, damit sie nicht stört', 'All the way down so it is out of the way']],
+    'b',
+    'Die Oberkante liegt höchstens auf Höhe deines Scheitels, so schützt die Kopfstütze bei einem Auffahrunfall deinen Nacken.',
+    'The top edge sits at most level with the top of your head, so the restraint protects your neck in a rear-end crash.'
+  ),
+  makeQuiz(
+    'quiz-seat-knee',
+    'Kupplung ganz durchgetreten: Wie ist dein Knie?',
+    'Clutch pressed all the way: how is your knee?',
+    [['Ganz durchgestreckt', 'Fully straight'], ['Leicht gebeugt', 'Slightly bent'], ['Stark angewinkelt, Sitz ganz vorne', 'Sharply bent, seat all the way forward']],
+    'b',
+    'Bei ganz durchgetretener Kupplung soll das Knie noch leicht gebeugt sein, nicht durchgestreckt.',
+    'With the clutch fully pressed, your knee should still be slightly bent, not locked straight.'
+  ),
+  makeQuiz(
+    'quiz-seat-sidemirror',
+    'Was zeigt dir der Außenspiegel richtig eingestellt?',
+    'Correctly set, what does the side mirror show?',
+    [['Nur das eigene Auto', 'Only your own car'], ['Nur Straße, kein Stück vom Auto', 'Only road, none of your car'], ['Einen schmalen Streifen vom eigenen Auto, sonst Straße', 'A thin strip of your own car, the rest road']],
+    'c',
+    'Beim Außenspiegel sieht man einen schmalen Streifen vom eigenen Auto, der Rest ist Straße.',
+    'In the side mirror you see a thin strip of your own car, the rest is road.'
+  ),
+];
+
+// basics-1b: keeps the shared shoulder-check question, adds four more
+const shoulderCheckQuiz: QuizQuestion[] = [
+  ...mirrorQuiz,
+  makeQuiz(
+    'quiz-sb-coverage',
+    'Was deckt der Schulterblick ab?',
+    'What does the shoulder check cover?',
+    [['Den Bereich vor dem Auto', 'The area in front'], ['Den toten Winkel, den die Spiegel nicht zeigen', 'The blind spot the mirrors miss'], ['Die Ampel', 'The traffic light']],
+    'b',
+    'Kein Spiegel deckt den toten Winkel ab, dafür gibt es den Schulterblick.',
+    'No mirror covers the blind spot, that is what the shoulder check is for.'
+  ),
+  makeQuiz(
+    'quiz-sb-order',
+    'In welcher Reihenfolge beim Fahrstreifenwechsel?',
+    'Order for a lane change?',
+    [['Lenken, Blinker, Spiegel', 'Steer, indicate, mirror'], ['Spiegel, Blinker, Schulterblick', 'Mirror, indicator, shoulder check'], ['Schulterblick, Lenken, Blinker', 'Shoulder check, steer, indicate']],
+    'b',
+    'Erst Spiegel, dann Blinker, dann Schulterblick, und erst danach lenkst du.',
+    'Mirror first, then indicator, then shoulder check, and only then do you steer.'
+  ),
+  makeQuiz(
+    'quiz-sb-kerb',
+    'Du fährst vom rechten Fahrbahnrand an. Über welche Schulter schaust du?',
+    'You pull away from the right-hand kerb. Which shoulder?',
+    [['Links', 'Left'], ['Rechts', 'Right'], ['Gar nicht, der Spiegel reicht', 'None, the mirror is enough']],
+    'a',
+    'Beim Anfahren vom Rand blinkst du links und schaust über die linke Schulter.',
+    'When moving off from the kerb you indicate left and look over your left shoulder.'
+  ),
+  makeQuiz(
+    'quiz-sb-assist',
+    'Dein Auto hat eine Rückfahrkamera und Totwinkel-Assistent. Brauchst du den Schulterblick noch?',
+    'Your car has a reversing camera and blind-spot assist. Do you still need the shoulder check?',
+    [['Nein', 'No'], ['Ja, die Systeme ersetzen ihn nicht', 'Yes, the systems don\'t replace it'], ['Nur nachts', 'Only at night']],
+    'b',
+    'Kamera und Assistent ersetzen den Schulterblick nicht.',
+    'Camera and assistant do not replace the shoulder check.'
+  ),
+];
+
+// basics-2: manual start/stop
+const startStopManualQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-start-indicate',
+    'Musst du beim Anfahren vom Fahrbahnrand blinken?',
+    'Must you indicate when moving off from the kerb?',
+    [['Nur wenn Verkehr kommt', 'Only if traffic is coming'], ['Ja, immer (§ 10 StVO)', 'Yes, always (§ 10 StVO)'], ['Nein', 'No']],
+    'b',
+    'Beim Anfahren vom Rand ist der Blinker Pflicht (§ 10 StVO).',
+    'Indicating is required when moving off from the kerb (§ 10 StVO).'
+  ),
+  makeQuiz(
+    'quiz-start-bitepoint',
+    'Was ist der Schleifpunkt?',
+    'What is the biting point?',
+    [['Wenn die Kupplung ganz oben ist', 'When the clutch is fully up'], ['Der Punkt, an dem das Auto zu ziehen beginnt', 'The point where the car starts to pull'], ['Wenn der Motor aufheult', 'When the engine revs']],
+    'b',
+    'Am Schleifpunkt zieht das Auto leicht und der Motor brummt etwas tiefer.',
+    'At the biting point the car starts to pull and the engine note drops a little.'
+  ),
+  makeQuiz(
+    'quiz-start-hill',
+    'Wann löst du am Berg die Handbremse?',
+    'When do you release the handbrake on a hill?',
+    [['Vor dem Gang einlegen', 'Before selecting gear'], ['Wenn du am Schleifpunkt merkst, dass das Auto zieht', 'When you feel the car pull at the biting point'], ['Wenn das Auto schon rollt', 'Once the car is already rolling']],
+    'b',
+    'Erst wenn du am Schleifpunkt merkst, dass das Auto zieht, lösen, so rollst du nicht zurück.',
+    'Release it only once you feel the car pull at the biting point, so you don\'t roll back.'
+  ),
+  makeQuiz(
+    'quiz-start-stall',
+    'Warum trittst du kurz vor dem Stillstand die Kupplung?',
+    'Why press the clutch just before stopping?',
+    [['Damit der Motor nicht ausgeht', 'So the engine doesn\'t stall'], ['Um stärker zu bremsen', 'To brake harder'], ['Um Sprit zu sparen', 'To save fuel']],
+    'a',
+    'Kurz vor dem Stillstand die Kupplung zu treten verhindert, dass der Motor ausgeht.',
+    'Pressing the clutch just before the car stops keeps the engine from stalling.'
+  ),
+  makeQuiz(
+    'quiz-start-shoulder',
+    'Über welche Schulter schaust du vor dem Anfahren vom rechten Rand?',
+    'Which shoulder before moving off from the right kerb?',
+    [['Rechts', 'Right'], ['Links', 'Left'], ['Keine', 'Neither']],
+    'b',
+    'Vor dem Anfahren schaust du über die linke Schulter.',
+    'Before moving off you look over your left shoulder.'
+  ),
+];
+
+// basics-2a: automatic start/stop
+const startStopAutoQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-auto-brake',
+    'Was musst du tun, bevor du von P auf D schaltest?',
+    'What do you do before shifting from P to D?',
+    [['Gas geben', 'Press the gas'], ['Fuß auf die Bremse', 'Foot on the brake'], ['Feststellbremse anziehen', 'Pull the parking brake']],
+    'b',
+    'Du schaltest auf D oder R mit dem Fuß auf der Bremse.',
+    'You select D or R with your foot on the brake.'
+  ),
+  makeQuiz(
+    'quiz-auto-foot',
+    'Welchen Fuß benutzt du im Automatikauto für die Pedale?',
+    'Which foot works the pedals in an automatic?',
+    [['Links Bremse, rechts Gas', 'Left brake, right gas'], ['Nur den rechten', 'Right foot only'], ['Beide abwechselnd', 'Both, alternating']],
+    'b',
+    'Gas und Bremse bedienst du nur mit dem rechten Fuß.',
+    'You work gas and brake with your right foot only.'
+  ),
+  makeQuiz(
+    'quiz-auto-code78',
+    'Was bedeutet die Schlüsselzahl 78 im Führerschein?',
+    'What does code 78 on the licence mean?',
+    [['Brille nötig', 'Glasses required'], ['Nur Automatikfahrzeuge', 'Automatic vehicles only'], ['Probezeit', 'Probation period']],
+    'b',
+    'Die Schlüsselzahl 78 bedeutet: nur Automatik.',
+    'Code 78 means automatic only.'
+  ),
+  makeQuiz(
+    'quiz-auto-creep',
+    'Du stehst mit D an der Ampel und nimmst den Fuß von der Bremse. Was passiert?',
+    'You\'re stopped in D at a light and lift your foot off the brake. What happens?',
+    [['Nichts', 'Nothing'], ['Das Auto kriecht los', 'The car creeps forward'], ['Der Motor geht aus', 'The engine stops']],
+    'b',
+    'Das Auto kriecht los, außer Autohold ist eingeschaltet.',
+    'The car creeps forward, unless Autohold is on.'
+  ),
+  makeQuiz(
+    'quiz-auto-secure',
+    'Wie sicherst du das Automatikauto beim Abstellen?',
+    'How do you secure an automatic when you park?',
+    [['N und Fuß weg', 'N and feet off'], ['P und Feststellbremse', 'P and parking brake'], ['D und Motor aus', 'D and engine off']],
+    'b',
+    'Im Stand auf P schalten und die Feststellbremse anziehen.',
+    'Once stopped, shift to P and set the parking brake.'
+  ),
+];
+
 const techQuiz: QuizQuestion[] = [
   {
     id: 'quiz-oil',
@@ -872,7 +1096,8 @@ const basicsLessons: Lesson[] = [
     completed: false,
     licenseType: 'both',
     isPremium: false,
-    quiz: basicsQuiz,
+    steps: basics1Steps,
+    quiz: seatingQuiz,
   },
   {
     id: 'basics-1b',
@@ -881,7 +1106,8 @@ const basicsLessons: Lesson[] = [
     completed: false,
     licenseType: 'both',
     isPremium: false,
-    quiz: mirrorQuiz,
+    steps: basics1bSteps,
+    quiz: shoulderCheckQuiz,
   },
   {
     id: 'basics-1a',
@@ -904,7 +1130,8 @@ const basicsLessons: Lesson[] = [
     manualOnly: true,
     licenseType: 'manual',
     isPremium: false,
-    quiz: basicsQuiz,
+    steps: basics2Steps,
+    quiz: startStopManualQuiz,
   },
   {
     id: 'basics-2a',
@@ -914,7 +1141,8 @@ const basicsLessons: Lesson[] = [
     automaticOnly: true,
     licenseType: 'automatic',
     isPremium: false,
-    quiz: basicsQuiz,
+    steps: basics2aSteps,
+    quiz: startStopAutoQuiz,
   },
   {
     id: 'basics-3',

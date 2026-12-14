@@ -4,7 +4,7 @@
  */
 
 import { useState } from 'react';
-import { User, LogIn, LogOut, Cloud, Globe, Moon, Sun, RefreshCcw, FileText, RotateCcw, AlertCircle, CheckCircle2, Crown, ChevronRight, Zap, Share2, X, Shield, Download, Trophy, Wallet } from 'lucide-react';
+import { User, LogIn, LogOut, Cloud, Globe, Moon, Sun, RefreshCcw, FileText, RotateCcw, AlertCircle, CheckCircle2, Crown, ChevronRight, Zap, Share2, X, Shield, Download, Trophy, Wallet, Mail } from 'lucide-react';
 import type { TabType } from '../../types';
 import { useAppStore } from '../../store/useAppStore';
 import { cn } from '../../utils/cn';
@@ -13,7 +13,7 @@ import { signInWithProvider } from '../../services/auth';
 import { trackFunnel } from '../../services/AnalyticsService';
 import GoogleLogo from '../../assets/google-logo.svg';
 import { SecureAccountForm } from './SecureAccountForm';
-import { syncAllData } from '../../services/supabaseSync';
+import { syncAllData, syncMarketingOptIn } from '../../services/supabaseSync';
 import { QRCodeCanvas } from 'qrcode.react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { TRANSLATIONS } from '../../data/translations';
@@ -48,6 +48,8 @@ export function Account({ onOpenAuth, onSignOut, onDeleteAccount, onChangePath, 
     licenseType,
     isPublicReportEnabled,
     setPublicReportEnabled,
+    marketingOptIn,
+    setMarketingOptIn,
   } = useAppStore();
   
   const [authMessage, setAuthMessage] = useState<string | null>(null);
@@ -378,6 +380,39 @@ export function Account({ onOpenAuth, onSignOut, onDeleteAccount, onChangePath, 
               </div>
               <span className={cn('rounded-full px-3 py-1 text-xs font-semibold', isPublicReportEnabled ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200')}>
                 {isPublicReportEnabled ? t.on : t.off}
+              </span>
+            </button>
+          )}
+
+          {authStatus === 'signed_in' && !authIsAnonymous && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={marketingOptIn}
+              data-testid="account-marketing-toggle"
+              onClick={async () => {
+                const next = !marketingOptIn;
+                setMarketingOptIn(next);
+                const { error } = await syncMarketingOptIn(next);
+                if (error) {
+                  setMarketingOptIn(!next);
+                } else {
+                  trackFunnel('marketing_opt_in_changed', { value: next, source: 'account' });
+                }
+              }}
+              className="flex w-full items-center justify-between rounded-xl border border-slate-200 px-4 py-3 text-left transition hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-700/50"
+            >
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-700">
+                  <Mail className={cn('h-5 w-5', marketingOptIn ? 'text-blue-500' : 'text-slate-400')} />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white">{t.marketingToggle}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{t.marketingToggleDesc}</p>
+                </div>
+              </div>
+              <span className={cn('rounded-full px-3 py-1 text-xs font-semibold', marketingOptIn ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200')}>
+                {marketingOptIn ? t.on : t.off}
               </span>
             </button>
           )}

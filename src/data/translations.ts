@@ -246,6 +246,8 @@ export const TRANSLATIONS = {
       shareWithInstructor: 'Report mit Fahrlehrer teilen',
       publicReportToggle: 'Bericht-Sichtbarkeit',
       publicReportToggleDesc: 'Erlaube deinem Fahrlehrer den Zugriff auf deinen Lernfortschritt via Link.',
+      marketingToggle: 'Tipps und Angebote per E-Mail',
+      marketingToggleDesc: 'Auch Tipps und Angebote zu DriveDE Pro per E-Mail. Jederzeit abschaltbar.',
       openingGoogle: 'Google wird geöffnet …',
       continueWithGoogle: 'Mit Google fortfahren',
       signInEmail: 'E-Mail anmelden',
@@ -279,6 +281,20 @@ export const TRANSLATIONS = {
       anonymousSignOutWarn: 'Dein Konto hat noch keine E-Mail. Wenn du dich abmeldest, kommst du nicht mehr an deinen Fortschritt. Trotzdem abmelden?',
       guestBadge: 'Gast',
       guestBadgeLabel: 'Konto ohne E-Mail, jetzt sichern',
+      examPlanCard: {
+        title: 'Dein Plan bis zur Prüfung',
+        body: 'Trag dein Prüfungsdatum und deine E-Mail ein. Wir schicken dir jede Woche deinen Plan und erinnern dich 7 Tage und 1 Tag vor der Prüfung.',
+        dateLabel: 'Prüfungsdatum',
+        noDate: 'Ich habe noch keinen Termin',
+        examOn: 'Prüfung am {date}',
+        marketing: 'Auch Tipps und Angebote zu DriveDE Pro per E-Mail',
+        cta: 'Plan per E-Mail bekommen',
+        later: 'Nicht jetzt',
+        close: 'Schließen',
+        footer: 'Nur Wochenplan und Erinnerungen, abmelden mit einem Klick in jeder Mail. Dein Fortschritt wird dabei in deinem Konto gesichert.',
+        done: 'Fertig. Dein erster Plan kommt morgen früh.',
+        dateError: 'Bitte wähle ein Datum in den nächsten 12 Monaten.',
+      },
       securePrompt: {
         first_lesson: { title: 'Erste Lektion geschafft', body: 'Dein Fortschritt liegt bisher nur in diesem Browser. Mit einer E-Mail bleibt er erhalten.' },
         first_drive: { title: 'Deine Fahrt ist gespeichert, aber nur hier', body: 'Fahrten und Fehlerprotokolle liegen bisher nur auf diesem Gerät. Mit einer E-Mail gehen sie nicht verloren.' },
@@ -1378,14 +1394,16 @@ export const TRANSLATIONS = {
                 title: 'Sitzposition & Spiegel',
                 description: 'Die richtige Einstellung für sicheres Fahren',
                 tips: [
-                  { id: 'seat-tip1', title: 'Alles im Griff', content: 'Prüfen Sie vor Fahrtbeginn, ob Sie die Kupplung ganz durchtreten können, ohne das Bein ganz durchzustrecken.', type: 'info' }
+                  { id: 'seat-tip1', title: 'Alles im Griff', content: 'Prüfen Sie vor Fahrtbeginn, ob Sie die Kupplung ganz durchtreten können, ohne das Bein ganz durchzustrecken.', type: 'info' },
+                  { id: 'seat-tip2', title: 'Einstellen in der Prüfung', content: 'In der Prüfung gehört das Einstellen zur fahrtechnischen Vorbereitung. Nimm dir Zeit dafür, das wirkt sicher und nicht langsam.', type: 'info' }
                 ]
               },
               'basics-1b': {
                 title: 'Schulterblick: Pflichtsituationen',
                 description: 'Die wichtigste Beobachtungsroutine für Anfahren, Abbiegen, Spurwechsel, Vorbeifahren und Parken.',
                 tips: [
-                  { id: 'sb-tip1', title: 'Sichtbarkeit zählt', content: 'Der Schulterblick muss für den Prüfer deutlich als Kopfbewegung erkennbar sein.', type: 'warning' }
+                  { id: 'sb-tip1', title: 'Sichtbarkeit zählt', content: 'Der Schulterblick muss für den Prüfer deutlich als Kopfbewegung erkennbar sein.', type: 'warning' },
+                  { id: 'sb-tip2', title: 'Prüfungsbewertung', content: 'In der Prüfung zählt ein fehlender Schulterblick zur Verkehrsbeobachtung. Wie schwer er wiegt, hängt davon ab, ob jemand gefährdet wurde. Mach ihn deutlich sichtbar.', type: 'info' }
                 ]
               },
               'basics-1a': {
@@ -1398,7 +1416,8 @@ export const TRANSLATIONS = {
                 title: 'Anfahren & Anhalten (Schaltgetriebe)',
                 description: 'Motor starten, Kupplung bedienen, losfahren und sicher anhalten',
                 tips: [
-                  { id: 'start-tip1', title: 'Gefühlvoll einkuppeln', content: 'Suchen Sie den Schleifpunkt und geben Sie dabei nur ganz leicht Gas.', type: 'info' }
+                  { id: 'start-tip1', title: 'Gefühlvoll einkuppeln', content: 'Suchen Sie den Schleifpunkt und geben Sie dabei nur ganz leicht Gas.', type: 'info' },
+                  { id: 'start-tip2', title: 'Abwürgen', content: 'Abwürgen passiert jedem. Ruhig bleiben, Kupplung treten, neu starten und erneut schauen, bevor du losfährst.', type: 'info' }
                 ]
               },
               'basics-2a': {
@@ -1406,7 +1425,8 @@ export const TRANSLATIONS = {
                 description: 'Motor starten, Wählhebel bedienen, losfahren und sicher anhalten',
                 tips: [
                   { id: 'start-auto-tip1', title: 'Wählhebelstellungen', content: 'P = Parken, R = Rückwärts, N = Neutral, D = Drive (Vorwärts). Immer mit Fuß auf der Bremse schalten!', type: 'info' },
-                  { id: 'start-auto-tip2', title: 'Kriechfunktion', content: 'Automatik-Fahrzeuge rollen in D oder R langsam ohne Gas (Kriechfunktion). Bremse halten beim Stehen!', type: 'warning' }
+                  { id: 'start-auto-tip2', title: 'Kriechfunktion', content: 'Automatik-Fahrzeuge rollen in D oder R langsam ohne Gas (Kriechfunktion). Bremse halten beim Stehen!', type: 'warning' },
+                  { id: 'start-auto-tip3', title: 'Schlüsselzahl 78', content: 'Machst du die Prüfung auf Automatik, steht im Führerschein die Schlüsselzahl 78 (nur Automatik). Mit B197 und Schaltschulung in der Fahrschule entfällt diese Einschränkung.', type: 'info' }
                 ]
               },
               'basics-3': {
@@ -1794,6 +1814,41 @@ export const TRANSLATIONS = {
                 description: 'Realistische Simulation mit Zeitdruck und Feedback.'
               }
             },
+            basics1Steps: [
+              { title: 'Sitzabstand', description: 'Tritt Kupplung (oder Bremse) ganz durch. Dein Knie soll dabei noch leicht gebeugt sein, nicht durchgestreckt.' },
+              { title: 'Rückenlehne', description: 'Lehne möglichst aufrecht, Schulterblätter liegen an. Zum Airbag bleiben etwa 25 bis 30 cm.' },
+              { title: 'Sitzhöhe', description: 'Deine Augen sind etwa auf halber Höhe der Windschutzscheibe, und du siehst alle Anzeigen.' },
+              { title: 'Kopfstütze', description: 'So hoch wie möglich, die Oberkante höchstens auf Höhe deines Scheitels. Bei einem Auffahrunfall schützt sie deinen Nacken.' },
+              { title: 'Lenkrad', description: 'Schultern an der Lehne, Arm ausstrecken: Das Handgelenk liegt oben auf dem Lenkradkranz. Gefahren wird mit beiden Händen auf 9 und 3 Uhr.' },
+              { title: 'Gurt', description: 'Der Gurt läuft über die Schultermitte, nicht am Hals, und das Beckenband tief über dem Becken.' },
+              { title: 'Spiegel', description: 'Erst einstellen, wenn du sitzt und angeschnallt bist. Innenspiegel: die ganze Heckscheibe. Außenspiegel: ein schmaler Streifen vom eigenen Auto, der Rest Straße. Den toten Winkel deckt kein Spiegel ab, dafür gibt es den Schulterblick.' },
+            ],
+            basics1bSteps: [
+              { title: 'Warum?', description: 'Jeder Außenspiegel hat einen toten Winkel. Radfahrer, Roller oder ein Auto daneben siehst du dort nur mit einem Blick über die Schulter.' },
+              { title: 'Reihenfolge', description: 'Innenspiegel, Außenspiegel, Blinker, Schulterblick. Erst dann lenkst du.' },
+              { title: 'Anfahren vom Rand', description: 'Blinker links und Blick über die linke Schulter, bevor du losfährst. Wer vom Rand anfährt, darf niemanden gefährden (§ 10 StVO).' },
+              { title: 'Fahrstreifenwechsel und Überholen', description: 'Blick auf die Seite, auf die du wechselst. Ein Wechsel ist nur erlaubt, wenn eine Gefährdung ausgeschlossen ist (§ 7 StVO).' },
+              { title: 'Abbiegen', description: 'Vor dem Einordnen und noch einmal vor dem Abbiegen auf den Verkehr hinter dir achten (§ 9 StVO). Beim Rechtsabbiegen besonders auf Radfahrer rechts neben dir.' },
+              { title: 'Aussteigen', description: 'Vor dem Öffnen der Tür nach hinten schauen. Tipp: mit der rechten Hand öffnen (Holländischer Griff), dann dreht sich dein Oberkörper automatisch mit.' },
+            ],
+            basics2Steps: [
+              { title: 'Vorbereiten', description: 'Kupplung ganz durchtreten, ersten Gang einlegen. Der rechte Fuß steht auf der Bremse.' },
+              { title: 'Schauen und Blinken', description: 'Innenspiegel, linker Außenspiegel, Blinker links, Schulterblick links. Beim Anfahren vom Rand ist der Blinker Pflicht (§ 10 StVO).' },
+              { title: 'Schleifpunkt finden', description: 'Kupplung langsam kommen lassen, bis das Auto leicht zieht und der Motor etwas tiefer brummt. Der Punkt ist bei jedem Auto etwas anders.' },
+              { title: 'Losfahren', description: 'Am Schleifpunkt Handbremse lösen, etwas Gas geben und die Kupplung gefühlvoll ganz kommen lassen. Den Blinker wieder ausschalten.' },
+              { title: 'Am Berg', description: 'Handbremse angezogen lassen, bis du am Schleifpunkt merkst, dass das Auto zieht. Erst dann lösen, so rollst du nicht zurück.' },
+              { title: 'Anhalten', description: 'Spiegel, rechts blinken, gleichmäßig bremsen. Kurz bevor das Auto steht, Kupplung durchtreten, damit der Motor nicht ausgeht.' },
+              { title: 'Sichern', description: 'Handbremse anziehen, Gang heraus (Leerlauf), dann Füße von den Pedalen. Beim Abstellen am Berg zusätzlich einen Gang einlegen.' },
+            ],
+            basics2aSteps: [
+              { title: 'Starten', description: 'Rechter Fuß fest auf der Bremse. Der Motor startet nur in P oder N.' },
+              { title: 'Nur der rechte Fuß', description: 'Gas und Bremse bedienst du nur mit dem rechten Fuß. Der linke bleibt ruhig auf der Fußstütze.' },
+              { title: 'Fahrstufe wählen', description: 'Mit dem Fuß auf der Bremse auf D (vorwärts) oder R (rückwärts) schalten. Nur im Stand wechseln.' },
+              { title: 'Schauen und Blinken', description: 'Spiegel, Blinker links, Schulterblick links. Beim Anfahren vom Rand ist der Blinker Pflicht (§ 10 StVO).' },
+              { title: 'Losfahren', description: 'Feststellbremse lösen und die Bremse langsam freigeben. Das Auto kriecht los, dann vorsichtig Gas geben. Mit Autohold fährt das Auto erst los, wenn du Gas gibst.' },
+              { title: 'Anhalten', description: 'Spiegel, rechts blinken, gleichmäßig bremsen und auf der Bremse bleiben. Der Wagen kriecht sonst weiter.' },
+              { title: 'Sichern', description: 'Im Stand auf P schalten und die Feststellbremse anziehen. Erst dann den Fuß von der Bremse nehmen.' },
+            ],
             parallelParkingSteps: [
               { title: 'Parklücke bewusst auswählen', description: 'Fahren Sie langsam und wählen Sie eine Lücke, die realistisch groß genug ist. Im Zweifel lieber weiterfahren als hektisch eine zu enge Lücke erzwingen.' },
               { title: 'Neben dem vorderen Fahrzeug anhalten', description: 'Rechts blinken und parallel neben dem vorderen Fahrzeug anhalten. Ein praxistauglicher Referenzpunkt ist oft: Ihr rechter Außenspiegel steht ungefähr auf Höhe von dessen B-Säule oder hinterem Türbereich.' },
@@ -2809,6 +2864,8 @@ export const TRANSLATIONS = {
       shareWithInstructor: 'Share report with instructor',
       publicReportToggle: 'Report Visibility',
       publicReportToggleDesc: 'Allow your instructor to access your progress via the shared link.',
+      marketingToggle: 'Tips and offers by email',
+      marketingToggleDesc: 'Also send me tips and offers about DriveDE Pro. Switch off any time.',
       openingGoogle: 'Opening Google …',
       continueWithGoogle: 'Continue with Google',
       signInEmail: 'Sign in with email',
@@ -2842,6 +2899,20 @@ export const TRANSLATIONS = {
       anonymousSignOutWarn: 'Your account has no email yet. If you sign out, you will not get back to your progress. Sign out anyway?',
       guestBadge: 'Guest',
       guestBadgeLabel: 'Account without email, secure it now',
+      examPlanCard: {
+        title: 'Your plan until the exam',
+        body: 'Add your exam date and email. We send you a plan every week and remind you 7 days and 1 day before your exam.',
+        dateLabel: 'Exam date',
+        noDate: 'I don\'t have a date yet',
+        examOn: 'Exam on {date}',
+        marketing: 'Also send me tips and offers about DriveDE Pro',
+        cta: 'Get the plan by email',
+        later: 'Not now',
+        close: 'Close',
+        footer: 'Only the weekly plan and reminders, unsubscribe with one click in any mail. Your progress gets saved to your account too.',
+        done: 'Done. Your first plan arrives tomorrow morning.',
+        dateError: 'Please pick a date within the next 12 months.',
+      },
       securePrompt: {
         first_lesson: { title: 'First lesson done', body: 'So far your progress lives only in this browser. Add an email to keep it.' },
         first_drive: { title: 'Your drive is saved, but only here', body: 'Drives and mistake logs are stored on this device only. Add an email so they are not lost.' },
@@ -3941,14 +4012,16 @@ export const TRANSLATIONS = {
                 title: 'Seating Position & Mirrors',
                 description: 'The correct setup for safe driving',
                 tips: [
-                  { id: 'seat-tip1', title: 'Everything in Reach', content: 'Check before driving if you can fully depress the clutch without fully extending your leg.', type: 'info' }
+                  { id: 'seat-tip1', title: 'Everything in Reach', content: 'Check before driving if you can fully depress the clutch without fully extending your leg.', type: 'info' },
+                  { id: 'seat-tip2', title: 'Setup in the Exam', content: 'In the exam, setting up the car is part of the technical preparation. Take your time, it looks confident, not slow.', type: 'info' }
                 ]
               },
               'basics-1b': {
                 title: 'Shoulder Check: Mandatory Situations',
                 description: 'The most important observation routine for moving off, turning, lane changes, passing obstacles, and parking.',
                 tips: [
-                  { id: 'sb-tip1', title: 'Visibility Matters', content: 'The shoulder check must be clearly recognizable to the examiner as a head movement.', type: 'warning' }
+                  { id: 'sb-tip1', title: 'Visibility Matters', content: 'The shoulder check must be clearly recognizable to the examiner as a head movement.', type: 'warning' },
+                  { id: 'sb-tip2', title: 'How It Is Rated', content: 'In the exam a missing shoulder check counts under traffic observation. How serious it is depends on whether anyone was put at risk. Make it clearly visible.', type: 'info' }
                 ]
               },
               'basics-1a': {
@@ -3961,7 +4034,8 @@ export const TRANSLATIONS = {
                 title: 'Starting & Stopping (Manual)',
                 description: 'Starting engine, using clutch, moving off and stopping safely',
                 tips: [
-                  { id: 'start-tip1', title: 'Clutch with Feeling', content: 'Find the biting point and give only very slight gas.', type: 'info' }
+                  { id: 'start-tip1', title: 'Clutch with Feeling', content: 'Find the biting point and give only very slight gas.', type: 'info' },
+                  { id: 'start-tip2', title: 'Stalling', content: 'Everyone stalls sometimes. Stay calm, press the clutch, restart, and check again before you move off.', type: 'info' }
                 ]
               },
               'basics-2a': {
@@ -3969,7 +4043,8 @@ export const TRANSLATIONS = {
                 description: 'Starting engine, using gear selector, moving off and stopping safely',
                 tips: [
                   { id: 'start-auto-tip1', title: 'Gear Selector Positions', content: 'P = Park, R = Reverse, N = Neutral, D = Drive (Forward). Always shift with foot on brake!', type: 'info' },
-                  { id: 'start-auto-tip2', title: 'Creep Function', content: 'Automatic vehicles slowly roll in D or R without gas (creep function). Hold brake when stationary!', type: 'warning' }
+                  { id: 'start-auto-tip2', title: 'Creep Function', content: 'Automatic vehicles slowly roll in D or R without gas (creep function). Hold brake when stationary!', type: 'warning' },
+                  { id: 'start-auto-tip3', title: 'Code 78', content: 'If you take the exam in an automatic, your licence gets code 78 (automatic only). With B197 and manual training at the driving school, that restriction does not apply.', type: 'info' }
                 ]
               },
               'basics-3': {
@@ -4361,6 +4436,41 @@ export const TRANSLATIONS = {
                 description: 'Realistic simulation with time pressure and feedback.'
               }
             },
+            basics1Steps: [
+              { title: 'Seat distance', description: 'Press the clutch (or brake) all the way down. Your knee should still be slightly bent, not locked straight.' },
+              { title: 'Backrest', description: 'Backrest as upright as you can, shoulder blades touching it. Keep about 25 to 30 cm to the airbag.' },
+              { title: 'Seat height', description: 'Your eyes are about halfway up the windscreen and you can see all the dials.' },
+              { title: 'Head restraint', description: 'As high as possible, top edge at most level with the top of your head. In a rear-end crash it protects your neck.' },
+              { title: 'Steering wheel', description: 'Shoulders on the backrest, stretch out your arm: your wrist rests on top of the rim. Drive with both hands at 9 and 3 o\'clock.' },
+              { title: 'Seat belt', description: 'The belt runs across the middle of your shoulder, not your neck, and the lap part sits low across your hips.' },
+              { title: 'Mirrors', description: 'Adjust them only once you are seated and buckled up. Interior mirror: the whole rear window. Side mirrors: a thin strip of your own car, the rest road. No mirror covers the blind spot, that is what the shoulder check is for.' },
+            ],
+            basics1bSteps: [
+              { title: 'Why?', description: 'Every side mirror has a blind spot. A cyclist, scooter or car right next to you only shows up when you look over your shoulder.' },
+              { title: 'Order', description: 'Interior mirror, side mirror, indicator, shoulder check. Only then do you steer.' },
+              { title: 'Moving off from the kerb', description: 'Indicate left and look over your left shoulder before you pull away. Moving off from the kerb must not endanger anyone (§ 10 StVO).' },
+              { title: 'Lane change and overtaking', description: 'Look to the side you are moving into. A lane change is only allowed if nobody can be endangered (§ 7 StVO).' },
+              { title: 'Turning', description: 'Check traffic behind you before you move over and again just before you turn (§ 9 StVO). When turning right, watch for cyclists on your right.' },
+              { title: 'Getting out', description: 'Look back before you open the door. Tip: open it with your right hand (Dutch Reach), so your upper body turns with it.' },
+            ],
+            basics2Steps: [
+              { title: 'Prepare', description: 'Press the clutch fully down and select first gear. Your right foot is on the brake.' },
+              { title: 'Look and indicate', description: 'Interior mirror, left mirror, left indicator, look over your left shoulder. Indicating is required when moving off from the kerb (§ 10 StVO).' },
+              { title: 'Find the biting point', description: 'Let the clutch up slowly until the car starts to pull and the engine note drops a little. The point is slightly different in every car.' },
+              { title: 'Pull away', description: 'At the biting point release the handbrake, add a little gas and let the clutch up smoothly. Switch the indicator off.' },
+              { title: 'On a hill', description: 'Keep the handbrake on until you feel the car pull at the biting point. Release it only then, so you don\'t roll back.' },
+              { title: 'Stopping', description: 'Mirror, indicate right, brake smoothly. Just before the car stops, press the clutch so the engine doesn\'t stall.' },
+              { title: 'Secure the car', description: 'Pull the handbrake, shift to neutral, then take your feet off the pedals. When parking on a hill, also leave it in gear.' },
+            ],
+            basics2aSteps: [
+              { title: 'Start', description: 'Right foot firmly on the brake. The engine only starts in P or N.' },
+              { title: 'Right foot only', description: 'You work gas and brake with your right foot only. The left foot rests on the footrest.' },
+              { title: 'Select a gear', description: 'With your foot on the brake, select D (forward) or R (reverse). Only change while stopped.' },
+              { title: 'Look and indicate', description: 'Mirror, left indicator, look over your left shoulder. Indicating is required when moving off from the kerb (§ 10 StVO).' },
+              { title: 'Pull away', description: 'Release the parking brake and ease off the brake. The car creeps forward, then add gas gently. With Autohold the car only moves once you press the gas.' },
+              { title: 'Stopping', description: 'Mirror, indicate right, brake smoothly and keep your foot on the brake. Otherwise the car keeps creeping.' },
+              { title: 'Secure the car', description: 'Once stopped, shift to P and set the parking brake. Only then take your foot off the brake.' },
+            ],
             parallelParkingSteps: [
               { title: 'Choose the space deliberately', description: 'Drive slowly and choose a space that is realistically large enough. If in doubt, continue driving rather than forcing a gap that is too small.' },
               { title: 'Stop next to the front vehicle', description: 'Signal right and stop parallel next to the front vehicle. A practical reference point is often that your right side mirror is roughly aligned with the other car’s B-pillar or rear-door area.' },

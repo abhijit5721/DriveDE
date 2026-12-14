@@ -46,3 +46,34 @@ export function todayISO(now: Date = new Date()): string {
   const d = String(now.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
 }
+
+/** Server-side range of profiles_secure.exam_date (migration 030). */
+export const EXAM_DATE_MIN = '2024-01-01';
+export const EXAM_DATE_MAX = '2035-12-31';
+
+/** True when `s` is a real calendar date YYYY-MM-DD that lies 1..365 days ahead (tomorrow to one year). */
+export function isValidExamDate(s: string | null | undefined, now: Date = new Date()): boolean {
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [y, m, d] = s.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d));
+  if (t.getUTCFullYear() !== y || t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return false;
+  const days = daysUntil(s, now);
+  return days >= 1 && days <= 365;
+}
+
+/** Date the database would accept (format and range only), for syncing whatever the user typed. */
+export function isSyncableExamDate(s: string | null | undefined): s is string {
+  return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && s >= EXAM_DATE_MIN && s <= EXAM_DATE_MAX
+    && !Number.isNaN(new Date(`${s}T00:00:00Z`).getTime()) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s;
+}
+
+/** Date input maximum: one year from today as YYYY-MM-DD. */
+export function maxExamDateISO(now: Date = new Date()): string {
+  const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 365);
+  return todayISO(t);
+}
+
+/** Tomorrow as YYYY-MM-DD, the earliest exam date the plan accepts. */
+export function tomorrowISO(now: Date = new Date()): string {
+  return todayISO(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+}
