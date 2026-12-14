@@ -28,6 +28,15 @@ const BATCH4: Record<string, string> = {
   'basics-5a': 'basics5aSteps',
 };
 
+// Batch 5: city 3 to 5b (5+ steps)
+const BATCH5: Record<string, string> = {
+  'city-3': 'city3Steps',
+  'city-4': 'city4Steps',
+  'city-5': 'city5Steps',
+  'city-5a': 'city5aSteps',
+  'city-5b': 'city5bSteps',
+};
+
 // Batch 3: remaining free-form lessons (5+ steps)
 const BATCH3: Record<string, string> = {
   'basics-0': 'basics0Steps',
@@ -226,6 +235,61 @@ describe('batch 4 lesson content', () => {
     all
       .filter((l) => l.id !== 'basics-1')
       .forEach((l) => expect((l.quiz || []).map((q) => q.id)).not.toContain('quiz-seat'));
+  });
+});
+
+describe('batch 5 lesson content', () => {
+  Object.entries(BATCH5).forEach(([lessonId, arrayName]) => {
+    describe(lessonId, () => {
+      const lesson = get(lessonId);
+      const de = (CURRICULUM_DATA.de as any)[arrayName] as any[];
+      const en = (CURRICULUM_DATA.en as any)[arrayName] as any[];
+
+      it('has at least 5 steps, equal in DE and EN', () => {
+        expect(de.length).toBeGreaterThanOrEqual(5);
+        expect(en.length).toBe(de.length);
+        expect(lesson.steps?.length).toBe(de.length);
+        en.forEach((s) => {
+          expect(s.title).toBeTruthy();
+          expect(s.description).toBeTruthy();
+        });
+      });
+
+      it('has at least 5 valid quiz questions', () => {
+        expect(lesson.quiz!.length).toBeGreaterThanOrEqual(5);
+        lesson.quiz!.forEach((q) => {
+          expect(q.options.map((o) => o.id)).toContain(q.correctOptionId);
+        });
+      });
+
+      it('has no en or em dashes in its copy', () => {
+        const text = JSON.stringify({
+          steps: lesson.steps,
+          quiz: lesson.quiz,
+          tips: lesson.tips,
+          de,
+          en,
+          lessonDe: (CURRICULUM_DATA.de as any).lessons[lessonId],
+          lessonEn: (CURRICULUM_DATA.en as any).lessons[lessonId],
+        });
+        expect(text).not.toMatch(/[–—]/);
+      });
+    });
+  });
+
+  it('city-5 no longer contains the shoulder-check question', () => {
+    expect(get('city-5').quiz!.map((q) => q.id)).not.toContain('quiz-sb');
+  });
+
+  it('city-5a and city-5b no longer contain the Rechts-vor-Links question', () => {
+    ['city-5a', 'city-5b'].forEach((id) => {
+      expect(get(id).quiz!.map((q) => q.id)).not.toContain('quiz-rvl');
+    });
+  });
+
+  it('city-3 and city-4 keep their original first question', () => {
+    expect(get('city-3').quiz![0].id).toBe('quiz-roundabout');
+    expect(get('city-4').quiz![0].id).toBe('quiz-zebra');
   });
 });
 

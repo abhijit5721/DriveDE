@@ -378,6 +378,36 @@ const city11Steps: ManeuverStep[] = getSteps(
   [false, true, false, false, true, false]
 );
 
+const city3Steps: ManeuverStep[] = getSteps(
+  'city3Steps',
+  ['Search', 'ArrowRight', 'RotateCw', 'Square', 'ArrowRight', 'AlertTriangle'],
+  [false, true, false, false, true, false]
+);
+
+const city4Steps: ManeuverStep[] = getSteps(
+  'city4Steps',
+  ['Eye', 'Gauge', 'AlertTriangle', 'Square', 'Activity'],
+  [false, true, false, false, false]
+);
+
+const city5Steps: ManeuverStep[] = getSteps(
+  'city5Steps',
+  ['ArrowRight', 'AlignCenter', 'Eye', 'AlertTriangle', 'Square'],
+  [false, false, true, true, false]
+);
+
+const city5aSteps: ManeuverStep[] = getSteps(
+  'city5aSteps',
+  ['Search', 'Gauge', 'AlertTriangle', 'ArrowRight', 'Circle', 'CheckCircle'],
+  [false, true, false, true, false, false]
+);
+
+const city5bSteps: ManeuverStep[] = getSteps(
+  'city5bSteps',
+  ['Search', 'Target', 'ArrowRight', 'Circle', 'Eye'],
+  [false, false, true, false, false]
+);
+
 const basics0Steps: ManeuverStep[] = getSteps(
   'basics0Steps',
   ['ArrowRight', 'AlertTriangle', 'Gauge', 'Lock', 'Circle', 'Target'],
@@ -1713,6 +1743,235 @@ const examFailReasonsQuiz: QuizQuestion[] = [
   ),
 ];
 
+// city-3: keeps the shared indicator question, adds four more
+const roundaboutLessonQuiz: QuizQuestion[] = [
+  ...roundaboutQuiz,
+  makeQuiz(
+    'quiz-round-priority',
+    'Wer hat im beschilderten Kreisverkehr Vorfahrt?',
+    'Who has priority in a signed roundabout?',
+    [['Wer einfährt', 'Whoever is entering'], ['Der Verkehr im Kreis', 'Traffic on the circle'], ['Rechts vor links', 'Right before left']],
+    'b',
+    'Mit Kreisverkehrszeichen und Vorfahrt gewähren hat der Verkehr im Kreis Vorfahrt.',
+    'With the roundabout sign and a give-way sign, traffic on the circle has priority.'
+  ),
+  makeQuiz(
+    'quiz-round-island',
+    'Wer darf die Mittelinsel überfahren?',
+    'Who may drive over the central island?',
+    [['Jeder, wenn frei', 'Anyone, if it is clear'], ['Nur Fahrzeuge, die sonst nicht herumkommen', 'Only vehicles that otherwise cannot get round'], ['Niemand, auch keine Lkw', 'Nobody, not even trucks']],
+    'b',
+    'Die Mittelinsel darfst du nicht überfahren, nur Fahrzeuge, die sonst nicht herumkommen, dürfen es.',
+    'You must not drive over the central island, only vehicles that otherwise cannot get round may.'
+  ),
+  makeQuiz(
+    'quiz-round-stop',
+    'Darfst du im Kreisverkehr auf der Fahrbahn halten?',
+    'May you stop on the carriageway in a roundabout?',
+    [['Ja, kurz', 'Yes, briefly'], ['Nein', 'No'], ['Nur mit Warnblinker', 'Only with hazard lights']],
+    'b',
+    'Im Kreisverkehr darfst du auf der Fahrbahn nicht halten.',
+    'You must not stop on the roundabout carriageway.'
+  ),
+  makeQuiz(
+    'quiz-round-pedestrians',
+    'Fußgänger wollen an der Ausfahrt die Straße überqueren.',
+    'Pedestrians want to cross the road at the exit.',
+    [['Du hast Vorrang', 'You have priority'], ['Sie haben Vorrang', 'They have priority'], ['Wer zuerst da ist', 'Whoever gets there first']],
+    'b',
+    'Fußgänger an der Ausfahrt haben Vorrang vor dir, wenn du ausfährst.',
+    'Pedestrians at the exit have priority over you as you leave.'
+  ),
+];
+
+// city-4: keeps the shared zebra question, adds four more
+const zebraLessonQuiz: QuizQuestion[] = [
+  ...pedestrianQuiz,
+  makeQuiz(
+    'quiz-zebra-allow',
+    'Wem musst du das Überqueren ermöglichen?',
+    'Who must you allow to cross?',
+    [['Jedem am Bordstein', 'Anyone at the kerb'], ['Wer erkennbar hinüber will', 'Anyone who clearly wants to cross'], ['Nur wer die Hand hebt', 'Only someone who raises a hand']],
+    'b',
+    'Wer erkennbar über den Zebrastreifen will, muss ihn überqueren können.',
+    'Anyone who clearly wants to cross the zebra crossing must be able to.'
+  ),
+  makeQuiz(
+    'quiz-zebra-stopban',
+    'Bis wie weit vor dem Zebrastreifen ist Halten verboten?',
+    'How far before the zebra crossing is stopping banned?',
+    [['5 m', '5 m'], ['10 m', '10 m'], ['Nur auf dem Streifen', 'Only on the crossing itself']],
+    'a',
+    'Halten ist auf dem Zebrastreifen und bis 5 m davor verboten.',
+    'Stopping is banned on the zebra crossing and up to 5 m before it.'
+  ),
+  makeQuiz(
+    'quiz-zebra-overtake',
+    'Darfst du am Zebrastreifen überholen?',
+    'May you overtake at a zebra crossing?',
+    [['Ja, wenn frei', 'Yes, if it is clear'], ['Nein', 'No'], ['Nur Radfahrer', 'Only cyclists']],
+    'b',
+    'An Zebrastreifen darfst du nicht überholen.',
+    'You must not overtake at zebra crossings.'
+  ),
+  makeQuiz(
+    'quiz-zebra-cyclist',
+    'Ein Radfahrer fährt über den Zebrastreifen. Hat er Vorrang?',
+    'A cyclist rides across the zebra crossing. Does he have priority?',
+    [['Ja', 'Yes'], ['Nein, nur wenn er schiebt', 'No, only if he pushes his bike'], ['Nur nachts', 'Only at night']],
+    'b',
+    'Radfahrer haben am Zebrastreifen nur Vorrang, wenn sie schieben.',
+    'Cyclists only have priority at a zebra crossing when they push their bike.'
+  ),
+];
+
+// city-5: own question set
+const rightTurnQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-rt-position',
+    'Wie ordnest du dich zum Rechtsabbiegen ein?',
+    'How do you position yourself to turn right?',
+    [['Mitte der Fahrbahn', 'Middle of the road'], ['Möglichst weit rechts', 'As far to the right as possible'], ['Links', 'On the left']],
+    'b',
+    'Zum Rechtsabbiegen ordnest du dich möglichst weit rechts ein.',
+    'To turn right you move as far to the right as possible.'
+  ),
+  makeQuiz(
+    'quiz-rt-look',
+    'Wann achtest du auf den Verkehr hinter dir?',
+    'When do you check the traffic behind you?',
+    [['Nur vor dem Einordnen', 'Only before moving over'], ['Vor dem Einordnen und noch einmal vor dem Abbiegen', 'Before moving over and again just before turning'], ['Gar nicht', 'Not at all']],
+    'b',
+    'Du schaust vor dem Einordnen und noch einmal vor dem Abbiegen nach hinten (§ 9 Abs. 1 StVO).',
+    'You check behind you before moving over and again just before turning (§ 9 Abs. 1 StVO).'
+  ),
+  makeQuiz(
+    'quiz-rt-cyclist',
+    'Ein Radfahrer fährt rechts neben dir geradeaus.',
+    'A cyclist rides straight ahead on your right.',
+    [['Du hast Vorrang', 'You have priority'], ['Er hat Vorrang', 'He has priority'], ['Wer schneller ist', 'Whoever is faster']],
+    'b',
+    'Radfahrer, die geradeaus fahren, haben Vorrang.',
+    'Cyclists going straight ahead have priority.'
+  ),
+  makeQuiz(
+    'quiz-rt-arrow',
+    'Grünes Pfeilschild an der roten Ampel:',
+    'Green arrow sign at a red light:',
+    [['Ohne Halt abbiegen', 'Turn without stopping'], ['Erst anhalten, dann vorsichtig abbiegen', 'Stop first, then turn carefully'], ['Nur Radfahrer dürfen', 'Only cyclists may']],
+    'b',
+    'Mit dem grünen Pfeilschild darfst du bei Rot rechts abbiegen, aber erst nach einem vollständigen Halt.',
+    'With the green arrow sign you may turn right on red, but only after a full stop.'
+  ),
+  makeQuiz(
+    'quiz-rt-heavy',
+    'Wer muss beim Rechtsabbiegen innerorts Schrittgeschwindigkeit fahren, wenn Radfahrer möglich sind?',
+    'Who must drive at walking pace when turning right in town if cyclists are possible?',
+    [['Jeder Pkw', 'Every car'], ['Kfz über 3,5 t', 'Motor vehicles over 3.5 t'], ['Nur Busse', 'Only buses']],
+    'b',
+    'Für Kraftfahrzeuge über 3,5 t gilt beim Rechtsabbiegen innerorts Schrittgeschwindigkeit, wenn Radfahrer möglich sind.',
+    'Motor vehicles over 3.5 t must drive at walking pace when turning right in town if cyclists are possible.'
+  ),
+];
+
+// city-5a: own question set
+const calmedZoneQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-calmed-speed',
+    'Wie schnell darfst du im verkehrsberuhigten Bereich fahren?',
+    'How fast may you drive in a traffic-calmed area?',
+    [['30 km/h', '30 km/h'], ['20 km/h', '20 km/h'], ['Schrittgeschwindigkeit', 'Walking pace']],
+    'c',
+    'Im verkehrsberuhigten Bereich gilt Schrittgeschwindigkeit.',
+    'In a traffic-calmed area walking pace applies.'
+  ),
+  makeQuiz(
+    'quiz-calmed-pedestrians',
+    'Dürfen Fußgänger dort die ganze Straße nutzen?',
+    'May pedestrians use the whole street there?',
+    [['Ja', 'Yes'], ['Nein', 'No'], ['Nur Kinder', 'Only children']],
+    'a',
+    'Fußgänger dürfen die ganze Straße nutzen, Kinder dürfen überall spielen.',
+    'Pedestrians may use the whole street and children may play anywhere.'
+  ),
+  makeQuiz(
+    'quiz-calmed-leave',
+    'Du verlässt den verkehrsberuhigten Bereich. Was gilt?',
+    'You are leaving the traffic-calmed area. What applies?',
+    [['Rechts vor links', 'Right before left'], ['Du gewährst allen Vorrang', 'You give way to everyone'], ['Du hast Vorfahrt', 'You have priority']],
+    'b',
+    'Beim Verlassen des Bereichs musst du allen Vorrang gewähren (§ 10 StVO).',
+    'When you leave the area, you give way to everyone (§ 10 StVO).'
+  ),
+  makeQuiz(
+    'quiz-calmed-zone30',
+    'Welche Vorfahrtsregel gilt in einer Tempo-30-Zone grundsätzlich?',
+    'Which priority rule applies in a 30 km/h zone in principle?',
+    [['Rechts vor links', 'Right before left'], ['Die breitere Straße', 'The wider road'], ['Ampeln', 'Traffic lights']],
+    'a',
+    'In der Tempo-30-Zone gilt grundsätzlich rechts vor links.',
+    'In a 30 km/h zone right before left applies in principle.'
+  ),
+  makeQuiz(
+    'quiz-calmed-park',
+    'Wo darfst du im verkehrsberuhigten Bereich parken?',
+    'Where may you park in a traffic-calmed area?',
+    [['Überall', 'Anywhere'], ['Nur auf markierten Flächen', 'Only in marked spaces'], ['Am Straßenrand', 'At the roadside']],
+    'b',
+    'Parken ist im verkehrsberuhigten Bereich nur auf markierten Flächen erlaubt.',
+    'Parking in a traffic-calmed area is only allowed in marked spaces.'
+  ),
+];
+
+// city-5b: own question set
+const zipperQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-zip-where',
+    'Wo fädelst du beim Reißverschluss ein?',
+    'Where do you merge in a zipper merge?',
+    [['So früh wie möglich', 'As early as possible'], ['Unmittelbar vor der Verengung', 'Right before the narrowing'], ['Nach der Baustelle', 'After the roadworks']],
+    'b',
+    'Eingefädelt wird unmittelbar vor der Verengung (§ 7 Abs. 4 StVO).',
+    'You merge right before the narrowing (§ 7 Abs. 4 StVO).'
+  ),
+  makeQuiz(
+    'quiz-zip-early',
+    'Ist frühes Einfädeln verboten?',
+    'Is merging early forbidden?',
+    [['Ja', 'Yes'], ['Nein, aber unnötig', 'No, but unnecessary'], ['Nur auf der Autobahn', 'Only on the motorway']],
+    'b',
+    'Früh einfädeln ist nicht verboten, aber unnötig.',
+    'Merging early is not forbidden, just unnecessary.'
+  ),
+  makeQuiz(
+    'quiz-zip-through',
+    'Was tust du auf dem durchgehenden Fahrstreifen?',
+    'What do you do in the continuing lane?',
+    [['Lücke schließen', 'Close the gap'], ['Ein Auto vor dir einfädeln lassen', 'Let one car merge in front of you'], ['Hupen', 'Honk']],
+    'b',
+    'Auf dem durchgehenden Fahrstreifen lässt du ein Auto vor dir einfädeln.',
+    'In the continuing lane you let one car merge in front of you.'
+  ),
+  makeQuiz(
+    'quiz-zip-drive-up',
+    'Wer bis zur Engstelle vorfährt, ist:',
+    'Someone who drives up to the narrowing is:',
+    [['Ein Drängler', 'A tailgater'], ['Richtig unterwegs', 'Doing it correctly'], ['Ordnungswidrig', 'Committing an offence']],
+    'b',
+    'Wer bis zur Engstelle fährt, macht es richtig.',
+    'Driving up to the narrowing is the correct way.'
+  ),
+  makeQuiz(
+    'quiz-zip-force',
+    'Darfst du das Einfädeln erzwingen?',
+    'May you force the merge?',
+    [['Ja, du hast Vorrang', 'Yes, you have priority'], ['Nein', 'No'], ['Nur mit Blinker', 'Only with the indicator']],
+    'b',
+    'Einfädeln darfst du nur, wenn Platz ist, nicht erzwingen.',
+    'You merge only when there is room, you do not force it.'
+  ),
+];
+
 // basics-3: own question set
 const shiftingQuiz: QuizQuestion[] = [
   makeQuiz(
@@ -2137,7 +2396,8 @@ const cityLessons: Lesson[] = [
     guidedPoints: roundaboutGuidedPoints,
     scenarios: roundaboutScenarios,
     trafficSigns: [signRoundabout, signYield],
-    quiz: roundaboutQuiz,
+    steps: city3Steps,
+    quiz: roundaboutLessonQuiz,
   },
   {
     ...lessonMeta('city-4'),
@@ -2146,7 +2406,8 @@ const cityLessons: Lesson[] = [
     guidedPoints: zebraGuidedPoints,
     scenarios: zebraScenarios,
     trafficSigns: [signPedestrianCrossing],
-    quiz: pedestrianQuiz,
+    steps: city4Steps,
+    quiz: zebraLessonQuiz,
   },
   {
     ...lessonMeta('city-5'),
@@ -2155,19 +2416,22 @@ const cityLessons: Lesson[] = [
     guidedPoints: rightTurnGuidedPoints,
     scenarios: rightTurnScenarios,
     trafficSigns: [signPedestrianCrossing],
-    quiz: mirrorQuiz,
+    steps: city5Steps,
+    quiz: rightTurnQuiz,
   },
   {
     ...lessonMeta('city-5a'),
     ...getLessonStrings('city-5a'),
     completed: false,
-    quiz: cityQuiz,
+    steps: city5aSteps,
+    quiz: calmedZoneQuiz,
   },
   {
     ...lessonMeta('city-5b'),
     ...getLessonStrings('city-5b'),
     completed: false,
-    quiz: cityQuiz,
+    steps: city5bSteps,
+    quiz: zipperQuiz,
   },
   {
     ...lessonMeta('city-5c'),

@@ -171,9 +171,9 @@ export const CURRICULUM_DATA = {
                 scenarioSectionTitle: 'Kreisverkehr-Szenarien',
                 scenarioSectionSubtitle: 'Alles zum Thema Kreisverkehr und Vorfahrt',
                 tips: [
-                  { id: 'kreis-tip1', title: 'NICHT beim Einfahren blinken!', content: 'Beim Einfahren in den Kreisverkehr ist Blinken VERBOTEN (könnte als sofortiges Verlassen missverstanden werden).', type: 'warning' },
+                  { id: 'kreis-tip1', title: 'Beim Einfahren nicht blinken', content: 'Im Kreisverkehr mit Schild (Kreisverkehrszeichen und Vorfahrt gewähren) ist Blinken beim Einfahren unzulässig (§ 8 Abs. 1a StVO).', type: 'warning' },
                   { id: 'kreis-tip2', title: 'Beim Ausfahren blinken!', content: 'Nach Passieren der vorherigen Ausfahrt RECHTS blinken um das Verlassen anzuzeigen.', type: 'info' },
-                  { id: 'kreis-tip3', title: 'Vorfahrt im Kreisel', content: 'Mit Zeichen 205 + 215: Fahrzeuge IM Kreisverkehr haben Vorfahrt. Ohne Schilder gilt Rechts-vor-Links!', type: 'warning' }
+                  { id: 'kreis-tip3', title: 'Vorfahrt im Kreisel', content: 'Mit Kreisverkehrszeichen und Vorfahrt gewähren hat der Verkehr im Kreis Vorfahrt. Fehlen diese Schilder, ist es kein Kreisverkehr im Sinne der StVO: dann gilt in der Regel rechts vor links, und du blinkst wie beim normalen Abbiegen.', type: 'warning' }
                 ]
               },
               'city-4': {
@@ -182,7 +182,7 @@ export const CURRICULUM_DATA = {
                 scenarioSectionTitle: 'Fußgänger-Interaktionen',
                 scenarioSectionSubtitle: 'Sicherer Umgang mit Fußgängern am Zebrastreifen',
                 tips: [
-                  { id: 'zebra-tip1', title: 'Absoluter Vorrang!', content: 'Fußgänger auf dem Zebrastreifen haben IMMER Vorrang. Auch wenn sie erst einen Fuß auf die Straße setzen!', type: 'warning' }
+                  { id: 'zebra-tip1', title: 'Vorrang für Fußgänger', content: 'Wer erkennbar über den Zebrastreifen will, muss ihn überqueren können. Fahr mäßig heran und warte, wenn nötig (§ 26 StVO). Radfahrer haben nur Vorrang, wenn sie schieben.', type: 'warning' }
                 ]
               },
               'city-5': {
@@ -191,7 +191,7 @@ export const CURRICULUM_DATA = {
                 scenarioSectionTitle: 'Sicheres Rechtsabbiegen',
                 scenarioSectionSubtitle: 'Herausforderungen wie Radwege und Fußgänger meistern',
                 tips: [
-                  { id: 'right-tip1', title: 'Radfahrer nicht abschneiden', content: 'Der Schulterblick nach rechts unmittelbar vor dem Abbiegen ist in der Prüfung absolut entscheidend.', type: 'warning' }
+                  { id: 'right-tip1', title: 'Radfahrer nicht abschneiden', content: 'Vor dem Abbiegen noch einmal nach hinten rechts schauen (§ 9 Abs. 1 StVO). Radfahrer, die geradeaus fahren, haben Vorrang.', type: 'warning' }
                 ]
               },
               'city-5a': {
@@ -230,7 +230,7 @@ export const CURRICULUM_DATA = {
                   { id: 'zip-gp2', title: 'Abwechselnd einfädeln', content: 'Ein Fahrzeug aus der weiterführenden Spur, dann ein Fahrzeug aus der endenden Spur, wie ein Reißverschluss.' }
                 ],
                 tips: [
-                  { id: 'zip-tip1', title: 'Nicht zu früh wechseln', content: 'Zu frühes Wechseln stört den Verkehrsfluss und ist genau das, was viele Prüfer bei Umschreibern kritisieren.', type: 'warning' }
+                  { id: 'zip-tip1', title: 'Nicht zu früh wechseln', content: 'Früh einfädeln ist nicht verboten, aber unnötig. Wer bis zur Engstelle fährt, macht es richtig.', type: 'warning' }
                 ]
               },
               'city-5c': {
@@ -501,6 +501,43 @@ export const CURRICULUM_DATA = {
               { title: 'Vorfahrt und Beobachtung', description: 'Vorfahrtsfehler und fehlende Beobachtung, etwa ein vergessener Schulterblick, gehören zu den häufig genannten Gründen.' },
               { title: 'Tempo passend wählen', description: 'Zu schnell ist gefährlich, zu zögerlich behindert andere. Fahr so, wie es Schild und Situation verlangen.' },
               { title: 'Rote Ampel und Stoppschild', description: 'Rot überfahren oder am Stoppschild nicht vollständig anhalten sind schwere Fehler.' },
+            ],
+            city3Steps: [
+              { title: 'Schilder prüfen', description: 'Kreisverkehrszeichen und Vorfahrt gewähren an der Einfahrt heißen: Der Verkehr im Kreis hat Vorfahrt.' },
+              { title: 'Ohne Blinker einfahren', description: 'Beim Einfahren blinkst du nicht. Lass den Verkehr im Kreis vorbei, dann fährst du ein.' },
+              { title: 'Rechts herum', description: 'Du fährst immer rechts herum. Die Mittelinsel darfst du nicht überfahren, auch wenn sie nur aufgemalt ist.' },
+              { title: 'Nicht halten', description: 'Im Kreisverkehr darfst du auf der Fahrbahn nicht halten.' },
+              { title: 'Ausfahren ankündigen', description: 'Blinke rechts, wenn du die Ausfahrt nimmst. Achte auf Radfahrer rechts neben dir.' },
+              { title: 'Fußgänger an der Ausfahrt', description: 'Fußgänger an der Ausfahrt haben Vorrang vor dir, wenn du ausfährst.' },
+            ],
+            city4Steps: [
+              { title: 'Früh erkennen', description: 'Schild Fußgängerüberweg und Zebrastreifen früh erkennen, bremsbereit sein.' },
+              { title: 'Mäßig heranfahren', description: 'Will jemand erkennbar hinüber, fährst du mäßig heran und wartest, wenn nötig.' },
+              { title: 'Nicht überholen', description: 'An Zebrastreifen darfst du nicht überholen.' },
+              { title: 'Nicht draufstellen', description: 'Stockt der Verkehr, fährst du nicht auf den Zebrastreifen, wenn du dort warten müsstest. Halten ist auf ihm und bis 5 m davor verboten.' },
+              { title: 'Radfahrer und Bahnen', description: 'Fährt ein Radfahrer über den Zebrastreifen, hat er keinen Vorrang. Straßenbahnen haben am Zebrastreifen Vorrang vor Fußgängern.' },
+            ],
+            city5Steps: [
+              { title: 'Früh ankündigen', description: 'Spiegel, Blinker rechts, rechtzeitig und deutlich.' },
+              { title: 'Rechts einordnen', description: 'Ordne dich möglichst weit rechts ein.' },
+              { title: 'Noch einmal schauen', description: 'Vor dem Einordnen und noch einmal vor dem Abbiegen auf den Verkehr hinter dir achten, besonders auf Radfahrer rechts (§ 9 Abs. 1 StVO).' },
+              { title: 'Radfahrer und Fußgänger zuerst', description: 'Radfahrer, die geradeaus fahren, haben Vorrang. Auf Fußgänger nimmst du besondere Rücksicht und wartest, wenn nötig.' },
+              { title: 'Grünpfeilschild', description: 'Mit dem grünen Pfeilschild darfst du bei Rot rechts abbiegen, aber erst nach einem vollständigen Halt.' },
+            ],
+            city5aSteps: [
+              { title: 'Verkehrsberuhigter Bereich erkennen', description: 'Blaues Schild mit Haus, Kind und Auto. Ab hier gilt Schrittgeschwindigkeit.' },
+              { title: 'Schrittgeschwindigkeit', description: 'Kein Gesetz nennt eine Zahl. Gerichte sehen Schrittgeschwindigkeit bei etwa 7 bis höchstens 10 km/h.' },
+              { title: 'Fußgänger überall', description: 'Fußgänger dürfen die ganze Straße nutzen, Kinder dürfen überall spielen. Parken nur auf markierten Flächen.' },
+              { title: 'Ausfahren', description: 'Beim Verlassen des Bereichs musst du allen Vorrang gewähren (§ 10 StVO).' },
+              { title: 'Tempo-30-Zone', description: 'Schild mit 30 in der Zone. Hier gilt grundsätzlich rechts vor links, Ampeln gibt es in der Regel nicht.' },
+              { title: 'Ende der Zone', description: 'Die Zone endet erst am Schild Ende Tempo-30-Zone.' },
+            ],
+            city5bSteps: [
+              { title: 'Verengung erkennen', description: 'Ein Schild zeigt, dass ein Fahrstreifen endet. Bleib auf deinem Fahrstreifen.' },
+              { title: 'Bis zur Engstelle', description: 'Fahr bis kurz vor die Verengung. Das ist richtig und kein Drängeln.' },
+              { title: 'Abwechselnd einfädeln', description: 'Unmittelbar vor der Verengung wechselt ihr ab: immer ein Auto aus jedem Fahrstreifen (§ 7 Abs. 4 StVO).' },
+              { title: 'Lücke lassen', description: 'Fährst du auf dem durchgehenden Fahrstreifen, lässt du ein Auto vor dir einfädeln.' },
+              { title: 'Nicht erzwingen', description: 'Blinker, Spiegel, Schulterblick. Einfädeln nur, wenn Platz ist, nicht erzwingen.' },
             ],
             city1Steps: [
               { title: 'Kreuzung erkennen', description: 'Keine Ampel, kein Vorfahrtsschild, keine Polizei: Dann gilt rechts vor links (§ 8 StVO). Auch in Tempo-30-Zonen.' },
@@ -1506,9 +1543,9 @@ export const CURRICULUM_DATA = {
                 scenarioSectionTitle: 'Typical Driving Scenarios',
                 scenarioSectionSubtitle: 'Step-by-step guidance for tricky practical situations',
                 tips: [
-                  { id: 'kreis-tip1', title: 'Do NOT signal when entering!', content: 'Signaling when ENTERING the roundabout is FORBIDDEN (could be misunderstood as immediate exit).', type: 'warning' },
+                  { id: 'kreis-tip1', title: 'No indicator on entry', content: 'At a signed roundabout (roundabout sign plus give-way sign), indicating on entry is not allowed (§ 8 Abs. 1a StVO).', type: 'warning' },
                   { id: 'kreis-tip2', title: 'Signal when exiting!', content: 'After passing the previous exit, signal RIGHT to indicate you are leaving.', type: 'info' },
-                  { id: 'kreis-tip3', title: 'Priority in Roundabout', content: 'With signs 205 + 215: Vehicles IN the roundabout have priority. Without signs: Right-before-Left applies!', type: 'warning' }
+                  { id: 'kreis-tip3', title: 'Priority in Roundabout', content: 'With the roundabout sign and a give-way sign, traffic on the circle has priority. Without these signs it is not a roundabout under the StVO: right before left normally applies, and you indicate as for a normal turn.', type: 'warning' }
                 ]
               },
               'city-4': {
@@ -1517,7 +1554,7 @@ export const CURRICULUM_DATA = {
                 scenarioSectionTitle: 'Typical Driving Scenarios',
                 scenarioSectionSubtitle: 'Step-by-step guidance for tricky practical situations',
                 tips: [
-                  { id: 'zebra-tip1', title: 'Absolute Priority!', content: 'Pedestrians on the crosswalk ALWAYS have priority. Even if they only put one foot on the road!', type: 'warning' }
+                  { id: 'zebra-tip1', title: 'Pedestrians first', content: 'Anyone who clearly wants to cross must be able to. Approach at moderate speed and wait if needed (§ 26 StVO). Cyclists only have priority when they push their bike.', type: 'warning' }
                 ]
               },
               'maneuver-4a': {
@@ -1534,7 +1571,7 @@ export const CURRICULUM_DATA = {
                 scenarioSectionTitle: 'Typical Driving Scenarios',
                 scenarioSectionSubtitle: 'Step-by-step guidance for tricky practical situations',
                 tips: [
-                  { id: 'right-tip1', title: 'Do not cut off cyclists', content: 'The right shoulder check immediately before turning is absolutely critical in the exam.', type: 'warning' }
+                  { id: 'right-tip1', title: 'Do not cut off cyclists', content: 'Check behind you on the right once more just before turning (§ 9 Abs. 1 StVO). Cyclists going straight ahead have priority.', type: 'warning' }
                 ]
               },
               'city-5a': {
@@ -1573,7 +1610,7 @@ export const CURRICULUM_DATA = {
                   { id: 'zip-gp2', title: 'Merge one by one', content: 'One vehicle from the continuing lane, then one from the ending lane, like a zipper.' }
                 ],
                 tips: [
-                  { id: 'zip-tip1', title: 'Do not merge too early', content: 'Merging too early disturbs traffic flow and is exactly what many examiners criticize in conversion candidates.', type: 'warning' }
+                  { id: 'zip-tip1', title: 'Do not merge too early', content: 'Merging early is not forbidden, just unnecessary. Driving up to the narrowing is the correct way.', type: 'warning' }
                 ]
               },
               'city-5c': {
@@ -1846,6 +1883,43 @@ export const CURRICULUM_DATA = {
               { title: 'Priority and observation', description: 'Priority errors and missing observation, like a forgotten shoulder check, are among the most often named reasons.' },
               { title: 'Choose the right speed', description: 'Too fast is dangerous, too hesitant holds others up. Drive as the signs and situation require.' },
               { title: 'Red light and stop sign', description: 'Running a red light or not stopping fully at a stop sign are serious errors.' },
+            ],
+            city3Steps: [
+              { title: 'Check the signs', description: 'A roundabout sign plus give-way sign at the entry means: traffic on the circle has priority.' },
+              { title: 'Enter without indicating', description: 'Don\'t indicate as you enter. Let the traffic on the circle pass, then go in.' },
+              { title: 'Drive to the right', description: 'Always drive round to the right. You must not drive over the central island, even if it\'s only painted.' },
+              { title: 'Do not stop', description: 'You must not stop on the roundabout carriageway.' },
+              { title: 'Signal your exit', description: 'Indicate right when you take your exit. Watch for cyclists on your right.' },
+              { title: 'Pedestrians at the exit', description: 'Pedestrians at the exit have priority over you as you leave.' },
+            ],
+            city4Steps: [
+              { title: 'Spot it early', description: 'Spot the crossing sign and stripes early and be ready to brake.' },
+              { title: 'Approach at moderate speed', description: 'If someone clearly wants to cross, approach at moderate speed and wait if needed.' },
+              { title: 'No overtaking', description: 'No overtaking at zebra crossings.' },
+              { title: 'Do not block it', description: 'If traffic is queuing, don\'t drive onto the crossing if you\'d have to wait on it. Stopping is banned on it and up to 5 m before it.' },
+              { title: 'Cyclists and trams', description: 'A cyclist riding across has no priority. Trams keep priority over pedestrians at a zebra crossing.' },
+            ],
+            city5Steps: [
+              { title: 'Signal early', description: 'Mirror, right indicator, early and clearly.' },
+              { title: 'Position to the right', description: 'Move as far to the right as possible.' },
+              { title: 'Look once more', description: 'Check traffic behind you before moving over and again just before turning, especially cyclists on your right (§ 9 Abs. 1 StVO).' },
+              { title: 'Cyclists and pedestrians first', description: 'Cyclists going straight have priority. Take special care of pedestrians and wait if needed.' },
+              { title: 'Green arrow sign', description: 'With the green arrow sign you may turn right on red, but only after a full stop.' },
+            ],
+            city5aSteps: [
+              { title: 'Recognise the calmed zone', description: 'Blue sign with a house, child and car. From here on, walking pace applies.' },
+              { title: 'Walking pace', description: 'No law gives a number. Courts treat walking pace as about 7, at most 10 km/h.' },
+              { title: 'Pedestrians everywhere', description: 'Pedestrians may use the whole street and children may play anywhere. Park only in marked spaces.' },
+              { title: 'Leaving the area', description: 'When you leave the area, you give way to everyone (§ 10 StVO).' },
+              { title: '30 km/h zone', description: 'Sign with 30 inside a zone. Right before left applies in principle, and there are normally no traffic lights.' },
+              { title: 'End of the zone', description: 'The zone only ends at the end-of-zone sign.' },
+            ],
+            city5bSteps: [
+              { title: 'Spot the narrowing', description: 'A sign shows that a lane is ending. Stay in your lane.' },
+              { title: 'Drive up to it', description: 'Drive up to just before the narrowing. That\'s correct, not pushing in.' },
+              { title: 'Merge in turn', description: 'Right before the narrowing you alternate: one car from each lane at a time (§ 7 Abs. 4 StVO).' },
+              { title: 'Leave a gap', description: 'If you\'re in the continuing lane, let one car merge in front of you.' },
+              { title: 'Do not force it', description: 'Indicator, mirror, shoulder check. Merge only when there\'s room, don\'t force it.' },
             ],
             city1Steps: [
               { title: 'Spot the junction', description: 'No lights, no priority sign, no police: right before left applies (§ 8 StVO). Tempo 30 zones too.' },
