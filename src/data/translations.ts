@@ -1776,7 +1776,9 @@ export const TRANSLATIONS = {
                 description: 'Die wichtigsten Situationen, die in der praktischen Prüfung direkt zum Nichtbestehen führen können.',
                 guidedPoints: [
                   { id: 'fail-gp1', title: 'Gefährdung geht immer vor Formfehler', content: 'Wer Vorfahrt nimmt, Fußgänger gefährdet, rote Ampeln missachtet oder massiv unsicher fährt, fällt in der Regel sofort durch.' },
-                  { id: 'fail-gp2', title: 'Schulterblick kann entscheidend sein', content: 'Einmal vergessen ist oft kein Problem, aber mehrmaliges Ignorieren des Schulterblicks (z.B. beim Abbiegen) führt zum Nichtbestehen.' }
+                  { id: 'fail-gp2', title: 'Schulterblick kann entscheidend sein', content: 'Einmal vergessen ist oft kein Problem, aber mehrmaliges Ignorieren des Schulterblicks (z.B. beim Abbiegen) führt zum Nichtbestehen.' },
+                  { id: 'fail-gp3', title: 'Zu schnell oder zu zögerlich', content: 'Tempo nicht an Situation, Sicht und Wetter anpassen ist ein häufiger Grund. Fahre zügig, aber immer so, dass du jederzeit sicher anhalten kannst.' },
+                  { id: 'fail-gp4', title: 'Beobachtung und Absicherung fehlen', content: 'Spiegel, Schulterblick und Rundum-Blick vor Abbiegen, Spurwechsel und Rückwärtsfahren klar zeigen. Der Prüfer bewertet, was er sehen kann.' }
                 ]
               },
               'exam-3': {
@@ -4341,7 +4343,9 @@ export const TRANSLATIONS = {
                 description: 'The most important situations that can lead to an immediate fail in the practical exam.',
                 guidedPoints: [
                   { id: 'fail-gp1', title: 'Danger to others matters more than style mistakes', content: 'Taking priority, endangering pedestrians, running a red light, or driving with serious insecurity usually leads to immediate failure.' },
-                  { id: 'fail-gp2', title: 'A missing shoulder check can be decisive', content: 'Forgetting once is often no problem, but repeatedly ignoring the shoulder check (e.g. when turning) leads to failure.' }
+                  { id: 'fail-gp2', title: 'A missing shoulder check can be decisive', content: 'Forgetting once is often no problem, but repeatedly ignoring the shoulder check (e.g. when turning) leads to failure.' },
+                  { id: 'fail-gp3', title: 'Too fast or too hesitant', content: 'Not adapting speed to the situation, visibility and weather is a common reason. Drive briskly, but always so you can stop safely at any time.' },
+                  { id: 'fail-gp4', title: 'Missing observation and securing', content: 'Show mirrors, shoulder check and all-round check clearly before turning, changing lanes and reversing. The examiner grades what they can see.' }
                 ]
               },
               'exam-3': {

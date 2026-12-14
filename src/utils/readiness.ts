@@ -54,7 +54,7 @@ export const calculateTotalReadiness = (
     return {
       score: 0,
       legal: 0,
-      performance: 100,
+      performance: 0,
       trend: 0,
       trendDirection: 'stable',
       recentSessionsAnalyzed: 0,

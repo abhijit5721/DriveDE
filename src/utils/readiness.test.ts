@@ -12,6 +12,7 @@ describe('calculateTotalReadiness', () => {
     const result = calculateTotalReadiness([], 0, 10);
     expect(result.score).toBe(0);
     expect(result.legal).toBe(0);
+    expect(result.performance).toBe(0);
     expect(result.recentSessionsAnalyzed).toBe(0);
   });
 

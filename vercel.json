@@ -5,5 +5,47 @@
       "schedule": "0 8 * * *"
     }
   ],
-  "ignoreCommand": "bash scripts/vercel-ignore.sh"
+  "ignoreCommand": "bash scripts/vercel-ignore.sh",
+  "redirects": [
+    {
+      "source": "/privacy.html",
+      "destination": "/?legal=privacy",
+      "permanent": false
+    },
+    {
+      "source": "/privacy",
+      "destination": "/?legal=privacy",
+      "permanent": false
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/?legal=terms",
+      "permanent": false
+    },
+    {
+      "source": "/terms",
+      "destination": "/?legal=terms",
+      "permanent": false
+    },
+    {
+      "source": "/impressum",
+      "destination": "/?legal=impressum",
+      "permanent": false
+    },
+    {
+      "source": "/impressum.html",
+      "destination": "/?legal=impressum",
+      "permanent": false
+    },
+    {
+      "source": "/india",
+      "destination": "/blog/convert-indian-driving-licence-germany/",
+      "permanent": false
+    },
+    {
+      "source": "/india/",
+      "destination": "/blog/convert-indian-driving-licence-germany/",
+      "permanent": false
+    }
+  ]
 }
