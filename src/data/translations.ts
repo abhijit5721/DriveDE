@@ -1389,6 +1389,9 @@ export const TRANSLATIONS = {
               'basics-0': {
                 title: 'Schnellstart Deutschland',
                 description: 'Kompakter Einstieg für Umschreiber: deutsche Prüfungslogik, Schulterblick, Vorfahrt, Prüferanweisungen und typische Prüfungsfallen.',
+                tips: [
+                  { id: 'qs-tip1', title: 'Winterreifen', content: 'Es gibt kein festes Datum. Winterreifen sind Pflicht, sobald Glätte, Schnee oder Matsch herrschen.', type: 'info' }
+                ],
               },
               'basics-1': {
                 title: 'Sitzposition & Spiegel',
@@ -1645,6 +1648,9 @@ export const TRANSLATIONS = {
               'city-9': {
                 title: 'Bahnübergang',
                 description: 'Sicheres Verhalten am Andreaskreuz (§ 19 StVO)',
+                tips: [
+                  { id: 'rail-tip1', title: 'Der Zug kann nicht ausweichen', content: 'Ein Zug braucht bei Tempo 100 rund einen Kilometer zum Anhalten. Er kann dir nicht ausweichen.', type: 'info' }
+                ],
                 guidedPoints: [
                   { id: 'rail-gp1', title: 'Andreaskreuz ernst nehmen', content: 'Am Andreaskreuz hat der Schienenverkehr Vorrang. Niemals dicht auffahren oder auf den Gleisen anhalten.' },
                   { id: 'rail-gp2', title: 'Blink- oder Schrankenanlage beachten', content: 'Bei rotem Blinklicht oder sich senkender Schranke ist vor dem Übergang anzuhalten. Nicht überholen und keine Eile.' }
@@ -1818,6 +1824,58 @@ export const TRANSLATIONS = {
                 description: 'Realistische Simulation mit Zeitdruck und Feedback.'
               }
             },
+            basics0Steps: [
+              { title: 'Rechts vor links', description: 'Ohne Schilder, Ampel oder Polizei hat Vorfahrt, wer von rechts kommt. Das gilt auch in Wohngebieten und Tempo-30-Zonen.' },
+              { title: 'Rot heißt Halt', description: 'Rechts abbiegen bei Rot ist verboten. Nur mit dem grünen Pfeilschild darfst du, und zwar erst nach vollständigem Halt und nur vom rechten Fahrstreifen.' },
+              { title: 'Tempo', description: 'Innerorts 50 km/h, außerorts 100 km/h, wenn nichts anderes ausgeschildert ist. Auf der Autobahn gibt es oft kein festes Limit, achte auf die Schilder.' },
+              { title: 'Probezeit und Alkohol', description: 'Neue Führerscheine haben zwei Jahre Probezeit. In der Probezeit und unter 21 gilt ein absolutes Alkoholverbot am Steuer.' },
+              { title: 'Handy', description: 'Das Handy in der Hand ist verboten, auch an der roten Ampel. Erlaubt ist nur Sprachsteuerung oder ein kurzer Blick auf ein fest angebrachtes Gerät.' },
+              { title: 'Rettungsgasse und Ausrüstung', description: 'Stockt der Verkehr auf Autobahn oder mehrspuriger Landstraße, bildest du sofort eine Rettungsgasse zwischen dem linken und dem nächsten Fahrstreifen. Warnweste, Warndreieck und Verbandkasten gehören immer ins Auto.' },
+            ],
+            city8Steps: [
+              { title: 'Situation erkennen', description: 'Du kommst aus einer Einfahrt, einem Parkplatz, über einen abgesenkten Bordstein oder aus einem verkehrsberuhigten Bereich. Dann hast du keine Vorfahrt (§ 10 StVO).' },
+              { title: 'Ankündigen', description: 'Blinke rechtzeitig und deutlich.' },
+              { title: 'Langsam vortasten', description: 'Fahr langsam bis zur Sichtlinie vor, achte auf Fußgänger und Radfahrer auf Gehweg und Radweg.' },
+              { title: 'Niemanden gefährden', description: 'Du fährst erst, wenn eine Gefährdung anderer ausgeschlossen ist. Siehst du nicht genug, lass dich einweisen.' },
+              { title: 'Hineinfahren', description: 'Auch beim Abbiegen in ein Grundstück darfst du niemanden gefährden. Blinker, Spiegel, Schulterblick, dann langsam einfahren (§ 9 Abs. 5 StVO).' },
+            ],
+            city9Steps: [
+              { title: 'Ankündigung erkennen', description: 'Baken mit drei, zwei und einem Streifen kündigen den Übergang an, etwa 240, 160 und 80 m vorher.' },
+              { title: 'Mäßig heranfahren', description: 'Fahr mit mäßiger Geschwindigkeit heran. Ab den Baken darfst du nicht überholen.' },
+              { title: 'Züge haben Vorrang', description: 'Am Andreaskreuz haben Schienenfahrzeuge immer Vorrang.' },
+              { title: 'Wann warten', description: 'Vor dem Andreaskreuz warten bei rotem Blinklicht, gelbem oder rotem Licht, sich senkenden oder geschlossenen Schranken oder wenn ein Zug kommt.' },
+              { title: 'Nur fahren, wenn frei', description: 'Fahr nur über die Gleise, wenn du dahinter sicher Platz hast. Auf dem Übergang darfst du nicht halten.' },
+              { title: 'Im Notfall', description: 'Bleibst du auf den Gleisen stehen: sofort aussteigen, alle raus, weg vom Übergang, dann 112 anrufen.' },
+            ],
+            city10Steps: [
+              { title: 'Blaulicht und Martinshorn', description: 'Beides zusammen heißt: sofort freie Bahn schaffen (§ 38 StVO).' },
+              { title: 'Nur Blaulicht', description: 'Blaulicht ohne Horn ist eine Warnung, zum Beispiel an einer Unfallstelle. Langsam und vorsichtig vorbeifahren.' },
+              { title: 'Platz machen, ohne zu gefährden', description: 'Rechts ran, langsamer werden, notfalls anhalten. Gefährde dabei niemanden.' },
+              { title: 'Rettungsgasse', description: 'Auf Autobahn und mehrspurigen Außerortsstraßen bildest du die Gasse schon bei stockendem Verkehr: zwischen dem linken und dem nächsten Fahrstreifen.' },
+              { title: 'Bus mit Warnblinker', description: 'Ein Linien- oder Schulbus, der mit Warnblinker eine Haltestelle anfährt, darf nicht überholt werden. Steht er mit Warnblinker, fährst du nur mit Schrittgeschwindigkeit vorbei, auch im Gegenverkehr.' },
+            ],
+            special4Steps: [
+              { title: 'Ständige Vorsicht', description: 'Die Grundregel heißt: ständige Vorsicht und gegenseitige Rücksicht (§ 1 StVO).' },
+              { title: 'Weit vorausschauen', description: 'Schau weit nach vorn und auf Hinweise: Ball auf der Straße, Lieferwagen mit Warnblinker, Bus an der Haltestelle.' },
+              { title: 'Kinder, Ältere, Hilfsbedürftige', description: 'Siehst du sie, verringerst du die Geschwindigkeit und bist bremsbereit (§ 3 Abs. 2a StVO).' },
+              { title: 'Abstand halten', description: 'Der Abstand muss reichen, um anzuhalten, wenn der Vordermann bremst. Faustregel außerorts: halber Tacho in Metern.' },
+              { title: 'Anhalteweg kennen', description: 'Anhalteweg ist Reaktionsweg plus Bremsweg. Bei 50 km/h sind das rund 40 m, bei Nässe deutlich mehr.' },
+              { title: 'Mit Fehlern anderer rechnen', description: 'Plane ein, dass andere Fehler machen. Bremsbereit sein ist besser als im Recht sein.' },
+            ],
+            exam1aSteps: [
+              { title: 'Anhalten und sichern', description: 'Feststellbremse, Gang raus oder P, Motor aus. Das Fahrzeug gegen unbefugte Benutzung sichern.' },
+              { title: 'Spiegel prüfen', description: 'Innen- und Außenspiegel: Kommt jemand von hinten, vor allem Radfahrer?' },
+              { title: 'Holländischer Griff', description: 'Öffne die Fahrertür mit der rechten Hand. Dein Oberkörper dreht sich dabei mit, und du schaust automatisch nach hinten.' },
+              { title: 'Erst einen Spalt', description: 'Öffne die Tür zuerst nur einen Spalt und schau noch einmal.' },
+              { title: 'Niemanden gefährden', description: 'Beim Aussteigen muss eine Gefährdung anderer ausgeschlossen sein (§ 14 StVO). Das gilt auch für Beifahrer.' },
+            ],
+            exam2aSteps: [
+              { title: 'Die Zahlen', description: '2025 haben 37 % die praktische Prüfung Klasse B nicht bestanden. 65 % bestehen im ersten Versuch (TÜV-Verband, Februar 2026).' },
+              { title: 'Gefährdung ist das Hauptproblem', description: 'Wer andere gefährdet, riskiert den Abbruch. Wie schwer ein Fehler wiegt, hängt vor allem davon ab, ob jemand gefährdet wurde.' },
+              { title: 'Vorfahrt und Beobachtung', description: 'Vorfahrtsfehler und fehlende Beobachtung, etwa ein vergessener Schulterblick, gehören zu den häufig genannten Gründen.' },
+              { title: 'Tempo passend wählen', description: 'Zu schnell ist gefährlich, zu zögerlich behindert andere. Fahr so, wie es Schild und Situation verlangen.' },
+              { title: 'Rote Ampel und Stoppschild', description: 'Rot überfahren oder am Stoppschild nicht vollständig anhalten sind schwere Fehler.' },
+            ],
             city1Steps: [
               { title: 'Kreuzung erkennen', description: 'Keine Ampel, kein Vorfahrtsschild, keine Polizei: Dann gilt rechts vor links (§ 8 StVO). Auch in Tempo-30-Zonen.' },
               { title: 'Früh vom Gas', description: 'Wer warten muss, zeigt das durch mäßige Geschwindigkeit. Fahr so heran, dass du sicher anhalten kannst.' },
@@ -4050,6 +4108,9 @@ export const TRANSLATIONS = {
               'basics-0': {
                 title: 'Germany Quickstart',
                 description: 'Essential rules for license conversion candidates: German exam logic, shoulder checks, priority rules, examiner commands, and typical traps.',
+                tips: [
+                  { id: 'qs-tip1', title: 'Winter tyres', content: 'There is no fixed date. Winter tyres are required whenever there is ice, snow or slush.', type: 'info' }
+                ],
               },
               'basics-1': {
                 title: 'Seating Position & Mirrors',
@@ -4310,6 +4371,9 @@ export const TRANSLATIONS = {
               'city-9': {
                 title: 'Railway Crossing',
                 description: 'Safe behavior at St. Andrew’s Cross (§ 19 StVO)',
+                tips: [
+                  { id: 'rail-tip1', title: 'A train cannot swerve', content: 'A train at 100 km/h needs around a kilometre to stop. It can\'t swerve around you.', type: 'info' }
+                ],
                 guidedPoints: [
                   { id: 'rail-gp1', title: 'Take the railway crossing sign seriously', content: 'At the St. Andrew’s cross, rail traffic has priority. Never queue onto the tracks or stop on them.' },
                   { id: 'rail-gp2', title: 'Observe flashing lights and barriers', content: 'If red flashing lights appear or barriers are lowering, stop before the crossing. No overtaking and no rushing.' }
@@ -4483,6 +4547,58 @@ export const TRANSLATIONS = {
                 description: 'Realistic simulation with time pressure and feedback.'
               }
             },
+            basics0Steps: [
+              { title: 'Right before left', description: 'Without signs, lights or police, whoever comes from the right has priority. That includes residential areas and Tempo 30 zones.' },
+              { title: 'Red means stop', description: 'Turning right on red is not allowed. Only with the green arrow sign may you, and only after a full stop and from the right-hand lane.' },
+              { title: 'Speed', description: '50 km/h in towns, 100 km/h outside, unless signed otherwise. Motorways often have no fixed limit, watch the signs.' },
+              { title: 'Probation and alcohol', description: 'New licences come with a two-year probation period. During probation and under 21, drinking any alcohol before driving is banned.' },
+              { title: 'Phone', description: 'Holding your phone is banned, even at a red light. Only voice control or a quick glance at a mounted device is allowed.' },
+              { title: 'Emergency lane and equipment', description: 'If traffic slows to a crawl on a motorway or multi-lane country road, form an emergency lane between the far-left lane and the next one right away. A hi-vis vest, warning triangle and first-aid kit must always be in the car.' },
+            ],
+            city8Steps: [
+              { title: 'Spot the situation', description: 'You\'re coming out of a driveway, a car park, over a lowered kerb or out of a traffic-calmed area. Then you have no priority (§ 10 StVO).' },
+              { title: 'Signal', description: 'Indicate early and clearly.' },
+              { title: 'Edge forward slowly', description: 'Edge forward slowly until you can see, watching for pedestrians and cyclists on the pavement and cycle lane.' },
+              { title: 'Do not endanger anyone', description: 'Only go once you can rule out putting anyone at risk. If you can\'t see enough, have someone guide you out.' },
+              { title: 'Turning in', description: 'Turning into a property, you must not put anyone at risk either. Indicator, mirror, shoulder check, then turn in slowly (§ 9 Abs. 5 StVO).' },
+            ],
+            city9Steps: [
+              { title: 'Spot the announcement', description: 'Countdown posts with three, two and one stripe announce the crossing, about 240, 160 and 80 m ahead.' },
+              { title: 'Approach moderately', description: 'Approach at a moderate speed. From the countdown posts on, you must not overtake.' },
+              { title: 'Trains have priority', description: 'At the St Andrew\'s cross, rail vehicles always have priority.' },
+              { title: 'When to wait', description: 'Wait before the St Andrew\'s cross when there\'s a red flashing light, a yellow or red light, barriers lowering or closed, or a train coming.' },
+              { title: 'Only go if clear', description: 'Only cross the tracks if there\'s room for you on the other side. You must not stop on the crossing.' },
+              { title: 'In an emergency', description: 'If you get stuck on the tracks: get out at once, everyone out, away from the crossing, then call 112.' },
+            ],
+            city10Steps: [
+              { title: 'Blue light and siren', description: 'Both together mean: clear the way immediately (§ 38 StVO).' },
+              { title: 'Blue light only', description: 'Blue light without siren is a warning, for example at an accident. Pass slowly and carefully.' },
+              { title: 'Make room safely', description: 'Move right, slow down, stop if needed. Don\'t put anyone at risk while doing it.' },
+              { title: 'Emergency lane', description: 'On motorways and multi-lane roads outside towns, form the lane as soon as traffic slows: between the far-left lane and the next one.' },
+              { title: 'Bus with hazard lights', description: 'A route or school bus approaching a stop with hazard lights on must not be overtaken. If it\'s stopped with hazards on, pass only at walking pace, from the opposite direction too.' },
+            ],
+            special4Steps: [
+              { title: 'Constant care', description: 'The basic rule: constant care and mutual consideration (§ 1 StVO).' },
+              { title: 'Look far ahead', description: 'Look far ahead and read the hints: a ball on the road, a van with hazards on, a bus at a stop.' },
+              { title: 'Children, elderly, people in need of help', description: 'When you see them, slow down and be ready to brake (§ 3 Abs. 2a StVO).' },
+              { title: 'Keep your distance', description: 'Keep enough distance to stop if the car ahead brakes. Rule of thumb outside towns: half your speed in metres.' },
+              { title: 'Know your stopping distance', description: 'Stopping distance is reaction distance plus braking distance. At 50 km/h that\'s about 40 m, much more in the wet.' },
+              { title: 'Expect others\' mistakes', description: 'Expect others to make mistakes. Being ready to brake beats being in the right.' },
+            ],
+            exam1aSteps: [
+              { title: 'Stop and secure', description: 'Parking brake, neutral or P, engine off. Secure the car against unauthorised use.' },
+              { title: 'Check mirrors', description: 'Interior and side mirror: is anyone coming from behind, especially cyclists?' },
+              { title: 'Dutch Reach', description: 'Open the driver\'s door with your right hand. Your upper body turns with it and you look back automatically.' },
+              { title: 'Crack first', description: 'Open the door just a crack first and look again.' },
+              { title: 'Do not endanger anyone', description: 'Getting out must not put anyone at risk (§ 14 StVO). That applies to passengers too.' },
+            ],
+            exam2aSteps: [
+              { title: 'The numbers', description: 'In 2025, 37% failed the Class B practical exam. 65% pass at the first attempt (TÜV-Verband, February 2026).' },
+              { title: 'Endangering is the main problem', description: 'Putting others at risk can end the exam. How serious an error is depends mainly on whether anyone was put at risk.' },
+              { title: 'Priority and observation', description: 'Priority errors and missing observation, like a forgotten shoulder check, are among the most often named reasons.' },
+              { title: 'Choose the right speed', description: 'Too fast is dangerous, too hesitant holds others up. Drive as the signs and situation require.' },
+              { title: 'Red light and stop sign', description: 'Running a red light or not stopping fully at a stop sign are serious errors.' },
+            ],
             city1Steps: [
               { title: 'Spot the junction', description: 'No lights, no priority sign, no police: right before left applies (§ 8 StVO). Tempo 30 zones too.' },
               { title: 'Ease off early', description: 'If you have to wait, show it by approaching at a moderate speed, slow enough to stop safely.' },

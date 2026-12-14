@@ -347,6 +347,48 @@ const city11Steps: ManeuverStep[] = getSteps(
   [false, true, false, false, true, false]
 );
 
+const basics0Steps: ManeuverStep[] = getSteps(
+  'basics0Steps',
+  ['ArrowRight', 'AlertTriangle', 'Gauge', 'Lock', 'Circle', 'Target'],
+  [false, true, false, true, false, false]
+);
+
+const city8Steps: ManeuverStep[] = getSteps(
+  'city8Steps',
+  ['Search', 'ArrowRight', 'Gauge', 'AlertTriangle', 'CornerDownRight'],
+  [false, false, true, true, false]
+);
+
+const city9Steps: ManeuverStep[] = getSteps(
+  'city9Steps',
+  ['Search', 'Gauge', 'Square', 'AlertTriangle', 'Lock', 'AlertTriangle'],
+  [false, false, true, true, false, true]
+);
+
+const city10Steps: ManeuverStep[] = getSteps(
+  'city10Steps',
+  ['AlertTriangle', 'Eye', 'ArrowRight', 'AlignCenter', 'AlertTriangle'],
+  [true, false, false, false, true]
+);
+
+const special4Steps: ManeuverStep[] = getSteps(
+  'special4Steps',
+  ['AlertTriangle', 'Eye', 'AlertTriangle', 'ArrowUp', 'Gauge', 'Activity'],
+  [false, false, true, false, false, false]
+);
+
+const exam1aSteps: ManeuverStep[] = getSteps(
+  'exam1aSteps',
+  ['Lock', 'Eye', 'RotateCw', 'Search', 'AlertTriangle'],
+  [false, false, true, false, true]
+);
+
+const exam2aSteps: ManeuverStep[] = getSteps(
+  'exam2aSteps',
+  ['Activity', 'AlertTriangle', 'Eye', 'Gauge', 'Square'],
+  [false, true, false, false, true]
+);
+
 // Parallel Parking Steps
 const parallelParkingSteps: ManeuverStep[] = getSteps(
   'parallelParkingSteps',
@@ -1307,6 +1349,339 @@ const roadworksQuiz: QuizQuestion[] = [
   ),
 ];
 
+// basics-0: keeps the shared Rechts-vor-Links question, adds four more
+const basics0Quiz: QuizQuestion[] = [...cityQuiz,
+  makeQuiz(
+    'quiz-b0-probation',
+    'Wie lange dauert die Probezeit?',
+    'How long is the probation period?',
+    [['1 Jahr', '1 year'], ['2 Jahre', '2 years'], ['3 Jahre', '3 years']],
+    'b',
+    'Neue Führerscheine haben zwei Jahre Probezeit.',
+    'New licences come with a two-year probation period.'
+  ),
+  makeQuiz(
+    'quiz-b0-greenarrow',
+    'Grünes Pfeilschild an roter Ampel:',
+    'Green arrow sign at a red light:',
+    [['Durchfahren ohne Halt', 'Drive through without stopping'], ['Erst anhalten, dann vorsichtig rechts abbiegen', 'Stop first, then turn right carefully'], ['Links abbiegen erlaubt', 'Turning left is allowed']],
+    'b',
+    'Mit dem grünen Pfeilschild darfst du erst nach vollständigem Halt rechts abbiegen.',
+    'With the green arrow sign you may only turn right after a full stop.'
+  ),
+  makeQuiz(
+    'quiz-b0-phone',
+    'Darfst du an der roten Ampel das Handy in die Hand nehmen, wenn der Motor läuft?',
+    'May you pick up your phone at a red light while the engine is running?',
+    [['Ja', 'Yes'], ['Nein', 'No'], ['Nur zum Telefonieren', 'Only to make a call']],
+    'b',
+    'Das Handy in der Hand ist verboten, auch an der roten Ampel.',
+    'Holding your phone is banned, even at a red light.'
+  ),
+  makeQuiz(
+    'quiz-b0-lane',
+    'Wo bildest du auf einer dreispurigen Autobahn die Rettungsgasse?',
+    'Where do you form the emergency lane on a three-lane motorway?',
+    [['Rechts neben dem rechten Fahrstreifen', 'To the right of the right-hand lane'], ['Zwischen linkem und mittlerem Fahrstreifen', 'Between the left and middle lanes'], ['Zwischen mittlerem und rechtem', 'Between the middle and right lanes']],
+    'b',
+    'Die Rettungsgasse entsteht zwischen dem linken und dem nächsten Fahrstreifen.',
+    'The emergency lane forms between the far-left lane and the next one.'
+  ),
+];
+
+// city-8: own question set
+const propertyExitQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-pe-priority',
+    'Du fährst aus einer Grundstücksausfahrt. Wer hat Vorrang?',
+    'You are leaving a driveway. Who has priority?',
+    [['Du, wenn du von rechts kommst', 'You, if you come from the right'], ['Alle anderen auf der Straße', 'Everyone else on the road'], ['Wer zuerst da ist', 'Whoever is there first']],
+    'b',
+    'Wer aus einer Einfahrt kommt, hat keine Vorfahrt (§ 10 StVO).',
+    'Anyone coming out of a driveway has no priority (§ 10 StVO).'
+  ),
+  makeQuiz(
+    'quiz-pe-kerb',
+    'Du fährst über einen abgesenkten Bordstein auf die Straße. Was gilt?',
+    'You drive over a lowered kerb onto the road. What applies?',
+    [['Rechts vor links', 'Right before left'], ['Du musst allen Vorrang gewähren', 'You must give way to everyone'], ['Du hast Vorfahrt', 'You have priority']],
+    'b',
+    'Über einen abgesenkten Bordstein hast du keine Vorfahrt (§ 10 StVO).',
+    'Over a lowered kerb you have no priority (§ 10 StVO).'
+  ),
+  makeQuiz(
+    'quiz-pe-signal',
+    'Musst du beim Ausfahren blinken?',
+    'Do you have to indicate when pulling out?',
+    [['Nein', 'No'], ['Ja, rechtzeitig und deutlich', 'Yes, early and clearly'], ['Nur wenn Verkehr kommt', 'Only if traffic is coming']],
+    'b',
+    'Du blinkst rechtzeitig und deutlich.',
+    'You indicate early and clearly.'
+  ),
+  makeQuiz(
+    'quiz-pe-blind',
+    'Du siehst beim Ausfahren die Straße nicht. Was tust du?',
+    'You cannot see the road when pulling out. What do you do?',
+    [['Zügig rausfahren', 'Pull out quickly'], ['Langsam vortasten oder einweisen lassen', 'Edge forward slowly or have someone guide you'], ['Hupen und fahren', 'Honk and go']],
+    'b',
+    'Du tastest dich langsam vor oder lässt dich einweisen, wenn du nicht genug siehst.',
+    'You edge forward slowly or have someone guide you if you cannot see enough.'
+  ),
+  makeQuiz(
+    'quiz-pe-pedestrian',
+    'Ein Fußgänger geht auf dem Gehweg vor deiner Ausfahrt.',
+    'A pedestrian is walking on the pavement in front of your exit.',
+    [['Er muss warten', 'He has to wait'], ['Du wartest', 'You wait'], ['Kurz hupen', 'Honk briefly']],
+    'b',
+    'Du darfst beim Ausfahren niemanden gefährden.',
+    'You must not put anyone at risk when pulling out.'
+  ),
+];
+
+// city-9: own question set
+const railCrossingQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-rail-post',
+    'Eine Bake mit drei Streifen bedeutet:',
+    'A countdown post with three stripes means:',
+    [['80 m', '80 m'], ['160 m', '160 m'], ['etwa 240 m bis zum Übergang', 'about 240 m to the crossing']],
+    'c',
+    'Baken mit drei Streifen kündigen den Übergang etwa 240 m vorher an.',
+    'Posts with three stripes announce the crossing about 240 m ahead.'
+  ),
+  makeQuiz(
+    'quiz-rail-approach',
+    'Wie fährst du an einen Bahnübergang heran?',
+    'How do you approach a level crossing?',
+    [['Zügig, um schnell drüber zu sein', 'Quickly, to get across fast'], ['Mit mäßiger Geschwindigkeit', 'At a moderate speed'], ['Schrittgeschwindigkeit, immer', 'Walking pace, always']],
+    'b',
+    'Du fährst mit mäßiger Geschwindigkeit heran.',
+    'You approach at a moderate speed.'
+  ),
+  makeQuiz(
+    'quiz-rail-light',
+    'Die Schranken öffnen sich, das rote Licht blinkt aber noch.',
+    'The barriers are opening, but the red light is still flashing.',
+    [['Fahren', 'Go'], ['Warten', 'Wait'], ['Vorsichtig fahren', 'Drive carefully']],
+    'b',
+    'Du wartest vor dem Andreaskreuz bei rotem Blinklicht.',
+    'You wait before the St Andrew\'s cross when the red light is flashing.'
+  ),
+  makeQuiz(
+    'quiz-rail-overtake',
+    'Darfst du zwischen der ersten Bake und dem Übergang ein Auto überholen?',
+    'May you overtake a car between the first post and the crossing?',
+    [['Ja', 'Yes'], ['Nein', 'No'], ['Nur Radfahrer', 'Only cyclists']],
+    'b',
+    'Ab den Baken darfst du nicht überholen.',
+    'From the countdown posts on, you must not overtake.'
+  ),
+  makeQuiz(
+    'quiz-rail-stuck',
+    'Dein Auto bleibt auf den Gleisen stehen. Was zuerst?',
+    'Your car stalls on the tracks. What first?',
+    [['Motor neu starten', 'Restart the engine'], ['Aussteigen und den Bereich verlassen', 'Get out and leave the area'], ['Warnblinker an und warten', 'Hazard lights on and wait']],
+    'b',
+    'Bleibst du auf den Gleisen stehen, steigst du sofort aus und gehst weg vom Übergang.',
+    'If you get stuck on the tracks, you get out at once and move away from the crossing.'
+  ),
+];
+
+// city-10: own question set
+const emergencyVehicleQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-ev-both',
+    'Blaulicht und Martinshorn hinter dir. Was tust du?',
+    'Blue light and siren behind you. What do you do?',
+    [['Weiterfahren', 'Keep driving'], ['Sofort freie Bahn schaffen', 'Clear the way immediately'], ['Schneller fahren', 'Drive faster']],
+    'b',
+    'Blaulicht und Martinshorn zusammen heißen: sofort freie Bahn schaffen (§ 38 StVO).',
+    'Blue light and siren together mean: clear the way immediately (§ 38 StVO).'
+  ),
+  makeQuiz(
+    'quiz-ev-light',
+    'Nur Blaulicht, kein Horn. Was bedeutet das?',
+    'Blue light only, no siren. What does that mean?',
+    [['Sofort rechts ran', 'Pull over to the right at once'], ['Warnung, vorsichtig fahren', 'A warning, drive carefully'], ['Nichts', 'Nothing']],
+    'b',
+    'Blaulicht ohne Horn ist eine Warnung, du fährst langsam und vorsichtig vorbei.',
+    'Blue light without siren is a warning, you pass slowly and carefully.'
+  ),
+  makeQuiz(
+    'quiz-ev-lane',
+    'Wo bildest du auf einer zweispurigen Autobahn die Rettungsgasse?',
+    'Where do you form the emergency lane on a two-lane motorway?',
+    [['Links fahren alle nach links, rechts nach rechts', 'Left lane moves left, right lane moves right'], ['Alle auf den Standstreifen', 'Everyone onto the hard shoulder'], ['Nur bei Stillstand', 'Only when stopped']],
+    'a',
+    'Die Gasse entsteht zwischen dem linken und dem nächsten Fahrstreifen, schon bei stockendem Verkehr.',
+    'The lane forms between the far-left lane and the next one, as soon as traffic slows.'
+  ),
+  makeQuiz(
+    'quiz-ev-bus',
+    'Ein Schulbus steht mit Warnblinker an der Haltestelle.',
+    'A school bus is stopped at a stop with hazard lights on.',
+    [['Normal vorbeifahren', 'Drive past normally'], ['Nur mit Schrittgeschwindigkeit vorbei', 'Pass only at walking pace'], ['Hupen', 'Honk']],
+    'b',
+    'An einem Bus mit Warnblinker fährst du nur mit Schrittgeschwindigkeit vorbei.',
+    'You pass a bus with hazard lights on only at walking pace.'
+  ),
+  makeQuiz(
+    'quiz-ev-oncoming',
+    'Gilt das auch im Gegenverkehr?',
+    'Does that apply to oncoming traffic too?',
+    [['Ja', 'Yes'], ['Nein', 'No'], ['Nur innerorts', 'Only in towns']],
+    'a',
+    'Auch im Gegenverkehr fährst du nur mit Schrittgeschwindigkeit vorbei.',
+    'Oncoming traffic must pass at walking pace too.'
+  ),
+];
+
+// special-4: own question set (the wild-animal question stays on the country road lessons)
+const hazardQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-haz-stop',
+    'Anhalteweg bei 50 km/h nach Faustformel?',
+    'Stopping distance at 50 km/h by rule of thumb?',
+    [['25 m', '25 m'], ['40 m', '40 m'], ['60 m', '60 m']],
+    'b',
+    'Bei 50 km/h sind es rund 40 m.',
+    'At 50 km/h it is about 40 m.'
+  ),
+  makeQuiz(
+    'quiz-haz-parts',
+    'Woraus besteht der Anhalteweg?',
+    'What makes up the stopping distance?',
+    [['Nur Bremsweg', 'Braking distance only'], ['Reaktionsweg plus Bremsweg', 'Reaction distance plus braking distance'], ['Bremsweg mal zwei', 'Braking distance times two']],
+    'b',
+    'Anhalteweg ist Reaktionsweg plus Bremsweg.',
+    'Stopping distance is reaction distance plus braking distance.'
+  ),
+  makeQuiz(
+    'quiz-haz-elderly',
+    'Ein älterer Mensch steht am Fahrbahnrand. Was verlangt die StVO?',
+    'An elderly person stands at the roadside. What does the StVO require?',
+    [['Hupen', 'Honk'], ['Langsamer werden und bremsbereit sein', 'Slow down and be ready to brake'], ['Nichts, er muss warten', 'Nothing, he has to wait']],
+    'b',
+    'Siehst du Kinder, Ältere oder Hilfsbedürftige, verringerst du die Geschwindigkeit und bist bremsbereit (§ 3 Abs. 2a StVO).',
+    'When you see children, elderly people or people in need of help, you slow down and are ready to brake (§ 3 Abs. 2a StVO).'
+  ),
+  makeQuiz(
+    'quiz-haz-gap',
+    'Wie groß muss der Abstand zum Vordermann sein?',
+    'How big must the gap to the car ahead be?',
+    [['Mindestens 10 m', 'At least 10 m'], ['So groß, dass du anhalten kannst, wenn er bremst', 'Big enough that you can stop if he brakes'], ['Eine Autolänge', 'One car length']],
+    'b',
+    'Der Abstand muss reichen, um anzuhalten, wenn der Vordermann bremst.',
+    'The distance must be enough to stop if the car ahead brakes.'
+  ),
+  makeQuiz(
+    'quiz-haz-ball',
+    'Ein Ball rollt auf die Straße. Was erwartest du?',
+    'A ball rolls onto the road. What do you expect?',
+    [['Nichts', 'Nothing'], ['Ein Kind könnte folgen', 'A child might follow'], ['Der Ball ist leer', 'The ball is empty']],
+    'b',
+    'Ein Ball auf der Straße ist ein Hinweis auf eine mögliche Gefahr, auf die du vorbereitet sein musst.',
+    'A ball on the road is a hint of a possible hazard you must be ready for.'
+  ),
+];
+
+// exam-1a: own question set (the shoulder-check question stays on its other lessons)
+const exitVehicleQuiz: QuizQuestion[] = [
+  makeQuiz(
+    'quiz-exit-hand',
+    'Mit welcher Hand öffnest du die Fahrertür beim Holländischen Griff?',
+    'Which hand do you use to open the driver\'s door with the Dutch Reach?',
+    [['Links', 'Left'], ['Rechts', 'Right'], ['Egal', 'Either']],
+    'b',
+    'Du öffnest die Fahrertür mit der rechten Hand.',
+    'You open the driver\'s door with your right hand.'
+  ),
+  makeQuiz(
+    'quiz-exit-why',
+    'Warum?',
+    'Why?',
+    [['Es ist bequemer', 'It is more comfortable'], ['Du drehst dich mit und schaust nach hinten', 'You turn with it and look back'], ['Die Tür geht leichter auf', 'The door opens more easily']],
+    'b',
+    'Dein Oberkörper dreht sich mit, und du schaust automatisch nach hinten.',
+    'Your upper body turns with it and you look back automatically.'
+  ),
+  makeQuiz(
+    'quiz-exit-who',
+    'Wer ist beim Türöffnen besonders gefährdet?',
+    'Who is at particular risk when you open the door?',
+    [['Fußgänger auf dem Gehweg', 'Pedestrians on the pavement'], ['Radfahrer von hinten', 'Cyclists coming from behind'], ['Gegenverkehr', 'Oncoming traffic']],
+    'b',
+    'Du prüfst die Spiegel, ob jemand von hinten kommt, vor allem Radfahrer.',
+    'You check the mirrors for anyone coming from behind, especially cyclists.'
+  ),
+  makeQuiz(
+    'quiz-exit-passenger',
+    'Gilt die Pflicht zur Vorsicht auch für Beifahrer?',
+    'Does the duty of care apply to passengers too?',
+    [['Ja', 'Yes'], ['Nein', 'No'], ['Nur auf der Fahrbahnseite', 'Only on the traffic side']],
+    'a',
+    'Beim Aussteigen muss eine Gefährdung anderer ausgeschlossen sein, das gilt auch für Beifahrer (§ 14 StVO).',
+    'Getting out must not put anyone at risk, and that applies to passengers too (§ 14 StVO).'
+  ),
+  makeQuiz(
+    'quiz-exit-before',
+    'Was tust du vor dem Aussteigen?',
+    'What do you do before getting out?',
+    [['Nur Motor aus', 'Only switch the engine off'], ['Sichern, Spiegel prüfen, Tür erst einen Spalt öffnen', 'Secure the car, check mirrors, open the door a crack first'], ['Warnblinker an', 'Hazard lights on']],
+    'b',
+    'Du sicherst das Fahrzeug, prüfst die Spiegel und öffnest die Tür zuerst nur einen Spalt.',
+    'You secure the car, check the mirrors and open the door just a crack first.'
+  ),
+];
+
+// exam-2a: reworded copy of the shared exam question (examPrepQuiz stays unchanged), plus four more
+const examFailReasonsQuiz: QuizQuestion[] = [
+  {
+    ...examPrepQuiz[0],
+    id: 'quiz-exam-fail-reasons',
+    questionDe: 'Was führt in der Prüfung in der Regel zum Abbruch?',
+    questionEn: 'What usually ends the exam early?',
+    explanationDe: 'Gefährdung und Rotlichtverstöße sind schwere Fehler und führen in der Regel zum Abbruch der Prüfung.',
+    explanationEn: 'Endangering others and running a red light are serious errors and usually end the exam.',
+  },
+  makeQuiz(
+    'quiz-fail-rate',
+    'Wie viele sind 2025 durch die praktische Prüfung Klasse B gefallen?',
+    'How many failed the Class B practical exam in 2025?',
+    [['17 %', '17%'], ['37 %', '37%'], ['57 %', '57%']],
+    'b',
+    '2025 haben 37 % die praktische Prüfung Klasse B nicht bestanden.',
+    'In 2025, 37% failed the Class B practical exam.'
+  ),
+  makeQuiz(
+    'quiz-first-try',
+    'Wie viele bestehen die Praxisprüfung im ersten Versuch?',
+    'How many pass the practical exam at the first attempt?',
+    [['35 %', '35%'], ['50 %', '50%'], ['65 %', '65%']],
+    'c',
+    '65 % bestehen im ersten Versuch (TÜV-Verband, Februar 2026).',
+    '65% pass at the first attempt (TÜV-Verband, February 2026).'
+  ),
+  makeQuiz(
+    'quiz-worse-error',
+    'Was ist schwerer?',
+    'Which is worse?',
+    [['Zu vorsichtig an einer Kreuzung', 'Being too cautious at a junction'], ['Vorfahrt missachten', 'Ignoring priority'], ['Einmal falsch geschaltet', 'Changing gear wrongly once']],
+    'b',
+    'Wie schwer ein Fehler wiegt, hängt vor allem davon ab, ob jemand gefährdet wurde.',
+    'How serious an error is depends mainly on whether anyone was put at risk.'
+  ),
+  makeQuiz(
+    'quiz-stop-roll',
+    'Am Stoppschild langsam durchrollen:',
+    'Rolling slowly through a stop sign:',
+    [['Erlaubt, wenn frei', 'Allowed if clear'], ['Schwerer Fehler', 'A serious error'], ['Nur ein leichter Fehler', 'Only a minor error']],
+    'b',
+    'Am Stoppschild nicht vollständig anzuhalten ist ein schwerer Fehler.',
+    'Not stopping fully at a stop sign is a serious error.'
+  ),
+];
+
 const basicsLessons: Lesson[] = [
   {
     id: 'basics-0',
@@ -1318,7 +1693,8 @@ const basicsLessons: Lesson[] = [
     isPremium: true,
     glossary: [...germanRoadGlossary],
     examinerCommands: [...examinerCommandsCore],
-    quiz: cityQuiz,
+    steps: basics0Steps,
+    quiz: basics0Quiz,
   },
   {
     id: 'basics-1',
@@ -1619,6 +1995,8 @@ const cityLessons: Lesson[] = [
     ...getLessonStrings('city-8'),
     completed: false,
     isPremium: true,
+    steps: city8Steps,
+    quiz: propertyExitQuiz,
   },
   {
     id: 'city-9',
@@ -1626,7 +2004,8 @@ const cityLessons: Lesson[] = [
     ...getLessonStrings('city-9'),
     completed: false,
     isPremium: true,
-    quiz: cityQuiz,
+    steps: city9Steps,
+    quiz: railCrossingQuiz,
   },
   {
     id: 'city-10',
@@ -1634,7 +2013,8 @@ const cityLessons: Lesson[] = [
     ...getLessonStrings('city-10'),
     completed: false,
     isPremium: true,
-    quiz: cityQuiz,
+    steps: city10Steps,
+    quiz: emergencyVehicleQuiz,
   },
   {
     id: 'city-11',
@@ -1805,7 +2185,8 @@ const specialLessons: Lesson[] = [
     ...getLessonStrings('special-4'),
     completed: false,
     isPremium: true,
-    quiz: countryRoadQuiz,
+    steps: special4Steps,
+    quiz: hazardQuiz,
   },
 ];
 
@@ -1824,7 +2205,8 @@ const examLessons: Lesson[] = [
     ...getLessonStrings('exam-1a'),
     completed: false,
     isPremium: true,
-    quiz: mirrorQuiz,
+    steps: exam1aSteps,
+    quiz: exitVehicleQuiz,
   },
   {
     id: 'exam-2',
@@ -1840,7 +2222,8 @@ const examLessons: Lesson[] = [
     ...getLessonStrings('exam-2a'),
     completed: false,
     isPremium: true,
-    quiz: examPrepQuiz,
+    steps: exam2aSteps,
+    quiz: examFailReasonsQuiz,
   },
   {
     id: 'exam-3',

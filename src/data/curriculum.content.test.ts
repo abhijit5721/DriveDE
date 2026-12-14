@@ -18,6 +18,17 @@ const BATCH2: Record<string, string> = {
   'city-11': 'city11Steps',
 };
 
+// Batch 3: remaining free-form lessons (5+ steps)
+const BATCH3: Record<string, string> = {
+  'basics-0': 'basics0Steps',
+  'city-8': 'city8Steps',
+  'city-9': 'city9Steps',
+  'city-10': 'city10Steps',
+  'special-4': 'special4Steps',
+  'exam-1a': 'exam1aSteps',
+  'exam-2a': 'exam2aSteps',
+};
+
 const all = getAllLessons();
 const get = (id: string) => all.find((l) => l.id === id)!;
 
@@ -109,5 +120,51 @@ describe('batch 2 lesson content', () => {
         expect(text).not.toMatch(/[–—]/);
       });
     });
+  });
+});
+
+describe('batch 3 lesson content', () => {
+  Object.entries(BATCH3).forEach(([lessonId, arrayName]) => {
+    describe(lessonId, () => {
+      const lesson = get(lessonId);
+      const de = (TRANSLATIONS.de.curriculumData as any)[arrayName] as any[];
+      const en = (TRANSLATIONS.en.curriculumData as any)[arrayName] as any[];
+
+      it('has at least 5 steps, equal in DE and EN', () => {
+        expect(de.length).toBeGreaterThanOrEqual(5);
+        expect(en.length).toBe(de.length);
+        expect(lesson.steps?.length).toBe(de.length);
+      });
+
+      it('has at least 5 valid quiz questions', () => {
+        expect(lesson.quiz!.length).toBeGreaterThanOrEqual(5);
+        lesson.quiz!.forEach((q) => {
+          expect(q.options.map((o) => o.id)).toContain(q.correctOptionId);
+        });
+      });
+
+      it('has no en or em dashes in its copy', () => {
+        const text = JSON.stringify({
+          steps: lesson.steps,
+          quiz: lesson.quiz,
+          tips: lesson.tips,
+          de,
+          en,
+          lessonDe: (TRANSLATIONS.de.curriculumData as any).lessons[lessonId],
+          lessonEn: (TRANSLATIONS.en.curriculumData as any).lessons[lessonId],
+        });
+        expect(text).not.toMatch(/[–—]/);
+      });
+    });
+  });
+
+  it('city-9 and city-10 no longer contain the Rechts-vor-Links question', () => {
+    ['city-9', 'city-10'].forEach((id) => {
+      expect(get(id).quiz!.map((q) => q.id)).not.toContain('quiz-rvl');
+    });
+  });
+
+  it('special-4 no longer contains the wild-animal question', () => {
+    expect(get('special-4').quiz!.map((q) => q.id)).not.toContain('quiz-wildlife');
   });
 });
