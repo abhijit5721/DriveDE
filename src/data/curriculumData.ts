@@ -124,7 +124,7 @@ export const CURRICULUM_DATA = {
                 description: 'Vollbremsung aus Tempo 30 - Kupplung + Bremse',
                 tips: [
                   { id: 'brake-tip1', title: 'Volle Kraft!', content: 'Bei der Prüfung wird erwartet, dass Sie wirklich VOLL bremsen. Keine halben Sachen!', type: 'warning' },
-                  { id: 'brake-tip2', title: 'Kupplung erst nach der Bremsung', content: 'Beim Schaltwagen zuerst hart bremsen. Die Kupplung erst danach bzw. kurz vor dem Abwürgen treten, damit die Verzögerung maximal bleibt.', type: 'warning' }
+                  { id: 'brake-tip2', title: 'Bremse zuerst, Kupplung gegen Abwürgen', content: 'Zuerst voll bremsen. Die Kupplung trittst du, damit der Motor nicht abstirbt. Den genauen Zeitpunkt übst du mit deinem Fahrlehrer.', type: 'warning' }
                 ]
               },
               'maneuver-4a': {
@@ -241,7 +241,7 @@ export const CURRICULUM_DATA = {
                   { id: 'bus-gp2', title: 'Auch Gegenverkehr betroffen', content: 'Die Vorsicht gilt je nach Situation auch für Fahrzeuge in der Gegenrichtung. Kinder können jederzeit auftauchen.' }
                 ],
                 tips: [
-                  { id: 'bus-tip1', title: 'Keine Eile an der Haltestelle', content: 'Bushaltestellen sind für Prüfer echte Gefahrenstellen. Fußgänger und Kinder immer mitdenken.', type: 'warning' }
+                  { id: 'bus-tip1', title: 'Keine Eile an der Haltestelle', content: 'Fahrgäste laufen oft vor oder hinter dem Bus über die Straße. Rechne an jeder Haltestelle damit.', type: 'warning' }
                 ]
               },
               'city-6': {
@@ -260,7 +260,7 @@ export const CURRICULUM_DATA = {
                   { id: 'stoppark-gp3', title: 'Parken in Einbahnstraßen', content: 'In Einbahnstraßen dürfen Sie ausnahmsweise auch auf der LINKEN Seite parken, sofern keine Verbotsschilder dagegen sprechen.' }
                 ],
                 tips: [
-                  { id: 'stoppark-tip1', title: 'Prüferfrage-Klassiker', content: 'Prüfer fragen gern unterwegs: "Dürften Sie hier halten oder parken?" Antworten Sie ruhig mit Regel plus Begründung.', type: 'info' }
+                  { id: 'stoppark-tip1', title: 'Unterwegs üben', content: 'Frag dich bei jedem Schild: Darf ich hier halten? Darf ich parken? Und warum?', type: 'info' }
                 ]
               },
               'city-8': {
@@ -319,7 +319,7 @@ export const CURRICULUM_DATA = {
                   { id: 'ow-gp4', title: 'Radfahrer-Ausnahme', content: 'Achten Sie auf das Zusatzschild "Radfahrer frei". Hier dürfen Radfahrer entgegen der Fahrtrichtung kommen!' }
                 ],
                 tips: [
-                  { id: 'ow-tip1', title: 'Falle beim Linksabbiegen', content: 'Wer sich beim Linksabbiegen aus einer Einbahnstraße nicht links einordnet, fällt in der Prüfung sofort durch!', type: 'warning' }
+                  { id: 'ow-tip1', title: 'Linksabbiegen aus der Einbahnstraße', content: 'Ordne dich möglichst weit links ein, nicht in der Mitte (§ 9 Abs. 1 StVO).', type: 'warning' }
                 ]
               },
               'special-1': {
@@ -373,7 +373,7 @@ export const CURRICULUM_DATA = {
                   }
                 ],
                 tips: [
-                  { id: 'night-tip1', title: 'Fernlicht richtig nutzen', content: 'Fernlicht nur außerorts und wenn kein Gegenverkehr!', type: 'warning' }
+                  { id: 'night-tip1', title: 'Fernlicht richtig nutzen', content: 'Fernlicht ist verboten, wo die Straße durchgehend ausreichend beleuchtet ist, auch innerorts nicht nur außerorts. Abblenden, sobald jemand entgegenkommt oder dicht vor dir fährt (§ 17 Abs. 2 StVO).', type: 'warning' }
                 ]
               },
               'special-4': {
@@ -400,8 +400,8 @@ export const CURRICULUM_DATA = {
                   }
                 ],
                 tips: [
-                  { id: 'check-tip1', title: 'Mitbringen zur Prüfung', content: '✓ Personalausweis/Reisepass ✓ Ggf. Sehhilfe (Brille) ✓ Bescheinigung Theorieprüfung ✓ Ausbildungsnachweis', type: 'warning' },
-                  { id: 'check-tip2', title: 'Prüfungsdauer', content: 'Die praktische Prüfung dauert ca. 45 Minuten. 3 Grundfahraufgaben werden geprüft (aus dem Katalog ausgewählt).', type: 'info' }
+                  { id: 'check-tip1', title: 'Mitbringen zur Prüfung', content: 'Amtlicher Ausweis (Personalausweis oder Reisepass). Die Ausbildungsbescheinigung muss vorliegen: kläre mit der Fahrschule, wer sie mitbringt. Brille oder Kontaktlinsen, wenn du sie zum Fahren brauchst.', type: 'warning' },
+                  { id: 'check-tip2', title: 'Prüfungsdauer', content: 'Die Prüfung dauert für Klasse B mindestens 55 Minuten, davon mindestens 30 Minuten reine Fahrzeit. Drei Grundfahraufgaben sind dabei.', type: 'info' }
                 ],
                 guidedPoints: [
                   { id: 'exam-gp-breath', title: 'Einatmen, Ausatmen', content: 'Nutzen Sie die Atemtechnik, um Prüfungsstress abzubauen. Ein ruhiger Körper sorgt für einen wachen Geist und bessere Verkehrsbeobachtung.' }
@@ -423,7 +423,7 @@ export const CURRICULUM_DATA = {
                 title: 'Prüfungsangst bewältigen',
                 description: 'Tipps gegen Nervosität am Prüfungstag.',
                 tips: [
-                  { id: 'anxiety-tip1', title: 'Der Prüfer will dass Sie bestehen!', content: 'Der Prüfer bewertet nach dem Fahraufgabenkatalog - objektiv und fair. Kleine Fehler führen nicht zum Durchfallen.', type: 'success' },
+                  { id: 'anxiety-tip1', title: 'Ein Fehler ist nicht das Ende', content: 'Der Prüfer bewertet die ganze Fahrt nach festen Kriterien. Ein kleiner Fehler beendet die Prüfung nicht automatisch. Abhaken und auf die nächste Situation konzentrieren.', type: 'success' },
                   { id: 'anxiety-tip2', title: 'Ausreichend Schlaf', content: 'Gehen Sie früh ins Bett und verzichten Sie auf zu viel Koffein vor der Prüfung.', type: 'info' }
                 ]
               },
@@ -441,8 +441,8 @@ export const CURRICULUM_DATA = {
                 title: 'Umweltbewusstes Fahren',
                 description: 'Spritsparendes Fahren und niedrige Drehzahlen.',
                 tips: [
-                  { id: 'eco-tip1', title: 'Früh hochschalten', content: 'Zwischen 2000-2500 U/min hochschalten. Niedertouriges Fahren spart Kraftstoff.', type: 'info' },
-                  { id: 'eco-tip2', title: 'Vorausschauend fahren', content: 'Rollen lassen statt bremsen, wenn eine Ampel rot ist.', type: 'info' }
+                  { id: 'eco-tip1', title: 'Früh hochschalten', content: 'Früh hochschalten, etwa bei 2000 U/min (ADAC).', type: 'info' },
+                  { id: 'eco-tip2', title: 'Vorausschauend fahren', content: 'Siehst du eine rote Ampel, nimm früh den Fuß vom Gas und lass das Auto im Gang rollen. Dann spritzt der Motor keinen Kraftstoff ein (Schubabschaltung).', type: 'info' }
                 ]
               },
               'exam-sim': {
@@ -538,6 +538,86 @@ export const CURRICULUM_DATA = {
               { title: 'Abwechselnd einfädeln', description: 'Unmittelbar vor der Verengung wechselt ihr ab: immer ein Auto aus jedem Fahrstreifen (§ 7 Abs. 4 StVO).' },
               { title: 'Lücke lassen', description: 'Fährst du auf dem durchgehenden Fahrstreifen, lässt du ein Auto vor dir einfädeln.' },
               { title: 'Nicht erzwingen', description: 'Blinker, Spiegel, Schulterblick. Einfädeln nur, wenn Platz ist, nicht erzwingen.' },
+            ],
+            city5cSteps: [
+              { title: 'Bus mit Warnblinker kommt an', description: 'Fährt ein Linienbus mit Warnblinklicht an eine Haltestelle heran, darfst du ihn nicht überholen (§ 20 Abs. 3 StVO).' },
+              { title: 'Haltender Bus mit Warnblinker', description: 'Steht er mit Warnblinklicht, fährst du nur mit Schrittgeschwindigkeit vorbei. Das gilt auch für den Gegenverkehr (§ 20 Abs. 4 StVO).' },
+              { title: 'Abstand und warten', description: 'Halte so viel Abstand, dass du Fahrgäste nicht gefährdest. Wenn nötig, wartest du.' },
+              { title: 'Bus ohne Warnblinker', description: 'Auch an haltenden Bussen ohne Warnblinklicht fährst du nur vorsichtig vorbei, auch im Gegenverkehr (§ 20 Abs. 1 StVO).' },
+              { title: 'Bus abfahren lassen', description: 'Will der Bus von der Haltestelle abfahren, lässt du ihn. Wenn nötig, wartest du (§ 20 Abs. 5 StVO).' },
+              { title: 'Nicht an der Haltestelle parken', description: 'Bis je 15 m vor und hinter dem Haltestellenschild darfst du nicht parken.' },
+            ],
+            city6Steps: [
+              { title: 'Früh planen', description: 'Wechsle rechtzeitig, nicht erst kurz vor der Kreuzung.' },
+              { title: 'Spiegel', description: 'Erst Innenspiegel, dann Außenspiegel auf der Seite, auf die du willst.' },
+              { title: 'Blinken', description: 'Jeden Fahrstreifenwechsel kündigst du rechtzeitig und deutlich mit dem Blinker an (§ 7 Abs. 5 StVO).' },
+              { title: 'Schulterblick', description: 'Direkt vor dem Wechsel schaust du über die Schulter in den toten Winkel.' },
+              { title: 'Nur ohne Gefährdung wechseln', description: 'Du wechselst nur, wenn eine Gefährdung anderer ausgeschlossen ist. Sonst wartest du.' },
+              { title: 'Linien beachten', description: 'Eine durchgezogene Linie zwischen Fahrstreifen darfst du nicht überfahren. Nach dem Wechsel Blinker aus.' },
+            ],
+            city7Steps: [
+              { title: 'Halten oder Parken', description: 'Wer sein Auto verlässt oder länger als 3 Minuten hält, parkt (§ 12 Abs. 2 StVO).' },
+              { title: 'Absolutes Haltverbot', description: 'Rundes Schild, rot umrandet, rotes Kreuz auf Blau: Hier darfst du nicht halten.' },
+              { title: 'Eingeschränktes Haltverbot', description: 'Rundes Schild mit einem roten Schrägstrich: höchstens 3 Minuten halten, ausgenommen zum Ein- und Aussteigen oder Be- und Entladen.' },
+              { title: 'Abstand zu Kreuzungen', description: 'Bis 5 m vor und hinter Kreuzungen und Einmündungen darfst du nicht parken. Ist rechts ein Radweg baulich angelegt, vor der Kreuzung bis 8 m (§ 12 Abs. 3 StVO).' },
+              { title: 'Richtige Seite', description: 'Du hältst und parkst am rechten Fahrbahnrand. In Einbahnstraßen auch links (§ 12 Abs. 4 StVO).' },
+              { title: 'Weitere Parkverbote', description: 'Nicht vor Grundstückseinfahrten parken. An engen und unübersichtlichen Stellen und in scharfen Kurven darfst du nicht einmal halten.' },
+            ],
+            city13Steps: [
+              { title: 'Schild erkennen', description: 'Blaues Schild mit weißem Pfeil: Du fährst nur in Pfeilrichtung.' },
+              { title: 'Verbot der Einfahrt', description: 'Rundes rotes Schild mit weißem Balken: Von dieser Seite darfst du nicht einfahren.' },
+              { title: 'Linksabbiegen', description: 'Zum Linksabbiegen ordnest du dich möglichst weit links ein (§ 9 Abs. 1 StVO).' },
+              { title: 'Rechtsabbiegen', description: 'Zum Rechtsabbiegen ordnest du dich rechts ein, wie sonst auch.' },
+              { title: 'Parken', description: 'Parken ist rechts und links erlaubt, wenn kein Schild etwas anderes sagt.' },
+              { title: 'Radfahrer frei', description: 'Mit dem Zusatzzeichen Radfahrer frei kommen dir Radfahrer entgegen. Lass ihnen genug Platz.' },
+            ],
+            special2Steps: [
+              { title: 'Beschleunigen', description: 'Auf dem Beschleunigungsstreifen gibst du zügig Gas und passt dich dem Tempo auf der Autobahn an.' },
+              { title: 'Einfädeln', description: 'Spiegel, Blinker links, Schulterblick links. Der Verkehr auf der Autobahn hat Vorfahrt (§ 18 Abs. 3 StVO).' },
+              { title: 'Rechts fahren', description: 'Fahr rechts, überhol links. Ohne Tempolimit gilt die Richtgeschwindigkeit 130 km/h.' },
+              { title: 'Verboten auf der Autobahn', description: 'Wenden, Rückwärtsfahren und Halten sind verboten, auch auf dem Seitenstreifen (§ 18 StVO).' },
+              { title: 'Ausfahren', description: 'Früh rechts einordnen, rechtzeitig blinken. Bremsen erst auf dem Ausfädelungsstreifen.' },
+              { title: 'Ausfahrt verpasst', description: 'Fahr ruhig weiter bis zur nächsten Ausfahrt.' },
+            ],
+            special2aSteps: [
+              { title: 'Rettungsgasse sofort', description: 'Sobald der Verkehr nur noch Schrittgeschwindigkeit fährt oder steht, bildest du die Rettungsgasse, nicht erst beim Blaulicht (§ 11 Abs. 2 StVO).' },
+              { title: 'Wo die Gasse ist', description: 'Zwischen dem ganz linken und dem Fahrstreifen rechts daneben. Linke Spur nach links, alle anderen nach rechts.' },
+              { title: 'Stauende', description: 'Am Stauende darfst du den Warnblinker einschalten, um die Fahrzeuge hinter dir zu warnen (§ 16 Abs. 2 StVO).' },
+              { title: 'Panne', description: 'Warnblinker, auf den Seitenstreifen, Warnweste an, hinter die Schutzplanke. Warndreieck mindestens 150 m dahinter aufstellen (ADAC).' },
+              { title: 'Seitenstreifen', description: 'Der Seitenstreifen ist kein Fahrstreifen. Du fährst nur darauf, wenn Schilder ihn freigeben.' },
+              { title: 'Keine Lücke', description: 'Findest du auf dem Beschleunigungsstreifen keine Lücke, bremst du rechtzeitig und wartest notfalls am Ende. Erzwingen ist keine Option.' },
+            ],
+            special3Steps: [
+              { title: 'Licht an', description: 'Bei Dunkelheit fährst du mit Abblendlicht. Nur mit Standlicht darfst du nicht fahren (§ 17 Abs. 2 StVO).' },
+              { title: 'Fahren auf Sicht', description: 'Fahr nur so schnell, dass du innerhalb der Strecke anhalten kannst, die du überblickst (§ 3 Abs. 1 StVO). Nachts ist das oft nur der Lichtkegel.' },
+              { title: 'Fernlicht', description: 'Fernlicht darfst du nutzen, wo die Straße nicht ausreichend beleuchtet ist.' },
+              { title: 'Abblenden', description: 'Blende rechtzeitig ab, wenn jemand entgegenkommt oder dicht vor dir fährt.' },
+              { title: 'Geblendet', description: 'Schau an den rechten Fahrbahnrand und nimm Tempo raus.' },
+              { title: 'Fußgänger und Wild', description: 'Dunkel gekleidete Fußgänger und Radfahrer siehst du spät. Steht Wild am Rand: abblenden, hupen, bremsbereit sein.' },
+            ],
+            exam1Steps: [
+              { title: 'Mitbringen', description: 'Personalausweis oder Reisepass. Die Ausbildungsbescheinigung muss vorliegen. Brille, wenn du sie zum Fahren brauchst.' },
+              { title: 'Dauer', description: 'Mindestens 55 Minuten insgesamt, davon mindestens 30 Minuten reine Fahrzeit.' },
+              { title: 'Drei Grundfahraufgaben', description: 'Eine Aufgabe zum Rückwärtsfahren oder Längsparken, dazu zwei aus: Umkehren, Einparken quer oder schräg, Gefahrbremsung.' },
+              { title: 'Sonderfahrten erledigt', description: 'Vor der Prüfung brauchst du 12 Sonderfahrten: 5 Überland, 4 Autobahn, 3 bei Dunkelheit.' },
+              { title: 'Vor dem Losfahren', description: 'Sitz, Spiegel und Gurt einstellen, in Ruhe. Das gehört zur Fahrt.' },
+              { title: 'Nachfragen erlaubt', description: 'Hast du eine Anweisung nicht verstanden, frag nach.' },
+            ],
+            exam2Steps: [
+              { title: 'Probeprüfung', description: 'Mach mit deinem Fahrlehrer eine Probeprüfung unter echten Bedingungen. Bekanntes macht weniger Angst.' },
+              { title: 'Schlaf', description: 'Geh am Abend vorher früh ins Bett und trink wenig Kaffee.' },
+              { title: 'Früh da sein', description: 'Plane Zeit ein, damit du nicht abgehetzt ankommst.' },
+              { title: 'Atmen', description: 'Atme langsam ein und noch langsamer aus. Das beruhigt den Puls.' },
+              { title: 'Fehler abhaken', description: 'Ist dir etwas passiert, denk nicht mehr daran. Konzentrier dich auf die nächste Situation.' },
+              { title: 'Nachfragen', description: 'Nicht verstanden? Frag nach. Das ist kein Fehler.' },
+            ],
+            exam3Steps: [
+              { title: 'Früh hochschalten', description: 'Schalte früh hoch, etwa bei 2000 U/min (ADAC).' },
+              { title: 'Nicht untertourig', description: 'Ruckelt das Auto, ist der Gang zu hoch. Dann einen Gang runter.' },
+              { title: 'Im Gang rollen', description: 'Rote Ampel voraus? Früh vom Gas und im Gang rollen lassen. Dann spritzt der Motor keinen Kraftstoff ein.' },
+              { title: 'Motor aus', description: 'Lass den Motor nicht unnötig laufen, auch nicht zum Warmlaufen im Stand (§ 30 Abs. 1 StVO). Bei langen Wartezeiten Motor aus.' },
+              { title: 'Reifen und Ballast', description: 'Richtiger Reifendruck, kein unnötiges Gepäck, Dachbox ab, wenn du sie nicht brauchst.' },
+              { title: 'Gleichmäßig fahren', description: 'Gleichmäßiges Tempo und Abstand sparen mehr als ständiges Gasgeben und Bremsen.' },
             ],
             city1Steps: [
               { title: 'Kreuzung erkennen', description: 'Keine Ampel, kein Vorfahrtsschild, keine Polizei: Dann gilt rechts vor links (§ 8 StVO). Auch in Tempo-30-Zonen.' },
@@ -695,7 +775,7 @@ export const CURRICULUM_DATA = {
             maneuverTips: [
               { title: 'Rundum-Blick nicht vergessen!', content: 'Der häufigste Fehler bei der Prüfung! Vor jedem Rückwärtsfahren Rundum-Blick durchführen und bei jedem Richtungswechsel den passenden Schulterblick klar zeigen.' },
               { title: 'Langsam fahren (1-3 km/h)', content: 'Bei Manövern extrem langsam fahren: 1-3 km/h. Im Schaltwagen mit Kupplung und Bremse fein dosieren, im Automatikfahrzeug mit Kriechgeschwindigkeit und leichtem Bremseinsatz arbeiten.' },
-              { title: 'Maximal 2x korrigieren', content: 'Bei der Prüfung sind 2 Korrekturen erlaubt. Beim Korrigieren: Blinken nicht vergessen!' },
+              { title: 'Wenige Korrekturen', content: 'Eine feste Zahl erlaubter Korrekturzüge steht nicht in der Prüfungsrichtlinie. Übe, mit wenigen Zügen auszukommen, und sichere vor jeder Korrektur neu ab.' },
               { title: 'Abstand zum Bordstein', content: 'Beim Längsparken: Max. 30cm zum Bordstein (etwa DIN A4 Breite). Näher = besser!' },
               { title: 'Verkehr beachten', content: 'Andere Verkehrsteilnehmer haben Vorrang. Blickkontakt aufnehmen und ggf. vorbeiwinken.' }
             ],
@@ -1504,7 +1584,7 @@ export const CURRICULUM_DATA = {
                 description: 'Full braking from 30 km/h - Clutch + Brake',
                 tips: [
                   { id: 'brake-tip1', title: 'Full Force!', content: 'In the exam, you are expected to brake with FULL force. No half measures!', type: 'warning' },
-                  { id: 'brake-tip2', title: 'Clutch only after braking has started', content: 'In a manual car, brake hard first. Use the clutch only afterwards or just before stalling so maximum deceleration is maintained.', type: 'warning' }
+                  { id: 'brake-tip2', title: 'Brake first, clutch against stalling', content: 'Brake fully first. You press the clutch so the engine doesn\'t stall. Practise the exact timing with your instructor.', type: 'warning' }
                 ]
               },
               'city-1': {
@@ -1621,7 +1701,7 @@ export const CURRICULUM_DATA = {
                   { id: 'bus-gp2', title: 'Applies in both directions', content: 'Depending on the situation, this caution also affects traffic coming the other way. Children may appear at any time.' }
                 ],
                 tips: [
-                  { id: 'bus-tip1', title: 'Do not rush past bus stops', content: 'Bus stops are real hazard spots in the exam. Always expect pedestrians and children.', type: 'warning' }
+                  { id: 'bus-tip1', title: 'Do not rush past bus stops', content: 'Passengers often cross in front of or behind the bus. Expect it at every stop.', type: 'warning' }
                 ]
               },
               'city-6': {
@@ -1642,7 +1722,7 @@ export const CURRICULUM_DATA = {
                   { id: 'stoppark-gp3', title: 'Parking in One-Way Streets', content: 'In one-way streets, you are exceptionally allowed to park on the LEFT side, provided no prohibition signs state otherwise.' }
                 ],
                 tips: [
-                  { id: 'stoppark-tip1', title: 'Classic examiner question', content: 'Examiners often ask during the drive: “Would you be allowed to stop or park here?” Answer calmly with the rule and the reason.', type: 'info' }
+                  { id: 'stoppark-tip1', title: 'Practise on the road', content: 'At every sign ask yourself: may I stop here? May I park? And why?', type: 'info' }
                 ]
               },
               'city-8': {
@@ -1701,7 +1781,7 @@ export const CURRICULUM_DATA = {
                   { id: 'ow-gp4', title: 'Cyclist exception', content: 'Watch for the supplementary sign "Radfahrer frei". Here, cyclists may come from the opposite direction!' }
                 ],
                 tips: [
-                  { id: 'ow-tip1', title: 'Left turn trap', content: 'If you do not position yourself on the left when turning left out of a one-way street, you will fail the exam immediately!', type: 'warning' }
+                  { id: 'ow-tip1', title: 'Turning left from a one-way street', content: 'Move as far left as possible, not to the middle (§ 9 Abs. 1 StVO).', type: 'warning' }
                 ]
               },
               'special-1': {
@@ -1755,7 +1835,7 @@ export const CURRICULUM_DATA = {
                   }
                 ],
                 tips: [
-                  { id: 'night-tip1', title: 'Use high beams correctly', content: 'Use high beams only outside built-up areas and when there is no oncoming traffic!', type: 'warning' }
+                  { id: 'night-tip1', title: 'Use high beams correctly', content: 'High beam is banned where the road is continuously and adequately lit, so it is not simply \'outside towns only\'. Dip as soon as someone comes towards you or drives close ahead (§ 17 Abs. 2 StVO).', type: 'warning' }
                 ]
               },
               'special-4': {
@@ -1782,8 +1862,8 @@ export const CURRICULUM_DATA = {
                   }
                 ],
                 tips: [
-                  { id: 'check-tip1', title: 'Bring to the exam', content: '✓ Photo ID/Passport ✓ Glasses if needed ✓ Theory test certificate ✓ Training documentation', type: 'warning' },
-                  { id: 'check-tip2', title: 'Exam duration', content: 'The practical exam lasts approx. 45 minutes. 3 basic maneuvers are tested (selected from the catalog).', type: 'info' }
+                  { id: 'check-tip1', title: 'Bring to the exam', content: 'Official ID (ID card or passport). Your training certificate must be there: check with your driving school who brings it. Glasses or contact lenses if you need them to drive.', type: 'warning' },
+                  { id: 'check-tip2', title: 'Exam duration', content: 'The class B test lasts at least 55 minutes, with at least 30 minutes of actual driving. It includes three basic manoeuvres.', type: 'info' }
                 ],
                 guidedPoints: [
                   { id: 'exam-gp-breath', title: 'Breathe in, breathe out', content: 'Use this breathing technique to reduce exam stress. A calm body ensures a sharp mind and better traffic observation.' }
@@ -1805,7 +1885,7 @@ export const CURRICULUM_DATA = {
                 title: 'Handling Exam Anxiety',
                 description: 'Tips against nervousness on exam day.',
                 tips: [
-                  { id: 'anxiety-tip1', title: 'The examiner wants you to pass!', content: 'The examiner evaluates according to the driving task catalog - objectively and fairly. Small mistakes don’t mean failure.', type: 'success' },
+                  { id: 'anxiety-tip1', title: 'One mistake is not the end', content: 'The examiner assesses the whole drive against fixed criteria. A small mistake does not end the test automatically. Let it go and focus on the next situation.', type: 'success' },
                   { id: 'anxiety-tip2', title: 'Get enough sleep', content: 'Go to bed early and avoid too much caffeine before the exam.', type: 'info' }
                 ]
               },
@@ -1823,8 +1903,8 @@ export const CURRICULUM_DATA = {
                 title: 'Eco-Friendly Driving',
                 description: 'Fuel-efficient driving and low RPMs.',
                 tips: [
-                  { id: 'eco-tip1', title: 'Shift up early', content: 'Shift up between 2000-2500 RPM. Low-rev driving saves fuel.', type: 'info' },
-                  { id: 'eco-tip2', title: 'Drive anticipatively', content: 'Coast instead of braking when a light is red.', type: 'info' }
+                  { id: 'eco-tip1', title: 'Shift up early', content: 'Shift up early, at about 2000 rpm (ADAC).', type: 'info' },
+                  { id: 'eco-tip2', title: 'Drive anticipatively', content: 'When you see a red light ahead, lift off early and let the car roll in gear. The engine then injects no fuel (fuel cut-off).', type: 'info' }
                 ]
               },
               'exam-sim': {
@@ -1920,6 +2000,86 @@ export const CURRICULUM_DATA = {
               { title: 'Merge in turn', description: 'Right before the narrowing you alternate: one car from each lane at a time (§ 7 Abs. 4 StVO).' },
               { title: 'Leave a gap', description: 'If you\'re in the continuing lane, let one car merge in front of you.' },
               { title: 'Do not force it', description: 'Indicator, mirror, shoulder check. Merge only when there\'s room, don\'t force it.' },
+            ],
+            city5cSteps: [
+              { title: 'Bus arrives with hazard lights', description: 'If a service bus approaches a stop with hazard lights on, you must not overtake it (§ 20 Abs. 3 StVO).' },
+              { title: 'Stopped bus with hazard lights', description: 'If it is stopped with hazard lights on, pass only at walking pace. This also applies to oncoming traffic (§ 20 Abs. 4 StVO).' },
+              { title: 'Keep distance and wait', description: 'Keep enough distance not to endanger passengers. Wait if necessary.' },
+              { title: 'Bus without hazard lights', description: 'Even at stopped buses without hazard lights, pass only with care, also as oncoming traffic (§ 20 Abs. 1 StVO).' },
+              { title: 'Let the bus pull away', description: 'If the bus wants to pull away from the stop, let it. Wait if necessary (§ 20 Abs. 5 StVO).' },
+              { title: 'Do not park at the stop', description: 'You must not park within 15 m before or after the bus stop sign.' },
+            ],
+            city6Steps: [
+              { title: 'Plan early', description: 'Change lanes in good time, not just before the junction.' },
+              { title: 'Mirrors', description: 'Interior mirror first, then the door mirror on the side you\'re moving to.' },
+              { title: 'Indicate', description: 'Signal every lane change early and clearly with the indicator (§ 7 Abs. 5 StVO).' },
+              { title: 'Shoulder check', description: 'Right before you move, look over your shoulder into the blind spot.' },
+              { title: 'Change only without danger', description: 'Change only if any danger to others is ruled out. Otherwise wait.' },
+              { title: 'Respect lane markings', description: 'You must not cross a solid line between lanes. Indicator off after the change.' },
+            ],
+            city7Steps: [
+              { title: 'Stopping or parking', description: 'If you leave your car or stop for more than 3 minutes, you are parking (§ 12 Abs. 2 StVO).' },
+              { title: 'No stopping', description: 'Round sign with red border and red cross on blue: no stopping here.' },
+              { title: 'Restricted stopping', description: 'Round sign with one red diagonal: stop for at most 3 minutes, except to let people in or out or to load and unload.' },
+              { title: 'Distance to junctions', description: 'No parking within 5 m before or after junctions. If there is a built cycle path on the right, up to 8 m before the junction (§ 12 Abs. 3 StVO).' },
+              { title: 'Right side', description: 'Stop and park at the right edge of the road. In one-way streets also on the left (§ 12 Abs. 4 StVO).' },
+              { title: 'Other parking bans', description: 'Don\'t park in front of driveways. At narrow or blind spots and in sharp bends you must not even stop.' },
+            ],
+            city13Steps: [
+              { title: 'Recognise the sign', description: 'Blue sign with a white arrow: drive only in the arrow\'s direction.' },
+              { title: 'No entry', description: 'Round red sign with a white bar: no entry from this side.' },
+              { title: 'Turning left', description: 'To turn left, move as far left as possible (§ 9 Abs. 1 StVO).' },
+              { title: 'Turning right', description: 'To turn right, move to the right as usual.' },
+              { title: 'Parking', description: 'Parking is allowed on the right and left unless a sign says otherwise.' },
+              { title: 'Cyclists allowed', description: 'With the \'cyclists allowed\' plate, cyclists may come towards you. Give them enough room.' },
+            ],
+            special2Steps: [
+              { title: 'Accelerate', description: 'On the acceleration lane, speed up briskly to match the motorway traffic.' },
+              { title: 'Merging', description: 'Mirror, left indicator, left shoulder check. Traffic on the motorway has priority (§ 18 Abs. 3 StVO).' },
+              { title: 'Keep right', description: 'Keep right, overtake on the left. Where there is no limit, the recommended speed is 130 km/h.' },
+              { title: 'Banned on the motorway', description: 'Turning round, reversing and stopping are banned, also on the hard shoulder (§ 18 StVO).' },
+              { title: 'Exiting', description: 'Move right early and indicate in time. Brake only once you are on the exit lane.' },
+              { title: 'Missed the exit', description: 'Calmly continue to the next exit.' },
+            ],
+            special2aSteps: [
+              { title: 'Emergency corridor at once', description: 'As soon as traffic slows to walking pace or stops, form the emergency corridor, not only when you see blue lights (§ 11 Abs. 2 StVO).' },
+              { title: 'Where the corridor goes', description: 'Between the far left lane and the lane next to it. Left lane moves left, all others move right.' },
+              { title: 'End of the queue', description: 'At the end of a queue you may switch on hazard lights to warn the cars behind you (§ 16 Abs. 2 StVO).' },
+              { title: 'Breakdown', description: 'Hazard lights, onto the hard shoulder, high-vis vest on, get behind the crash barrier. Place the warning triangle at least 150 m behind (ADAC).' },
+              { title: 'Hard shoulder', description: 'The hard shoulder is not a lane. Drive on it only when signs open it.' },
+              { title: 'No gap', description: 'If you find no gap on the acceleration lane, brake in time and wait at the end if you must. Never force your way in.' },
+            ],
+            special3Steps: [
+              { title: 'Lights on', description: 'In the dark, drive with dipped headlights. Driving on sidelights alone is not allowed (§ 17 Abs. 2 StVO).' },
+              { title: 'Driving to what you can see', description: 'Only drive as fast as lets you stop within the distance you can see (§ 3 Abs. 1 StVO). At night that is often just your headlight beam.' },
+              { title: 'High beam', description: 'You may use high beam where the road is not adequately lit.' },
+              { title: 'Dipping', description: 'Dip in good time when someone comes towards you or drives close ahead.' },
+              { title: 'Dazzled', description: 'Look at the right edge of the road and slow down.' },
+              { title: 'Pedestrians and animals', description: 'You see pedestrians and cyclists in dark clothes late. If animals are at the roadside: dip, honk, be ready to brake.' },
+            ],
+            exam1Steps: [
+              { title: 'What to bring', description: 'ID card or passport. Your training certificate must be there. Glasses if you need them to drive.' },
+              { title: 'Duration', description: 'At least 55 minutes in total, with at least 30 minutes of actual driving.' },
+              { title: 'Three basic manoeuvres', description: 'One reversing or parallel parking task, plus two of: turning round, bay or angled parking, emergency stop.' },
+              { title: 'Special drives done', description: 'Before the test you need 12 special drives: 5 country road, 4 motorway, 3 in the dark.' },
+              { title: 'Before setting off', description: 'Adjust seat, mirrors and belt calmly. That is part of the drive.' },
+              { title: 'Asking is allowed', description: 'If you didn\'t understand an instruction, ask.' },
+            ],
+            exam2Steps: [
+              { title: 'Mock test', description: 'Do a mock test with your instructor under real conditions. Familiar things are less scary.' },
+              { title: 'Sleep', description: 'Go to bed early the night before and keep coffee low.' },
+              { title: 'Arrive in time', description: 'Allow time so you don\'t arrive rushed.' },
+              { title: 'Breathing', description: 'Breathe in slowly and out even more slowly. It calms your pulse.' },
+              { title: 'Let mistakes go', description: 'If something went wrong, let it go. Focus on the next situation.' },
+              { title: 'Ask', description: 'Didn\'t understand? Ask. That is not a mistake.' },
+            ],
+            exam3Steps: [
+              { title: 'Shift up early', description: 'Shift up early, at about 2000 rpm (ADAC).' },
+              { title: 'Not too low', description: 'If the car judders, the gear is too high. Shift down one.' },
+              { title: 'Roll in gear', description: 'Red light ahead? Lift off early and roll in gear. The engine then uses no fuel.' },
+              { title: 'Engine off', description: 'Don\'t let the engine run unnecessarily, not even to warm up while parked (§ 30 Abs. 1 StVO). Engine off during long waits.' },
+              { title: 'Tyres and load', description: 'Correct tyre pressure, no unnecessary load, remove the roof box when you don\'t need it.' },
+              { title: 'Drive smoothly', description: 'Steady speed and distance save more than constant accelerating and braking.' },
             ],
             city1Steps: [
               { title: 'Spot the junction', description: 'No lights, no priority sign, no police: right before left applies (§ 8 StVO). Tempo 30 zones too.' },
@@ -2077,7 +2237,7 @@ export const CURRICULUM_DATA = {
             maneuverTips: [
               { title: 'Don\'t forget the all-round check!', content: 'One of the most common exam mistakes! Before every reverse movement perform an all-round check, and at every change of direction clearly show the appropriate shoulder check.' },
               { title: 'Drive Slowly (1-3 km/h)', content: 'Drive extremely slowly during maneuvers: 1-3 km/h. In a manual car, modulate clutch and brake carefully; in an automatic, use creeping speed and light brake control.' },
-              { title: 'Max 2 Corrections', content: 'In the exam, 2 corrections are allowed. When correcting: Don\'t forget to signal!' },
+              { title: 'Few corrections', content: 'The exam guidelines give no fixed number of allowed corrections. Practise getting in with few moves, and check around again before each correction.' },
               { title: 'Distance to Curb', content: 'Parallel parking: Max. 30cm to curb (about A4 paper width). Closer = better!' },
               { title: 'Watch Traffic', content: 'Other road users have priority. Make eye contact and wave them through if needed.' }
             ],
