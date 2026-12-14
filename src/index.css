@@ -317,6 +317,46 @@ summary:focus-visible,
   }
 }
 
+/* Content-protection deterrents (lesson/exam/Pro screens only; see
+   ProtectedContent). Form fields keep selection so typing/paste still work. */
+.protected-content {
+  position: relative;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.protected-content input,
+.protected-content textarea,
+.protected-content select,
+.protected-content [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.protected-content img {
+  -webkit-user-drag: none;
+}
+.protected-content__blurred {
+  filter: blur(18px);
+  pointer-events: none;
+}
+.protected-content__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+}
+.protected-print-notice {
+  display: none;
+}
+
+@media print {
+  .protected-content:not(.protected-content--allow-print) {
+    display: none !important;
+  }
+  .protected-print-notice {
+    display: block;
+  }
+}
+
 /* Dark map tiles: OpenStreetMap has no dark style (Carto's dark_all needs a key
    since Sep 2026), so dark mode inverts the light tiles. hue-rotate keeps water
    blue and parks green after the inversion. Only the tile pane is filtered, the
