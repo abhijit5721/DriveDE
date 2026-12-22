@@ -57,7 +57,7 @@ describe('exam spots data', () => {
 
   it('Hamburg spots sit near Hamburg and are approved by the founder (2026-12-22)', () => {
     const hh = EXAM_SPOTS.filter((s) => s.cityId === 'hamburg');
-    expect(hh).toHaveLength(2);
+    expect(hh).toHaveLength(6);
     for (const s of hh) {
       expect(s.lat).toBeGreaterThan(53.3);
       expect(s.lat).toBeLessThan(53.8);

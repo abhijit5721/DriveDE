@@ -181,6 +181,188 @@ export const EXAM_SPOTS: ExamSpot[] = [
     ],
     scenarioId: 'linksabbiegen-gegenverkehr',
   },
+  {
+    id: 'hamburg-berzeliusstrasse',
+    cityId: 'hamburg',
+    approved: true,
+    name: { de: 'Berzeliusstraße am Bahnübergang', en: 'Berzeliusstraße at the level crossing' },
+    streets: 'Berzeliusstraße, Billbrook',
+    lat: 53.53273,
+    lng: 10.10512,
+    heading: 127,
+    route: {
+      de: 'Du fährst die Berzeliusstraße entlang auf den Bahnübergang zu.',
+      en: 'You drive along Berzeliusstraße towards the level crossing.',
+    },
+    mistakes: [
+      {
+        title: {
+          de: 'Du schaust nur auf den Bahnübergang und übersiehst das Verbotsschild mit dem Zusatz "Anlieger frei"',
+          en: 'You only watch the level crossing and miss the prohibition sign with the plate "Anlieger frei" (residents only)',
+        },
+        why: {
+          de: 'In der Prüfung bist du kein Anlieger. Du darfst hier nicht einfahren.',
+          en: 'In the exam you are not a resident. You must not drive in here.',
+        },
+        fix: {
+          de: [
+            'Lies vor jedem Abbiegen alle Schilder an der Einfahrt.',
+            '"Anlieger frei" gilt nur für Leute, die dort ein Ziel haben.',
+            'Fahr weiter, wenn der Prüfer nichts anderes sagt.',
+          ],
+          en: [
+            'Read every sign at the entrance before you turn.',
+            '"Anlieger frei" only applies to people who have a destination there.',
+            'Drive on unless the examiner tells you otherwise.',
+          ],
+        },
+      },
+    ],
+    scenarioId: 'bahnuebergang',
+  },
+  {
+    id: 'hamburg-august-macke-weg',
+    cityId: 'hamburg',
+    approved: true,
+    name: { de: 'Ausfahrt August-Macke-Weg', en: 'August-Macke-Weg exit' },
+    streets: 'August-Macke-Weg / Havighorster Redder, Mümmelmannsberg',
+    lat: 53.52720,
+    lng: 10.14197,
+    heading: 0,
+    route: {
+      de: 'Du fährst aus dem August-Macke-Weg und biegst rechts in den Havighorster Redder ab.',
+      en: 'You leave August-Macke-Weg and turn right into Havighorster Redder.',
+    },
+    mistakes: [
+      {
+        title: {
+          de: 'Nach "Ende Tempo-30-Zone" beschleunigst du auf 50',
+          en: 'After "end of 30 zone" you speed up to 50',
+        },
+        why: {
+          de: 'Auf dem Havighorster Redder steht direkt ein eigenes 30-Schild. Das Ende der Zone heißt nicht automatisch 50.',
+          en: 'Havighorster Redder has its own 30 sign right there. The end of the zone does not automatically mean 50.',
+        },
+        fix: {
+          de: [
+            'Beachte "Vorfahrt gewähren" beim Abbiegen.',
+            'Schau nach dem Abbiegen sofort nach dem nächsten Tempo-Schild.',
+            'Bleib bei 30.',
+          ],
+          en: [
+            'Obey "give way" when you turn.',
+            'Right after the turn, look for the next speed sign.',
+            'Stay at 30.',
+          ],
+        },
+      },
+    ],
+    scenarioId: 'tempo-30-zone',
+  },
+  {
+    id: 'hamburg-bauerberg',
+    cityId: 'hamburg',
+    approved: true,
+    name: { de: 'Bauerberg: Grünpfeil und rote Ampel', en: 'Bauerberg: green arrow and red light' },
+    streets: 'Horner Landstraße / Bauerberg / Rennbahnstraße, Horn',
+    lat: 53.55300,
+    lng: 10.08250,
+    heading: 77,
+    route: {
+      de: 'Du kommst aus Billstedt über die Horner Landstraße, biegst an der Ampel rechts in den Bauerberg ab und fährst bis zur Rennbahnstraße.',
+      en: 'You come from Billstedt along Horner Landstraße, turn right at the light into Bauerberg and drive to Rennbahnstraße.',
+    },
+    mistakes: [
+      {
+        title: {
+          de: 'Du rollst beim Grünpfeil ohne Halt über die Haltlinie',
+          en: 'You roll over the stop line at the green arrow without stopping',
+        },
+        why: {
+          de: 'Beim Grünpfeil musst du erst vollständig an der Haltlinie anhalten.',
+          en: 'At a green arrow you must first come to a full stop at the stop line.',
+        },
+        fix: {
+          de: [
+            'Halt komplett an.',
+            'Roll dann langsam vor und schau nach links.',
+            'Mach den Schulterblick nach rechts.',
+          ],
+          en: [
+            'Come to a full stop.',
+            'Then roll forward slowly and look left.',
+            'Do your shoulder check to the right.',
+          ],
+        },
+      },
+      {
+        title: {
+          de: 'Am Ende fährst du über Rot',
+          en: 'At the end you run the red light',
+        },
+        why: {
+          de: 'Nach dem Zebrastreifen geht es nur nach rechts. Die Ampel an der Rennbahnstraße übersieht man leicht. Über Rot beendet die Prüfung sofort.',
+          en: 'After the zebra crossing you can only turn right. The light at Rennbahnstraße is easy to miss. Running a red light ends the exam at once.',
+        },
+        fix: {
+          de: [
+            'Lass Fußgänger am Zebrastreifen gehen.',
+            'Schau dann auf die Ampel.',
+            'Halt bei Rot an der Haltlinie.',
+          ],
+          en: [
+            'Let pedestrians cross at the zebra crossing.',
+            'Then look at the light.',
+            'Stop at the stop line when it is red.',
+          ],
+        },
+      },
+    ],
+    localTip: {
+      de: 'Rechts mündet das Ende einer Einbahnstraße, dort kommen Autos und Radfahrer heraus. Die Straße ist eng, halte genug Abstand zu parkenden Autos. Hier ist eine U-Bahn-Baustelle, die Lage kann sich ändern.',
+      en: 'On the right, the end of a one-way street joins, and cars and cyclists come out there. The street is narrow, so keep enough distance from parked cars. There is a metro building site here, so the layout may change.',
+    },
+    scenarioId: 'gruenpfeil',
+  },
+  {
+    id: 'hamburg-holzmuehlenstrasse',
+    cityId: 'hamburg',
+    approved: true,
+    name: { de: 'Holzmühlenstraße: 30 für 150 m', en: 'Holzmühlenstraße: 30 for 150 m' },
+    streets: 'Walddörferstraße / Holzmühlenstraße, Wandsbek',
+    lat: 53.58080,
+    lng: 10.08095,
+    heading: 350,
+    route: {
+      de: 'Du fährst die Walddörferstraße entlang und biegst an der Ampel links in die Holzmühlenstraße ab.',
+      en: 'You drive along Walddörferstraße and turn left at the light into Holzmühlenstraße.',
+    },
+    mistakes: [
+      {
+        title: {
+          de: 'Du übersiehst das 30-Schild mit den Zusatzzeichen "Kindergarten" und "150 m"',
+          en: 'You miss the 30 sign with the plates "Kindergarten" and "150 m"',
+        },
+        why: {
+          de: 'Die 30 gilt nur auf dieser Strecke. Wer zu schnell fährt oder danach unnötig langsam bleibt, fällt auf.',
+          en: 'The 30 only applies on this stretch. Driving too fast, or staying needlessly slow afterwards, gets noticed.',
+        },
+        fix: {
+          de: [
+            'Lies alle Zusatzzeichen unter dem Schild.',
+            'Fahr 150 m lang 30.',
+            'Danach gilt wieder 50, wenn kein anderes Schild steht.',
+          ],
+          en: [
+            'Read every plate under the sign.',
+            'Drive 30 for 150 m.',
+            'After that, 50 applies again unless another sign says otherwise.',
+          ],
+        },
+      },
+    ],
+    scenarioId: 'tempo-30-zone',
+  },
 ];
 
 export function getCity(id: string | null | undefined): ExamCity | undefined {
