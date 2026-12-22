@@ -26,6 +26,7 @@ import { syncStructuredData } from './utils/seoSchema';
 import { signOut, subscribeToAuthChanges, isAnonymousUser, refreshIfPending } from './services/auth';
 import { readPromptState, setLinkConflict, setPendingExamPlan, setPendingMarketing, setPendingSecure, setPendingTrigger } from './utils/securePrompt';
 import { markExamPlanCardOptedIn } from './utils/examPlanCard';
+import { captureExamSpotsPreview, examSpotsVisible, EXAM_SPOTS_BACK_EVENT } from './utils/examSpotsFlag';
 import { analyticsService, trackFunnel, scrubAuthUrl } from './services/AnalyticsService';
 
 // A failed Google/email sign-in comes back as #error=...&error_code=... (or ?error=).
@@ -65,6 +66,7 @@ const Curriculum = lazy(() => import('./components/curriculum/Curriculum').then(
 const Maneuvers = lazy(() => import('./components/maneuvers/Maneuvers').then(m => ({ default: m.Maneuvers })));
 const Tracker = lazy(() => import('./components/tracker/Tracker').then(m => ({ default: m.Tracker })));
 const Achievements = lazy(() => import('./components/curriculum/Achievements').then(m => ({ default: m.Achievements })));
+const ExamSpots = lazy(() => import('./components/maneuvers/ExamSpots'));
 const ExamSimulation = lazy(() => import('./components/maneuvers/ExamSimulation'));
 const LessonDetail = lazy(() => import('./components/curriculum/LessonDetail').then(m => ({ default: m.LessonDetail })));
 const InstructorReview = lazy(() => import('./components/maneuvers/InstructorReview').then(m => ({ default: m.InstructorReview })));
@@ -112,12 +114,17 @@ function waitForStoreHydration(maxMs = 3000): Promise<void> {
 let authTurn: Promise<void> = Promise.resolve();
 
 
+// Tricky exam spots preview: read ?spots=1|0 once at module load, before onboarding/login rewrite the URL.
+captureExamSpotsPreview();
+
 export default function App() {
   const [selectedLesson, setSelectedLesson] = useState<string | null>(null);
   const [selectedLegalPage, setSelectedLegalPage] = useState<LegalPageType | null>(null);
   const [showPaywall, setShowPaywall] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showExamSimulation, setShowExamSimulation] = useState(false);
+  const [showExamSpots, setShowExamSpots] = useState(false);
+  const [examSpotId, setExamSpotId] = useState<string | null>(null);
   const [showPathSelector, setShowPathSelector] = useState(false);
   const [showReadinessModal, setShowReadinessModal] = useState(false);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
@@ -186,6 +193,10 @@ export default function App() {
     totalLessons
   );
   
+  useEffect(() => {
+    if (activeTab !== 'maneuvers') { setShowExamSpots(false); setExamSpotId(null); }
+  }, [activeTab]);
+
   const [reportUserId, setReportUserId] = useState<string | null>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -754,6 +765,10 @@ export default function App() {
             setShowExamSimulation(false);
             return;
           }
+          if (showExamSpots && activeTab === 'maneuvers') {
+            window.dispatchEvent(new Event(EXAM_SPOTS_BACK_EVENT));
+            return;
+          }
 
           // 3. Navigation: Back to Dashboard if on another tab
           if (activeTab !== 'home') {
@@ -772,7 +787,7 @@ export default function App() {
       }
     };
     initMobileFeatures();
-  }, [showAuthModal, showPaywall, showPathSelector, selectedLesson, selectedLegalPage, showExamSimulation, activeTab, setActiveTab]);
+  }, [showAuthModal, showPaywall, showPathSelector, selectedLesson, selectedLegalPage, showExamSimulation, showExamSpots, activeTab, setActiveTab]);
 
   useEffect(() => {
     if (darkMode) {
@@ -871,7 +886,7 @@ export default function App() {
     setExamStartId(id);
     setShowExamSimulation(true);
   }, [hasVisited, hasCompleteSelection, showExamSimulation]);
-  const isDetailPage = selectedLesson !== null || selectedLegalPage !== null;
+  const isDetailPage = selectedLesson !== null || selectedLegalPage !== null || (showExamSpots && activeTab === 'maneuvers');
 
   const renderContent = () => {
     if (selectedLesson) {
@@ -906,6 +921,7 @@ export default function App() {
             onDirectLessonSelect={handleDirectLessonSelect}
             onOpenAuth={handleOpenAuth}
             onOpenReadiness={() => setShowReadinessModal(true)}
+            onOpenExamSpots={() => { setShowExamSpots(true); setActiveTab('maneuvers'); }}
           />
         );
       case 'curriculum':
@@ -918,10 +934,20 @@ export default function App() {
         return (
           <Suspense fallback={<div className="p-8"><Skeleton className="h-64 w-full rounded-2xl" /></div>}>
             <ProtectedContent language={language}>
-              <Maneuvers
-                onLessonSelect={handleLessonSelect}
-                onOpenPaywall={() => setShowPaywall(true)}
-              />
+              {showExamSpots && examSpotsVisible() ? (
+                <ExamSpots
+                  spotId={examSpotId}
+                  onSpotChange={setExamSpotId}
+                  onClose={() => { setShowExamSpots(false); setExamSpotId(null); }}
+                  onPractice={(id) => { setExamStartId(id); setShowExamSimulation(true); }}
+                />
+              ) : (
+                <Maneuvers
+                  onLessonSelect={handleLessonSelect}
+                  onOpenPaywall={() => setShowPaywall(true)}
+                  onOpenExamSpots={() => setShowExamSpots(true)}
+                />
+              )}
             </ProtectedContent>
           </Suspense>
         );
@@ -970,7 +996,7 @@ export default function App() {
           </Suspense>
         );
       default:
-        return <Dashboard onNavigate={handleNavigate} onChangePath={handleChangePath} onOpenPaywall={() => setShowPaywall(true)} onStartSimulation={() => setShowExamSimulation(true)} onDirectLessonSelect={handleDirectLessonSelect} onOpenAuth={handleOpenAuth} onOpenReadiness={() => setShowReadinessModal(true)} />;
+        return <Dashboard onNavigate={handleNavigate} onChangePath={handleChangePath} onOpenPaywall={() => setShowPaywall(true)} onStartSimulation={() => setShowExamSimulation(true)} onDirectLessonSelect={handleDirectLessonSelect} onOpenAuth={handleOpenAuth} onOpenReadiness={() => setShowReadinessModal(true)} onOpenExamSpots={() => { setShowExamSpots(true); setActiveTab('maneuvers'); }} />;
     }
   };
 

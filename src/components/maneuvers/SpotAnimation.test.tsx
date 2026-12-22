@@ -1,0 +1,146 @@
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import SpotAnimation from './SpotAnimation';
+import { getSpotScene } from '../../data/spotScenes';
+import { getSpot, streetViewUrl } from '../../data/examSpots';
+
+const scene = getSpotScene('hamburg-glinder-moellner')!;
+
+function mockMotion(reduce: boolean) {
+  vi.stubGlobal('matchMedia', (q: string) => ({
+    matches: reduce && q.includes('reduce'),
+    media: q,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+}
+
+afterEach(() => vi.unstubAllGlobals());
+
+describe('SpotAnimation', () => {
+  it('is attached to the killer junction only; the Selgros exit has no scene yet', () => {
+    expect(getSpot('hamburg-glinder-moellner')?.sceneId).toBe(scene.id);
+    expect(getSpot('hamburg-selgros-ausfahrt')?.sceneId).toBeUndefined();
+  });
+
+  it('shows a poster with a start button, the view from above and does not autoplay', () => {
+    mockMotion(false);
+    render(<SpotAnimation scene={scene} language="de" />);
+    expect(screen.getByTestId('spot-start')).toHaveAttribute('aria-label', 'Animation starten');
+    expect(screen.getByRole('img', { name: /von oben/ })).toBeInTheDocument();
+    expect(screen.getByTestId('spot-caption')).toHaveTextContent(/Ampel ist Grün/);
+    expect(screen.getByTestId('spot-caption')).toHaveAttribute('aria-live', 'polite');
+    expect(screen.getByText(/Vereinfachte Zeichnung/)).toBeInTheDocument();
+  });
+
+  it('offers three views, starts in the cockpit and shows no canvas on the poster', () => {
+    mockMotion(false);
+    render(<SpotAnimation scene={scene} language="de" />);
+    expect(screen.getByTestId('spot-view-cockpit')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('spot-view-driver')).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByTestId('spot-view-top')).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getAllByRole('button', { pressed: true }).filter((b) => /^spot-view-/.test(b.getAttribute('data-testid') ?? ''))).toHaveLength(1);
+    expect(screen.queryByTestId('spot-driver-canvas')).toBeNull();
+    expect(screen.queryByTestId('spot-hud')).toBeNull();
+    expect(screen.getByText('Start im Cockpit')).toBeInTheDocument();
+  });
+
+  it('switches between the three views without touching the caption', () => {
+    mockMotion(false);
+    render(<SpotAnimation scene={scene} language="en" />);
+    const caption = screen.getByTestId('spot-caption').textContent;
+    for (const [id, label] of [['driver', 'Driver\'s view'], ['top', 'From above'], ['cockpit', 'Cockpit']] as const) {
+      fireEvent.click(screen.getByTestId(`spot-view-${id}`));
+      expect(screen.getByTestId(`spot-view-${id}`)).toHaveTextContent(label);
+      expect(screen.getByTestId(`spot-view-${id}`)).toHaveAttribute('aria-pressed', 'true');
+      expect(screen.getByTestId('spot-caption').textContent).toBe(caption);
+    }
+  });
+
+  it('keeps the time when the view changes', () => {
+    mockMotion(false);
+    render(<SpotAnimation scene={scene} language="de" />);
+    fireEvent.click(screen.getByTestId('spot-next'));
+    fireEvent.click(screen.getByTestId('spot-next'));
+    const caption = screen.getByTestId('spot-caption').textContent;
+    fireEvent.click(screen.getByTestId('spot-view-top'));
+    expect(screen.getByTestId('spot-view-top')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('spot-caption').textContent).toBe(caption);
+  });
+
+  it('falls back to the view from above with a notice when WebGL is missing', async () => {
+    mockMotion(false);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(<SpotAnimation scene={scene} language="de" />);
+    fireEvent.click(screen.getByTestId('spot-start'));
+    expect(await screen.findByTestId('spot-fallback', undefined, { timeout: 8000 })).toHaveTextContent(/von oben/);
+    expect(screen.getByTestId('spot-view-top')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('spot-view-cockpit')).toBeDisabled();
+    expect(screen.getByTestId('spot-view-driver')).toBeDisabled();
+  });
+
+  it('has labelled controls, steps through captions and switches clips', () => {
+    mockMotion(false);
+    render(<SpotAnimation scene={scene} language="en" />);
+    for (const name of ['Replay from the start', 'Previous step', 'Next step', 'Play', 'Animation progress']) {
+      expect(screen.getByLabelText(name)).toBeInTheDocument();
+    }
+    const first = screen.getByTestId('spot-caption').textContent;
+    fireEvent.click(screen.getByTestId('spot-next'));
+    expect(screen.getByTestId('spot-caption').textContent).not.toBe(first);
+    fireEvent.click(screen.getByTestId('spot-prev'));
+    expect(screen.getByTestId('spot-caption').textContent).toBe(first);
+    fireEvent.click(screen.getByTestId('spot-clip-mistake-2'));
+    expect(screen.getByTestId('spot-clip-mistake-2')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('shows the Street View button once, under the animation, as a plain new-tab link', () => {
+    mockMotion(false);
+    const spot = getSpot('hamburg-glinder-moellner')!;
+    for (const [lang, label] of [['de', 'Echte Kreuzung in Street View ansehen'], ['en', 'See the real junction in Street View']] as const) {
+      const { unmount } = render(<SpotAnimation scene={scene} language={lang} streetViewHref={streetViewUrl(spot)} />);
+      const links = screen.getAllByRole('link', { name: /Street View/ });
+      expect(links).toHaveLength(1);
+      expect(links[0]).toHaveTextContent(label);
+      expect(links[0].getAttribute('href')).toBe(streetViewUrl(spot));
+      expect(links[0].getAttribute('target')).toBe('_blank');
+      expect(links[0].getAttribute('rel')).toBe('noopener noreferrer');
+      // directly after the stage, before the caption
+      const stage = screen.getByTestId('spot-stage');
+      expect(stage.compareDocumentPosition(links[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(links[0].compareDocumentPosition(screen.getByTestId('spot-caption')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(document.querySelector('iframe')).toBeNull();
+      unmount();
+    }
+    render(<SpotAnimation scene={scene} language="de" />);
+    expect(screen.queryByRole('link', { name: /Street View/ })).toBeNull();
+  });
+
+  it('rings the short white line only while the caption talks about it', () => {
+    mockMotion(false);
+    render(<SpotAnimation scene={scene} language="de" />);
+    fireEvent.click(screen.getByTestId('spot-clip-mistake-2'));
+    const rings = () => document.querySelectorAll('circle[stroke="#f59e0b"]').length;
+    expect(rings()).toBe(0);
+    fireEvent.click(screen.getByTestId('spot-next'));
+    expect(screen.getByTestId('spot-caption')).toHaveTextContent(/kurze weiße Strich/);
+    expect(rings()).toBeGreaterThan(0);
+  });
+
+  it('with reduced motion offers no playback, only steps', () => {
+    mockMotion(true);
+    render(<SpotAnimation scene={scene} language="de" />);
+    expect(screen.queryByTestId('spot-play')).toBeNull();
+    expect(screen.queryByTestId('spot-replay')).toBeNull();
+    expect(screen.getByTestId('spot-next')).toBeInTheDocument();
+  });
+
+  it('copy has no dashes in either language', () => {
+    mockMotion(false);
+    for (const lang of ['de', 'en'] as const) {
+      const { container, unmount } = render(<SpotAnimation scene={scene} language={lang} streetViewHref="https://example.com" />);
+      expect(container.textContent).not.toMatch(/[\u2013\u2014]/);
+      unmount();
+    }
+  });
+});

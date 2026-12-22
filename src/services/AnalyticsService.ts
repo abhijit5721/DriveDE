@@ -485,6 +485,7 @@ export type FunnelEvent =
   | 'scenario_ai_feedback'
   | 'scenario_steps'
   | 'exam_deeplink'
+  | 'exam_city_wish'
   | 'paywall_shown'
   | 'checkout_started'
   | 'purchase_completed';

@@ -57,6 +57,7 @@
     "react-leaflet": "^5.0.0",
     "resend": "^6.12.2",
     "tailwind-merge": "3.4.0",
+    "three": "^0.188.0",
     "zustand": "^5.0.12"
   },
   "devDependencies": {
@@ -72,6 +73,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "@types/three": "^0.187.0",
     "@typescript-eslint/eslint-plugin": "^8.59.0",
     "@typescript-eslint/parser": "^8.59.0",
     "@vitejs/plugin-react": "5.1.1",

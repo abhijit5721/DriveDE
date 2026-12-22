@@ -55,7 +55,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff2}'],
         // static blog pages are server-rendered HTML, not SPA routes:
         // keep them out of the precache and out of the SPA navigation fallback
-        globIgnores: ['blog/**'],
+        // three.js (driver's view) is lazy and large: ordinary users must never download it
+        globIgnores: ['blog/**', 'assets/three-*.js', 'assets/SpotDriverView-*.js'],
         navigateFallbackDenylist: [/^\/blog(\/|$)/, /^\/pruefung(\/|$)/, /^\/exam(\/|$)/, /^\/sitemap\.xml$/, /\.(txt|md|xml)$/],
         runtimeCaching: [
           {
@@ -96,6 +97,15 @@ export default defineConfig({
     sourcemap: false,
     minify: true,
     chunkSizeWarningLimit: 2000,
+    rollupOptions: {
+      output: {
+        // stable chunk name so the service worker can leave it out of the precache
+        manualChunks(id: string) {
+          if (id.includes('/node_modules/three/')) return 'three';
+          return undefined;
+        },
+      },
+    },
   },
   resolve: {
     alias: {

@@ -1,0 +1,283 @@
+/**
+ * (c) 2026 DriveDE. All rights reserved.
+ * This source code is proprietary and protected under international copyright law.
+ */
+
+import { memo, useId, useMemo, type ReactElement } from 'react';
+import { arrowPolygons, layoutSignIcons, type CarColour, type Poly, type SceneSign, type SceneSignal, type SignalColour, type SpotScene } from '../../data/spotScenes/types';
+import { litLamps, type CarState, type TimelineState } from '../../utils/spotTimeline';
+
+const CAR_IMG: Record<CarColour, string> = {
+  blue: '/topdown-car.png',
+  gray: '/topdown-car-gray.png',
+  slate: '/topdown-car-slate.png',
+  red: '/topdown-car-red.png',
+  green: '/topdown-car-green.png',
+  sand: '/topdown-car-sand.png',
+  bordeaux: '/topdown-car-bordeaux.png',
+  navy: '/topdown-car-navy.png',
+};
+
+const LAMP_COLOURS = { red: '#ef4444', yellow: '#fbbf24', green: '#22c55e' } as const;
+
+// svg y is flipped: svgY = -y. The data stays in world metres.
+const pts = (q: Poly) => q.map(([x, y]) => `${x.toFixed(2)},${(-y).toFixed(2)}`).join(' ');
+
+const GROUND = 'fill-[#d9e6c8] dark:fill-[#1c3027]';
+const ASPHALT = 'fill-[#8d97a6] stroke-[#8d97a6] dark:fill-[#3a4454] dark:stroke-[#3a4454]';
+
+const StaticScene = memo(function StaticScene({ scene }: { scene: SpotScene }) {
+  const [vx, vy, vw, vh] = scene.topView;
+  const inView = (x: number, y: number, m = 3) => x > vx - m && x < vx + vw + m && -y > vy - m && -y < vy + vh + m;
+  const arrows = useMemo(() => scene.arrows.flatMap((a) => arrowPolygons(a.kind, a.x, a.y, a.heading)), [scene]);
+  return (
+    <g>
+      <rect x={vx - 2} y={vy - 2} width={vw + 4} height={vh + 4} className={GROUND} />
+      {scene.trees.filter((t) => inView(t.x, t.y)).map((t, i) => (
+        <g key={i} opacity={0.9}>
+          <circle cx={t.x + 0.5} cy={-t.y + 0.6} r={t.r} className="fill-[#9db98a]/50 dark:fill-black/25" />
+          <circle cx={t.x} cy={-t.y} r={t.r} className={t.broad ? 'fill-[#a9c995] dark:fill-[#2c5139]' : 'fill-[#8fb79c] dark:fill-[#24432f]'} />
+          <circle cx={t.x - t.r * 0.25} cy={-t.y - t.r * 0.25} r={t.r * 0.55} className="fill-white/20 dark:fill-white/5" />
+        </g>
+      ))}
+      {scene.footpaths.map((q, i) => <polygon key={i} points={pts(q)} className="fill-[#d3d8df] dark:fill-[#566275]" />)}
+      {scene.roads.map((q, i) => <polygon key={i} points={pts(q)} className={ASPHALT} strokeWidth={0.05} />)}
+      {scene.cuts.map((q, i) => <polygon key={i} points={pts(q)} className={GROUND} />)}
+      {scene.islands.map((q, i) => <polygon key={i} points={pts(q)} className="fill-[#c4d9ab] dark:fill-[#27422f]" />)}
+      {scene.kerbPaths.map((path, i) => <polyline key={i} points={pts(path)} fill="none" stroke="#e2e8f0" strokeWidth={0.18} strokeLinejoin="round" opacity={0.7} />)}
+      {scene.cycle.map((q, i) => <polygon key={i} points={pts(q)} className="fill-[#d9857e] dark:fill-[#a24c4c]" />)}
+      {scene.crossings.map((q, i) => <polygon key={i} points={pts(q)} fill="#f8fafc" opacity={0.95} />)}
+      {scene.zebra.map((q, i) => <polygon key={i} points={pts(q)} fill="#ffffff" />)}
+      {scene.lines.map((q, i) => <polygon key={i} points={pts(q)} fill="#f8fafc" opacity={0.92} />)}
+      {scene.stopLines.map((q, i) => <polygon key={i} points={pts(q)} fill="#ffffff" />)}
+      {arrows.map((poly, i) => <polygon key={i} points={pts(poly)} fill="#f8fafc" opacity={0.92} />)}
+    </g>
+  );
+});
+
+/** Signal head with the live colour. The learner's own heads are a little larger. */
+function Signal({ g, colour }: { g: SceneSignal; colour: SignalColour }) {
+  const lit = litLamps(colour);
+  const k = g.own ? 1 : 0.8;
+  return (
+    <g>
+      {Math.hypot(g.x - g.foot[0], g.y - g.foot[1]) > 1 && <line x1={g.foot[0]} y1={-g.foot[1]} x2={g.x} y2={-g.y} stroke="#475569" strokeWidth={0.14} opacity={0.8} />}
+      <circle cx={g.foot[0]} cy={-g.foot[1]} r={0.32} fill="#475569" stroke="#f8fafc" strokeWidth={0.1} />
+      <g transform={`translate(${g.x} ${-g.y}) scale(${k})`}>
+        <rect x={-0.62} y={-1.5} width={1.24} height={3} rx={0.5} fill="#0f172a" stroke="#f8fafc" strokeWidth={0.14} />
+        <circle cx={0} cy={-0.85} r={0.36} fill={lit.red ? LAMP_COLOURS.red : '#4a2222'} />
+        <circle cx={0} cy={0} r={0.36} fill={lit.yellow ? LAMP_COLOURS.yellow : '#4a4422'} />
+        <circle cx={0} cy={0.85} r={0.36} fill={lit.green ? LAMP_COLOURS.green : '#17381f'} />
+      </g>
+    </g>
+  );
+}
+
+/** Small upright sign icon (about 1.9 m wide) next to its post, at the spot chosen by layoutSignIcons. */
+function SignIcon({ g, at }: { g: SceneSign; at: [number, number] }) {
+  const [x, y] = at;
+  let body: ReactElement;
+  switch (g.kind) {
+    case 's205':
+      body = <polygon points="-0.95,-0.75 0.95,-0.75 0,0.95" fill="#ffffff" stroke="#dc2626" strokeWidth={0.34} strokeLinejoin="round" />;
+      break;
+    case 's222':
+    case 's222l': {
+      const sg = g.kind === 's222' ? 1 : -1;
+      body = (
+        <>
+          <circle r={0.85} fill="#2563eb" stroke="#ffffff" strokeWidth={0.14} />
+          <path d={`M${-0.35 * sg},-0.45 L${0.35 * sg},0.4 M${0.38 * sg},-0.02 L${0.35 * sg},0.4 L${-0.08 * sg},0.38`} stroke="#ffffff" strokeWidth={0.2} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        </>
+      );
+      break;
+    }
+    case 's301':
+    case 's306':
+      body = (
+        <>
+          <rect x={-0.72} y={-0.72} width={1.44} height={1.44} rx={0.12} transform="rotate(45)" fill="#facc15" stroke={g.kind === 's306' ? '#111827' : '#ffffff'} strokeWidth={0.2} />
+          {g.kind === 's306' && <rect x={-0.5} y={-0.5} width={1} height={1} rx={0.08} transform="rotate(45)" fill="none" stroke="#ffffff" strokeWidth={0.1} />}
+        </>
+      );
+      break;
+    case 's350':
+      body = (
+        <>
+          <rect x={-0.8} y={-0.8} width={1.6} height={1.6} rx={0.2} fill="#2563eb" stroke="#ffffff" strokeWidth={0.12} />
+          <polygon points="0,-0.5 0.5,0.3 -0.5,0.3" fill="#ffffff" />
+          <path d="M-0.55,0.55 H0.55" stroke="#ffffff" strokeWidth={0.14} />
+        </>
+      );
+      break;
+    case 'chevron':
+      body = (
+        <>
+          <rect x={-0.45} y={-0.85} width={0.9} height={1.7} rx={0.1} fill="#ffffff" stroke="#dc2626" strokeWidth={0.12} />
+          <path d="M-0.35,-0.45 L0,-0.1 L0.35,-0.45 M-0.35,0.15 L0,0.5 L0.35,0.15" stroke="#dc2626" strokeWidth={0.2} fill="none" />
+        </>
+      );
+      break;
+    default:
+      body = (
+        <>
+          <rect x={-1} y={-0.65} width={2} height={1.3} rx={0.15} fill="#2563eb" stroke="#ffffff" strokeWidth={0.12} />
+          <path d="M-0.55,0 H0.55 M0.15,-0.3 L0.55,0 L0.15,0.3" stroke="#ffffff" strokeWidth={0.14} fill="none" strokeLinecap="round" />
+        </>
+      );
+  }
+  return (
+    <g>
+      <line x1={g.x} y1={-g.y} x2={x} y2={-y} stroke="#475569" strokeWidth={0.12} opacity={0.8} />
+      <circle cx={g.x} cy={-g.y} r={0.22} fill="#475569" />
+      <g transform={`translate(${x} ${-y})`}>{body}</g>
+    </g>
+  );
+}
+
+/** Offset (svg units, upright) of the "Du" label: close to the car, never on top of another car or a signal. */
+function labelOffset(me: CarState, others: CarState[], avoid: [number, number][]): [number, number] {
+  const dirs: [number, number][] = [[0, 1], [0, -1], [-1, 0], [1, 0], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]];
+  let best: [number, number] = [0, 3.6];
+  let bestScore = -Infinity;
+  for (const radius of [3.5, 4.3, 5.2]) {
+    for (const [dx, dy] of dirs) {
+      const ox = dx * radius;
+      const oy = dy * radius;
+      const lx = me.x + ox;
+      const ly = -me.y + oy;
+      let gap = Infinity;
+      for (const o of others) gap = Math.min(gap, Math.hypot(lx - o.x, ly + o.y) - (o.vehicle === 'bus' ? 6 : 2.4));
+      for (const [ax, ay] of avoid) gap = Math.min(gap, Math.hypot(lx - ax, ly - ay) - 2.3);
+      const c = Math.cos(me.heading);
+      const sn = Math.sin(me.heading);
+      const along = ox * c - oy * sn;
+      const across = ox * sn + oy * c;
+      const own = Math.hypot(along / 3.9, across / 2.6);
+      const score = Math.min(gap - 1.6, (own - 1) * 3) - radius * 0.05;
+      if (score > bestScore) { bestScore = score; best = [ox, oy]; }
+    }
+    if (bestScore > 0.2) break;
+  }
+  return best;
+}
+
+function Car({ car, t, label, labelAt }: { car: CarState; t: number; label?: string; labelAt?: [number, number] }) {
+  const deg = (-car.heading * 180) / Math.PI;
+  const blink = Math.floor(t * 2.5) % 2 === 0;
+  const learner = car.role === 'learner';
+  const ind = car.indicator !== 'none' && blink;
+  // heading is counter-clockwise, svg y points down: the car's left is -y in the car frame
+  const side = car.indicator === 'left' ? -1 : 1;
+  if (car.vehicle === 'bus') {
+    return (
+      <g transform={`translate(${car.x} ${-car.y}) rotate(${deg})`}>
+        <rect x={-6} y={-1.3} width={12.2} height={2.7} rx={0.7} fill="#0f172a" opacity={0.22} filter="url(#spot-soft)" transform="translate(0.2 0.3)" />
+        <rect x={-6} y={-1.275} width={12} height={2.55} rx={0.55} fill="#e5e7eb" stroke="#94a3b8" strokeWidth={0.12} />
+        <rect x={-5.5} y={-0.95} width={10.7} height={1.9} rx={0.35} fill="#d4dae2" />
+        <rect x={-3.4} y={-0.5} width={5.6} height={1} rx={0.2} fill="#bcc5d0" />
+        <path d="M5.15,-1.05 L5.85,-0.8 L5.85,0.8 L5.15,1.05 Z" fill="#1e2c3a" />
+        <rect x={-5.9} y={-1.0} width={0.25} height={2.0} rx={0.1} fill="#1e2c3a" opacity={0.7} />
+        <g fill="#fef9c3"><circle cx={5.9} cy={-0.95} r={0.2} /><circle cx={5.9} cy={0.95} r={0.2} /></g>
+        {car.brake && (
+          <g fill="#ef4444">
+            <rect x={-6.1} y={-1.15} width={0.25} height={0.55} rx={0.08} />
+            <rect x={-6.1} y={0.6} width={0.25} height={0.55} rx={0.08} />
+          </g>
+        )}
+        {ind && (
+          <g fill="#fbbf24">
+            <circle cx={5.85} cy={side * 1.15} r={0.3} />
+            <circle cx={-5.85} cy={side * 1.15} r={0.3} />
+          </g>
+        )}
+      </g>
+    );
+  }
+  return (
+    <g transform={`translate(${car.x} ${-car.y}) rotate(${deg})`}>
+      <rect x={-2.2} y={-0.95} width={4.4} height={1.9} rx={0.6} fill="#0f172a" opacity={0.25} filter="url(#spot-soft)" transform="translate(0.2 0.3)" />
+      <image href={CAR_IMG[car.colour]} x={-2.25} y={-1.17} width={4.5} height={2.35} preserveAspectRatio="xMidYMid meet" />
+      <g fill="#fef9c3" opacity={0.9}><circle cx={2.1} cy={-0.7} r={0.18} /><circle cx={2.1} cy={0.7} r={0.18} /></g>
+      {car.brake && (
+        <g fill="#ef4444">
+          <rect x={-2.3} y={-0.9} width={0.24} height={0.5} rx={0.08} />
+          <rect x={-2.3} y={0.4} width={0.24} height={0.5} rx={0.08} />
+        </g>
+      )}
+      {ind && (
+        <g fill="#fbbf24">
+          <circle cx={1.85} cy={side * 0.98} r={0.27} />
+          <circle cx={-2.05} cy={side * 0.98} r={0.27} />
+        </g>
+      )}
+      {learner && <rect x={-2.55} y={-1.4} width={5.1} height={2.8} rx={0.8} fill="none" stroke="#f59e0b" strokeWidth={0.3} />}
+      {learner && label && (
+        // keep the label upright whatever the heading
+        <g transform={`rotate(${-deg}) translate(${labelAt?.[0] ?? 0} ${labelAt?.[1] ?? 3.6})`}>
+          <rect x={-1.7} y={-1.2} width={3.4} height={2} rx={1} fill="#f59e0b" stroke="#ffffff" strokeWidth={0.14} />
+          <text x={0} y={0.33} textAnchor="middle" fontSize={1.5} fontWeight={700} fill="#1e293b" fontFamily="inherit">{label}</text>
+        </g>
+      )}
+    </g>
+  );
+}
+
+interface Props {
+  scene: SpotScene;
+  state: TimelineState;
+  youLabel: string;
+  ariaLabel: string;
+  /** Rings the short mark in the middle of the junction. */
+  highlight?: boolean;
+}
+
+function SpotTopViewBase({ scene, state, youLabel, ariaLabel, highlight }: Props) {
+  const gradId = useId().replace(/:/g, '');
+  const signSpots = useMemo(() => layoutSignIcons(scene), [scene]);
+  const [vx, vy, vw, vh] = scene.topView;
+  const cars = state.cars.filter((c) => c.visible);
+  const avoid: [number, number][] = [[scene.highlight.x, -scene.highlight.y], ...scene.signals.map((q): [number, number] => [q.x, -q.y])];
+  const ordered = [...cars.filter((c) => c.role !== 'learner'), ...cars.filter((c) => c.role === 'learner')];
+  const me = cars.find((c) => c.role === 'learner');
+  const glance = Math.abs(state.glance);
+  // soft view cone of a glance: from the front of the learner's car, 14 m deep, 50 degrees wide
+  const cone = me && glance > 0.05 ? (() => {
+    const dir = me.heading + state.glance;
+    const nx = me.x + Math.cos(me.heading) * 0.8;
+    const ny = me.y + Math.sin(me.heading) * 0.8;
+    const R = 14;
+    const half = (26 * Math.PI) / 180;
+    const p = (a: number): string => `${(nx + Math.cos(a) * R).toFixed(2)},${(-(ny + Math.sin(a) * R)).toFixed(2)}`;
+    return { nx, ny, R, d: `M${nx.toFixed(2)},${(-ny).toFixed(2)} L${p(dir + half)} A${R},${R} 0 0 0 ${p(dir - half)} Z`, k: Math.min(1, glance / 0.5) };
+  })() : null;
+  return (
+    <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} className="block h-full w-full" role="img" aria-label={ariaLabel} preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="spot-soft" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="0.25" /></filter>
+        {cone && (
+          <radialGradient id={`cone-${gradId}`} gradientUnits="userSpaceOnUse" cx={cone.nx} cy={-cone.ny} r={cone.R}>
+            <stop offset="0" stopColor="#fbbf24" stopOpacity={0.55 * cone.k} />
+            <stop offset="1" stopColor="#fbbf24" stopOpacity={0} />
+          </radialGradient>
+        )}
+      </defs>
+      <StaticScene scene={scene} />
+      {highlight && (
+        <g>
+          <circle cx={scene.highlight.x} cy={-scene.highlight.y} r={1.9} fill="#f59e0b" fillOpacity={0.16} stroke="#f59e0b" strokeWidth={0.26} />
+          <circle cx={scene.highlight.x} cy={-scene.highlight.y} r={1.0} fill="none" stroke="#fde68a" strokeWidth={0.12} opacity={0.9} />
+        </g>
+      )}
+      {scene.signs.map((q, i) => <SignIcon key={i} g={q} at={signSpots[i]} />)}
+      {scene.signals.map((q) => <Signal key={q.id} g={q} colour={state.signals[q.arm]} />)}
+      {cone && <path d={cone.d} fill={`url(#cone-${gradId})`} data-testid="spot-cone" />}
+      {ordered.map((c) => (
+        <Car key={c.id} car={c} t={state.t} label={youLabel} labelAt={c.role === 'learner' ? labelOffset(c, cars.filter((o) => o !== c), avoid) : undefined} />
+      ))}
+    </svg>
+  );
+}
+
+export const SpotTopView = memo(SpotTopViewBase);
+export default SpotTopView;

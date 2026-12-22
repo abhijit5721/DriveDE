@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { Car, BookOpen, Clock, ChevronRight, Target, Cog, Zap, Crown, RefreshCcw, BadgeCheck, ClipboardCheck, ClipboardList, LogIn, Flame, Eye, TrafficCone, Cloud, Globe } from 'lucide-react';
+import { Car, BookOpen, Clock, ChevronRight, Target, Cog, Zap, Crown, RefreshCcw, BadgeCheck, ClipboardCheck, ClipboardList, LogIn, Flame, Eye, TrafficCone, Cloud, Globe, MapPin } from 'lucide-react';
 import { UmschreibungCountryGuide } from '../curriculum/UmschreibungCountryGuide';
 import { useAppStore } from '../../store/useAppStore';
 import { chapters, getAllLessons } from '../../data/curriculum';
@@ -20,6 +20,8 @@ import { DrivingInsights } from './DrivingInsights';
 import { calculateTotalReadiness } from '../../utils/readiness';
 import packageJson from '../../../package.json';
 import { trackFunnel } from '../../services/AnalyticsService';
+import { examSpotsVisible } from '../../utils/examSpotsFlag';
+import { getCity, visibleSpotsForCity } from '../../data/examSpots';
 
 interface DashboardProps {
   onNavigate: (tab: TabType) => void;
@@ -29,13 +31,15 @@ interface DashboardProps {
   onDirectLessonSelect: (lessonId: string) => void;
   onOpenAuth?: () => void;
   onOpenReadiness: () => void;
+  /** Opens the tricky exam spots view (the card only renders while the feature is visible). */
+  onOpenExamSpots?: () => void;
 }
 
 // Entrance animation plays once per session; repeat tab visits render statically.
 let dashboardIntroPlayed = false;
 
-export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimulation, onDirectLessonSelect, onOpenAuth, onOpenReadiness }: DashboardProps) {
-  const { language, userProgress, licenseType, isProActive, isOnTrial, getRemainingTrialDays, authStatus } = useAppStore();
+export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimulation, onDirectLessonSelect, onOpenAuth, onOpenReadiness, onOpenExamSpots }: DashboardProps) {
+  const { language, examCity, userProgress, licenseType, isProActive, isOnTrial, getRemainingTrialDays, authStatus } = useAppStore();
   const proActive = isProActive();
   const onTrial = isOnTrial();
   const trialDaysLeft = getRemainingTrialDays();
@@ -66,6 +70,21 @@ export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimu
 
   const totalHours = Math.floor((Number(userProgress.totalDrivingMinutes) || 0) / 60);
   const totalMinutes = (Number(userProgress.totalDrivingMinutes) || 0) % 60;
+
+  const isDe = language === 'de';
+  const spotsCity = getCity(examCity);
+  const spotsCityName = spotsCity?.name[language] ?? '';
+  const spotsCount = spotsCity ? visibleSpotsForCity(spotsCity.id).length : 0;
+  const spotsCardTitle = isDe ? 'Schwierige Prüfungsstellen' : 'Tricky exam spots';
+  const spotsCardText = !spotsCity
+    ? (isDe ? 'Wähle deine Prüfungsstadt. Wir zeigen dir, wo es oft schiefgeht.' : 'Pick your exam city. We show you where things often go wrong.')
+    : spotsCount > 0
+      ? (isDe
+        ? `${spotsCount} ${spotsCount === 1 ? 'schwierige Stelle' : 'schwierige Stellen'} in ${spotsCityName}`
+        : `${spotsCount} tricky ${spotsCount === 1 ? 'spot' : 'spots'} in ${spotsCityName}`)
+      : (isDe
+        ? `Für ${spotsCityName} noch keine Stellen. Diese Fallen gibt es überall`
+        : `No spots for ${spotsCityName} yet. These traps exist everywhere`);
 
   const isUmschreibung = learningPath === 'umschreibung';
 
@@ -286,6 +305,27 @@ export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimu
           </div>
         </button>
       </div>
+
+      {/* Tricky exam spots: hidden until the founder approves it (see utils/examSpotsFlag) */}
+      {examSpotsVisible() && (
+        <div className={introClass} style={introDelay(150)}>
+          <button
+            type="button"
+            data-testid="exam-spots-home-card"
+            onClick={() => onOpenExamSpots?.()}
+            className="flex min-h-[44px] w-full items-center gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-left outline-none transition-all focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 active:scale-[0.99] dark:border-blue-500/30 dark:bg-blue-500/10 dark:focus-visible:ring-offset-slate-900"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-600">
+              <MapPin className="h-6 w-6 text-white" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold text-slate-900 dark:text-white">{spotsCardTitle}</span>
+              <span className="mt-0.5 block text-sm text-slate-700 dark:text-slate-300">{spotsCardText}</span>
+            </span>
+            <ChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       {/* Core Stats Grid */}
       <div data-tour="stats" className={cn('grid grid-cols-2 gap-4 sm:grid-cols-3', introClass)} style={introDelay(200)}>

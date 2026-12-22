@@ -298,6 +298,8 @@ export interface AppState {
   hasCompletedOnboarding: boolean;
   /** Practical exam date as YYYY-MM-DD, set from the landing-page trainer or the dashboard (DRI-50). */
   examDate: string | null;
+  /** City picked in the tricky exam spots feature (id from data/examSpots). Kept across sign-out like examDate. */
+  examCity: string | null;
   /** The account has opted in to the exam-plan mails (server column exam_mail_opt_in_at). Not persisted locally. */
   examMailOptIn: boolean;
   /** The account ticked the marketing consent (server column marketing_opt_in_at). Not persisted locally. */
@@ -308,6 +310,7 @@ export interface AppState {
   setActiveTab: (tab: TabType) => void;
   setHasVisited: (hasVisited: boolean) => void;
   setExamDate: (date: string | null) => void;
+  setExamCity: (cityId: string | null) => void;
   setExamMailOptIn: (value: boolean) => void;
   setMarketingOptIn: (value: boolean) => void;
   setHasCompletedOnboarding: (value: boolean) => void;

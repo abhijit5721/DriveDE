@@ -18,6 +18,8 @@ import {
   Eye,
   Snail,
   CheckCircle2,
+  MapPin,
+  ChevronRight,
 } from 'lucide-react';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
@@ -30,10 +32,13 @@ import { EmptyState } from '../common/EmptyState';
 import { TRANSLATIONS } from '../../data/translations';
 import type { Lesson } from '../../types';
 import AnimatedManeuver from './AnimatedManeuver';
+import { examSpotsVisible } from '../../utils/examSpotsFlag';
 
 interface ManeuversProps {
   onLessonSelect: (lesson: Lesson) => void;
   onOpenPaywall?: () => void;
+  /** Opens the tricky exam spots view (the card only renders while the feature is visible). */
+  onOpenExamSpots?: () => void;
 }
 
 type AnimationType = 'parallel-parking' | 'reverse-parking' | 'three-point-turn' | 'emergency-brake' | 'roundabout' | 'highway-merge';
@@ -60,7 +65,7 @@ const itemVariants = {
   },
 };
 
-export function Maneuvers({ onLessonSelect, onOpenPaywall }: ManeuversProps) {
+export function Maneuvers({ onLessonSelect, onOpenPaywall, onOpenExamSpots }: ManeuversProps) {
   const { language, licenseType, isProActive } = useAppStore();
   const proActive = isProActive();
   const t = TRANSLATIONS[language];
@@ -98,6 +103,33 @@ export function Maneuvers({ onLessonSelect, onOpenPaywall }: ManeuversProps) {
           {t.maneuvers.subtitle}
         </p>
       </motion.div>
+
+      {/* Tricky exam spots: hidden until the founder approves it (see utils/examSpotsFlag) */}
+      {examSpotsVisible() && (
+        <motion.button
+          type="button"
+          data-testid="exam-spots-card"
+          onClick={() => onOpenExamSpots?.()}
+          className="flex min-h-[44px] w-full items-center gap-3 rounded-2xl bg-brand-surface p-4 text-left shadow-lg ring-2 ring-blue-500 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
+          variants={itemVariants}
+          whileTap={{ scale: 0.98 }}
+        >
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-600">
+            <MapPin className="h-7 w-7 text-white" aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold text-white">
+              {language === 'de' ? 'Schwierige Prüfungsstellen' : 'Tricky exam spots'}
+            </span>
+            <span className="mt-0.5 block text-xs text-white/80">
+              {language === 'de'
+                ? 'Wo in deiner Stadt in der Prüfung oft etwas schiefgeht'
+                : 'Where things often go wrong in the exam in your city'}
+            </span>
+          </span>
+          <ChevronRight className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
+        </motion.button>
+      )}
 
       {/* Maneuver Cards Grid */}
       {maneuvers.length === 0 ? (

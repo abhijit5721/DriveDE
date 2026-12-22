@@ -151,6 +151,7 @@ export const useAppStore = create<AppState>()(
       darkMode: false,
       isPublicReportEnabled: true,
       examDate: null,
+      examCity: null,
       examMailOptIn: false,
       marketingOptIn: false,
       licenseType: null,
@@ -253,6 +254,8 @@ export const useAppStore = create<AppState>()(
       setActiveTab: (tab) => set({ activeTab: tab }),
 
       setHasVisited: (hasVisited: boolean) => set({ hasVisited }),
+
+      setExamCity: (cityId: string | null) => set({ examCity: cityId }),
 
       setExamDate: (date: string | null) => {
         set({ examDate: date });
@@ -890,6 +893,7 @@ export const useAppStore = create<AppState>()(
           curriculumViewMode: state.curriculumViewMode,
           licenseType: state.licenseType,
           examDate: state.examDate,
+          examCity: state.examCity,
           learningPath: state.learningPath,
           transmissionType: state.transmissionType,
           isPremium: state.isPremium,
