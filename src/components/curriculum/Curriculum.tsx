@@ -11,6 +11,7 @@
  */
 
 import { useState, useMemo, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronDown, Check, Lock, Cog, Zap,
@@ -20,7 +21,7 @@ import {
   ParkingSquare, Car, RefreshCcw, RotateCcw, AlertOctagon,
   AlertTriangle, Ruler, Footprints, Bike, ArrowLeftRight,
   Route, Ambulance, Siren, MessageSquare, Trophy,
-  Building2, BookOpen
+  Building2, BookOpen, X
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
@@ -29,6 +30,7 @@ import { chapters } from '../../data/curriculum';
 import { cn } from '../../utils/cn';
 import { getLearningPathFromLicenseType, getTransmissionFromLicenseType } from '../../utils/license';
 import { filterChaptersForSelection } from '../../utils/contentFilter';
+import { computeLessonOrder } from '../../utils/lessonOrder';
 import type { Lesson, Chapter } from '../../types';
 
 interface CurriculumProps {
@@ -109,16 +111,60 @@ export function Curriculum({ onLessonSelect }: CurriculumProps) {
   const overallProgress = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
 
   // Identify next uncompleted active lesson node along path
-  const activeLessonId = useMemo(() => {
-    for (const chapter of filteredChapters) {
-      for (const lesson of chapter.lessons) {
-        if (!userProgress.completedLessons.includes(lesson.id)) {
-          return lesson.id;
-        }
-      }
+  // Order gate: computed on the full license-filtered curriculum. The active
+  // node is always the "next lesson" of the gate (Pro lessons are skipped for
+  // free users, so it never points at a lesson the paywall would block).
+  const lessonOrder = useMemo(
+    () => computeLessonOrder(filteredChapters, userProgress.completedLessons, proActive),
+    [filteredChapters, userProgress.completedLessons, proActive]
+  );
+  const nextLesson = lessonOrder.nextLesson;
+  const activeLessonId = nextLesson?.id ?? filteredChapters[0]?.lessons[0]?.id ?? null;
+
+  // Tap on a lesson: Pro lessons and open lessons go straight to onLessonSelect
+  // (App shows the paywall). Order-locked lessons ask first.
+  const [gateLesson, setGateLesson] = useState<Lesson | null>(null);
+  const handleLessonTap = (lesson: Lesson) => {
+    if (lessonOrder.lockedIds.has(lesson.id)) {
+      setGateLesson(lesson);
+      return;
     }
-    return filteredChapters[0]?.lessons[0]?.id || null;
-  }, [filteredChapters, userProgress.completedLessons]);
+    onLessonSelect(lesson);
+  };
+  const closeGate = () => setGateLesson(null);
+  const gateDialogRef = useRef<HTMLDivElement | null>(null);
+  const gateReturnFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!gateLesson) return;
+    gateReturnFocusRef.current = document.activeElement as HTMLElement | null;
+    const dialog = gateDialogRef.current;
+    dialog?.querySelector<HTMLElement>('[data-gate-primary]')?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setGateLesson(null);
+        return;
+      }
+      if (e.key !== 'Tab' || !dialog) return;
+      const items = Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled])'));
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('keydown', onKey, true);
+      gateReturnFocusRef.current?.focus?.();
+    };
+  }, [gateLesson]);
 
   // Identify chapter containing active lesson (for auto-expanding active chapter while completed/future chapters stay closed)
   const activeChapterId = useMemo(() => {
@@ -166,7 +212,7 @@ export function Curriculum({ onLessonSelect }: CurriculumProps) {
       return (
         <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-400">
           <Crown className="h-3 w-3" />
-          <span className="notranslate">Pro</span>
+          <span className="notranslate" translate="no">Pro</span>
         </span>
       );
     }
@@ -304,12 +350,6 @@ export function Curriculum({ onLessonSelect }: CurriculumProps) {
 
             const isChapterCompleted = chapterProgress === 100;
             const ChapterIcon = getChapterIcon(chapter.id);
-            const previousChapter = cIdx > 0 ? filteredChapters[cIdx - 1] : null;
-            const hasCompletedInPrevious = previousChapter?.lessons.some(l =>
-              userProgress.completedLessons.includes(l.id)
-            );
-            const isPreviousAllPremium = previousChapter?.lessons.every(l => l.isPremium);
-            const isChapterUnlocked = cIdx === 0 || hasCompletedInPrevious || (isPreviousAllPremium && !proActive);
 
             return (
               <div key={chapter.id} className="relative">
@@ -350,10 +390,7 @@ export function Curriculum({ onLessonSelect }: CurriculumProps) {
                   {chapter.lessons.map((lesson, lIdx) => {
                     const isLessonCompleted = userProgress.completedLessons.includes(lesson.id);
                     const isCurrentActive = lesson.id === activeLessonId;
-                    const previousLesson = lIdx > 0 ? chapter.lessons[lIdx - 1] : null;
-                    const isPreviousCompleted = !previousLesson || userProgress.completedLessons.includes(previousLesson.id);
-                    const canSkipPrevious = previousLesson?.isPremium && !proActive;
-                    const isLessonUnlocked = isChapterUnlocked && (lIdx === 0 || isPreviousCompleted || canSkipPrevious);
+                    const isLessonUnlocked = !lessonOrder.lockedIds.has(lesson.id);
                     const isLockedForFreeUser = lesson.isPremium && !proActive;
 
                     const ruleBadge = GERMAN_RULE_BADGES[lesson.id];
@@ -374,8 +411,8 @@ export function Curriculum({ onLessonSelect }: CurriculumProps) {
                           )}
 
                           <button
-                            onClick={() => onLessonSelect(lesson)}
-                            aria-label={isDe ? lesson.titleDe : lesson.titleEn}
+                            onClick={() => handleLessonTap(lesson)}
+                            aria-label={`${isDe ? lesson.titleDe : lesson.titleEn}${!isLessonUnlocked ? (isDe ? ' (gesperrt, zuerst vorherige Lektion abschließen)' : ' (locked, finish the previous lesson first)') : ''}`}
                             className={cn(
                               'w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center font-black text-sm transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md',
                               isCurrentActive
@@ -411,7 +448,7 @@ export function Curriculum({ onLessonSelect }: CurriculumProps) {
                         {/* Node Card Content (sitting cleanly to the right of node) */}
                         <button
                           type="button"
-                          onClick={() => onLessonSelect(lesson)}
+                          onClick={() => handleLessonTap(lesson)}
                           className={cn(
                             'flex-1 w-full p-3.5 sm:p-4 rounded-2xl border transition-all duration-300 cursor-pointer text-left',
                             isCurrentActive
@@ -495,11 +532,15 @@ export function Curriculum({ onLessonSelect }: CurriculumProps) {
                   <div className="p-4 pt-0 space-y-2 border-t border-line">
                     {chapter.lessons.map((lesson) => {
                       const isLessonCompleted = userProgress.completedLessons.includes(lesson.id);
+                      const isOrderLocked = lessonOrder.lockedIds.has(lesson.id);
+                      const lessonTitle = isDe ? lesson.titleDe : lesson.titleEn;
                       return (
                         <button
                           key={lesson.id}
                           data-testid={`lesson-${lesson.id}`}
-                          onClick={() => onLessonSelect(lesson)}
+                          data-locked={isOrderLocked ? 'true' : undefined}
+                          aria-label={isOrderLocked ? `${lessonTitle} (${isDe ? 'gesperrt, zuerst vorherige Lektion abschließen' : 'locked, finish the previous lesson first'})` : undefined}
+                          onClick={() => handleLessonTap(lesson)}
                           className={cn(
                             'w-full p-3 min-h-11 rounded-xl border text-left flex items-center justify-between transition-all',
                             isLessonCompleted
@@ -511,6 +552,7 @@ export function Curriculum({ onLessonSelect }: CurriculumProps) {
                             <div className="flex items-center gap-2">
                               <p className="text-xs font-bold text-slate-900 dark:text-white">{isDe ? lesson.titleDe : lesson.titleEn}</p>
                               {isLessonCompleted && <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />}
+                              {isOrderLocked && <Lock className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" aria-hidden="true" />}
                             </div>
                             <p className="text-xs text-muted">{isDe ? lesson.descriptionDe : lesson.descriptionEn}</p>
                           </div>
@@ -525,6 +567,78 @@ export function Curriculum({ onLessonSelect }: CurriculumProps) {
           })}
         </div>
       )}
+
+      {/* Order gate dialog: shown when a locked lesson is tapped. In a portal so the
+          backdrop also covers the header and the bottom nav. */}
+      {createPortal(<AnimatePresence>
+        {gateLesson && nextLesson && (
+          <motion.div
+            data-testid="lesson-gate-backdrop"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeGate}
+          >
+            <motion.div
+              ref={gateDialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="lesson-gate-title"
+              aria-describedby="lesson-gate-text"
+              data-testid="lesson-gate"
+              className="relative w-full max-w-[360px] rounded-3xl bg-surface border border-line p-6 shadow-2xl"
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={closeGate}
+                aria-label={t.common.close}
+                className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-surface-raised"
+              >
+                <X className="h-5 w-5" />
+              </button>
+              <h3 id="lesson-gate-title" className="pr-10 text-lg font-bold text-slate-900 dark:text-white">
+                {isDe
+                  ? `Mach zuerst „${nextLesson.titleDe}“`
+                  : `Finish "${nextLesson.titleEn}" first`}
+              </h3>
+              <p id="lesson-gate-text" className="mt-2 text-sm text-muted">
+                {isDe ? 'Die Lektionen bauen aufeinander auf.' : 'The lessons build on each other.'}
+              </p>
+              <div className="mt-5 space-y-2">
+                <button
+                  type="button"
+                  data-gate-primary
+                  data-testid="lesson-gate-next"
+                  onClick={() => {
+                    closeGate();
+                    onLessonSelect(nextLesson);
+                  }}
+                  className="w-full min-h-11 rounded-xl bg-blue-600 hover:bg-blue-500 px-4 py-3 text-sm font-bold text-white"
+                >
+                  {isDe ? 'Zur nächsten Lektion' : 'Go to next lesson'}
+                </button>
+                <button
+                  type="button"
+                  data-testid="lesson-gate-anyway"
+                  onClick={() => {
+                    const target = gateLesson;
+                    closeGate();
+                    onLessonSelect(target);
+                  }}
+                  className="mx-auto block min-h-11 px-4 text-xs font-medium text-muted underline underline-offset-4 hover:text-slate-900 dark:hover:text-white"
+                >
+                  {isDe ? 'Trotzdem öffnen' : 'Open anyway'}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>, document.body)}
 
       {/* 5. License Selector Modal */}
       <AnimatePresence>

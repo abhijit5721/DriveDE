@@ -193,7 +193,7 @@ export default function ExamSimulation({ onBack, onOpenPaywall, initialScenarioI
                       <span className="block truncate text-xs text-blue-100/70">„{s.examiner.de}“</span>
                     </span>
                     {locked ? (
-                      <span className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold"><Lock className="h-3 w-3" />Pro</span>
+                      <span className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold"><Lock className="h-3 w-3" /><span className="notranslate" translate="no">Pro</span></span>
                     ) : best !== undefined ? (
                       <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold">{Math.round(best * 100)}%</span>
                     ) : (

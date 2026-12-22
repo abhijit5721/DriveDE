@@ -206,6 +206,11 @@ test.describe('Curriculum Interactive Simulator', () => {
     }
     await lesson.waitFor({ state: 'visible', timeout: 10000 });
     await lesson.dispatchEvent('click');
+    // Order gate: a lesson tapped out of order asks first, pick "Open anyway".
+    const openAnyway = page.getByTestId('lesson-gate-anyway');
+    if (await openAnyway.isVisible({ timeout: 1000 }).catch(() => false)) {
+      await openAnyway.dispatchEvent('click');
+    }
     await page.waitForTimeout(1000);
   }
 });

@@ -288,7 +288,7 @@ export function Welcome() {
     isDe ? 'Animierte Manöver-Anleitungen (Einparken, Autobahn)' : 'Animated maneuver guides (Einparken, Autobahn)',
     isDe ? 'Prüfungsreife-Anzeige & Fehleranalyse' : 'Exam Readiness Score & Mistake Analysis',
     isDe ? 'Fahrlehrer PDF Berichtsexport' : 'Fahrlehrer PDF Report Exports',
-    isDe ? 'Kostenrechner und Gefahrenstellen' : 'Budget Estimator & Mistake Hotspots',
+    isDe ? 'Kostenrechner' : 'Budget Estimator',
     isDe ? 'Vollständiger Theorie-Lehrplan' : 'Full Theory Curriculum',
   ];
 

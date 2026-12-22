@@ -43,7 +43,7 @@ export function Header({ onSignOut, onTabChange }: HeaderProps) {
           </button>
           <div className="min-w-0">
             <button onClick={() => onTabChange?.('home')} tabIndex={-1} className="block">
-              <h1 className="truncate text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-none">DriveDE</h1>
+              <h1 className="truncate text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-none notranslate" translate="no">DriveDE</h1>
             </button>
             <div className="mt-1 flex items-center gap-1.5">
                 {onTrial ? (
@@ -52,14 +52,14 @@ export function Header({ onSignOut, onTabChange }: HeaderProps) {
                     className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm"
                   >
                     <Clock className="h-2.5 w-2.5" />
-                    <span className="notranslate">
+                    <span className="notranslate" translate="no">
                       {language === 'de' ? `TEST · ${trialDaysLeft}T` : `TRIAL · ${trialDaysLeft}d`}
                     </span>
                   </span>
                 ) : proActive ? (
                   <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">
                     <Crown className="h-2.5 w-2.5" />
-                    <span className="notranslate">PRO</span>
+                    <span className="notranslate" translate="no">PRO</span>
                   </span>
                 ) : null}
               {/* DRI-60: an anonymous account is one browser wipe away from being lost;

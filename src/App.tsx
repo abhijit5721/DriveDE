@@ -83,8 +83,6 @@ import { PathSelectorModal } from './components/auth/PathSelectorModal';
 import { CookieConsent } from './components/legal/CookieConsent';
 import { PrivacyConsentModal } from './components/legal/PrivacyConsentModal';
 import { TRANSLATIONS } from './data/translations';
-// Pulls in Leaflet (~150 KB); only needed when the hotspot map is opened.
-const HotspotMap = lazy(() => import('./components/dashboard/HotspotMap').then(m => ({ default: m.HotspotMap })));
 import { OnboardingTour } from './components/onboarding/OnboardingTour';
 import { SecureAccountPrompt } from './components/auth/SecureAccountSheet';
 import { FeedbackPrompt } from './components/feedback/FeedbackSheet';
@@ -122,7 +120,6 @@ export default function App() {
   const [showExamSimulation, setShowExamSimulation] = useState(false);
   const [showPathSelector, setShowPathSelector] = useState(false);
   const [showReadinessModal, setShowReadinessModal] = useState(false);
-  const [showHotspotMap, setShowHotspotMap] = useState(false);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
 
   const {
@@ -909,7 +906,6 @@ export default function App() {
             onDirectLessonSelect={handleDirectLessonSelect}
             onOpenAuth={handleOpenAuth}
             onOpenReadiness={() => setShowReadinessModal(true)}
-            onOpenHotspots={() => setShowHotspotMap(true)}
           />
         );
       case 'curriculum':
@@ -974,7 +970,7 @@ export default function App() {
           </Suspense>
         );
       default:
-        return <Dashboard onNavigate={handleNavigate} onChangePath={handleChangePath} onOpenPaywall={() => setShowPaywall(true)} onStartSimulation={() => setShowExamSimulation(true)} onDirectLessonSelect={handleDirectLessonSelect} onOpenAuth={handleOpenAuth} onOpenReadiness={() => setShowReadinessModal(true)} onOpenHotspots={() => setShowHotspotMap(true)} />;
+        return <Dashboard onNavigate={handleNavigate} onChangePath={handleChangePath} onOpenPaywall={() => setShowPaywall(true)} onStartSimulation={() => setShowExamSimulation(true)} onDirectLessonSelect={handleDirectLessonSelect} onOpenAuth={handleOpenAuth} onOpenReadiness={() => setShowReadinessModal(true)} />;
     }
   };
 
@@ -1104,12 +1100,6 @@ export default function App() {
             setSelectedLegalPage('privacy');
           }}
         />
-
-        {showHotspotMap && (
-          <Suspense fallback={null}>
-            <HotspotMap onClose={() => setShowHotspotMap(false)} />
-          </Suspense>
-        )}
       </div>
     );
   };

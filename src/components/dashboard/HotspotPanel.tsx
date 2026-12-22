@@ -48,7 +48,7 @@ export function HotspotPanel({ lat = 52.52, lng = 13.405, onOpenMap, onOpenPaywa
                 {t.dashboard.hotspots}
               </p>
               <span className="rounded-lg bg-amber-50/50 px-2.5 py-1 text-xs font-semibold border border-amber-500/20 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400">
-                Pro
+                <span className="notranslate" translate="no">Pro</span>
               </span>
             </div>
             <p className="text-sm font-medium leading-relaxed text-slate-500 dark:text-slate-400 line-clamp-2">

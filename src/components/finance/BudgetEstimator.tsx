@@ -301,7 +301,7 @@ export function BudgetEstimator({ onOpenPaywall }: BudgetEstimatorProps) {
                   className="flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-xs font-bold text-white shadow-xl dark:bg-white dark:text-slate-900"
                 >
                   <Lock className="h-3 w-3" />
-                  PRO
+                  <span className="notranslate" translate="no">PRO</span>
                 </button>
              </div>
           )}
@@ -340,7 +340,7 @@ export function BudgetEstimator({ onOpenPaywall }: BudgetEstimatorProps) {
                   className="flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2 text-xs font-bold text-white shadow-xl dark:bg-white dark:text-slate-900"
                 >
                   <Lock className="h-3 w-3" />
-                  PRO
+                  <span className="notranslate" translate="no">PRO</span>
                 </button>
              </div>
           )}

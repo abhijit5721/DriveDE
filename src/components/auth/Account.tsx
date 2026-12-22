@@ -188,7 +188,7 @@ export function Account({ onOpenAuth, onSignOut, onDeleteAccount, onChangePath, 
               {isPremium && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">
                   <Crown className="h-3 w-3" />
-                  PRO
+                  <span className="notranslate" translate="no">PRO</span>
                 </span>
               )}
             </h2>

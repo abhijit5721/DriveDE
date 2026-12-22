@@ -86,7 +86,11 @@ export function TrialEndedModal({ onUpgrade, onDismiss }: TrialEndedModalProps) 
           data-testid="trial-ended-upgrade"
           className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 py-4 text-base font-bold text-white shadow-xl shadow-blue-600/25 transition hover:bg-blue-500 active:scale-[0.98]"
         >
-          {isDe ? 'Pro behalten' : 'Keep Pro'}
+          <span>
+            {isDe
+              ? <><span className="notranslate" translate="no">Pro</span> behalten</>
+              : <>Keep <span className="notranslate" translate="no">Pro</span></>}
+          </span>
           <ArrowRight className="h-5 w-5" />
         </button>
         <button

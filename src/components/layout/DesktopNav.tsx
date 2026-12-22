@@ -52,17 +52,17 @@ export function DesktopNav({ activeTab, onTabChange, onSignOut }: DesktopNavProp
           {/* Badge under the name, as in the phone header: logo + name + badge do not
               fit the 256 px sidebar in one row, so the badge wrapped (26 Sep). */}
           <div className="min-w-0 text-left">
-            <h2 className="text-xl font-bold leading-none tracking-tight text-slate-900 dark:text-white">DriveDE</h2>
+            <h2 className="text-xl font-bold leading-none tracking-tight text-slate-900 dark:text-white notranslate" translate="no">DriveDE</h2>
             <div className="mt-1.5 flex items-center gap-2">
               {onTrial ? (
                 <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">
                   <Clock className="h-2.5 w-2.5" />
-                  <span className="notranslate">{language === 'de' ? `TEST · ${trialDaysLeft}T` : `TRIAL · ${trialDaysLeft}d`}</span>
+                  <span className="notranslate" translate="no">{language === 'de' ? `TEST · ${trialDaysLeft}T` : `TRIAL · ${trialDaysLeft}d`}</span>
                 </span>
               ) : proActive ? (
                 <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-blue-600 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">
                   <Crown className="h-2.5 w-2.5" />
-                  PRO
+                  <span className="notranslate" translate="no">PRO</span>
                 </span>
               ) : null}
             </div>
@@ -107,7 +107,7 @@ export function DesktopNav({ activeTab, onTabChange, onSignOut }: DesktopNavProp
           ) : proActive ? (
             <div className="flex items-center gap-2 rounded-xl bg-blue-600 px-3 py-2.5 text-xs font-bold text-white">
               <Crown className="h-4 w-4" />
-              DriveDE <span className="notranslate">Pro</span> Member
+              <span className="notranslate" translate="no">DriveDE Pro</span> Member
             </div>
           ) : null}
 

@@ -2535,7 +2535,7 @@ export function Tracker({ onOpenPaywall }: TrackerProps) {
                                 </h5>
                                 {!proActive && (
                                   <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-600 dark:bg-amber-900/40 dark:text-amber-400">
-                                    PRO Analysis
+                                    <span className="notranslate" translate="no">PRO</span> Analysis
                                   </span>
                                 )}
                               </div>

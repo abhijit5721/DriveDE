@@ -18,7 +18,6 @@ import { ExamPlanCard } from './ExamPlanCard';
 import { TRANSLATIONS } from '../../data/translations';
 import { DrivingInsights } from './DrivingInsights';
 import { calculateTotalReadiness } from '../../utils/readiness';
-import { HotspotPanel } from './HotspotPanel';
 import packageJson from '../../../package.json';
 import { trackFunnel } from '../../services/AnalyticsService';
 
@@ -30,15 +29,12 @@ interface DashboardProps {
   onDirectLessonSelect: (lessonId: string) => void;
   onOpenAuth?: () => void;
   onOpenReadiness: () => void;
-  onOpenHotspots: () => void;
-  userLat?: number;
-  userLng?: number;
 }
 
 // Entrance animation plays once per session; repeat tab visits render statically.
 let dashboardIntroPlayed = false;
 
-export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimulation, onDirectLessonSelect, onOpenAuth, onOpenReadiness, onOpenHotspots, userLat = 52.52, userLng = 13.405 }: DashboardProps) {
+export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimulation, onDirectLessonSelect, onOpenAuth, onOpenReadiness }: DashboardProps) {
   const { language, userProgress, licenseType, isProActive, isOnTrial, getRemainingTrialDays, authStatus } = useAppStore();
   const proActive = isProActive();
   const onTrial = isOnTrial();
@@ -251,7 +247,7 @@ export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimu
                   <Crown className="h-6 w-6" />
                 </div>
                 <div className="text-left">
-                  <p className="text-base font-bold tracking-tight">DriveDE Pro</p>
+                  <p className="text-base font-bold tracking-tight"><span className="notranslate" translate="no">DriveDE Pro</span></p>
                   <p className="text-xs font-medium text-blue-100">
                     {t.dashboard.unlockPro}
                   </p>
@@ -346,16 +342,6 @@ export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimu
         <DrivingInsights onDirectLessonSelect={onDirectLessonSelect} />
       </div>
 
-      {/* Mistake Hotspots - Pro feature */}
-      <div className={introClass} style={introDelay(350)}>
-        <HotspotPanel
-          lat={userLat}
-          lng={userLng}
-          onOpenMap={onOpenHotspots}
-          onOpenPaywall={onOpenPaywall}
-        />
-      </div>
-
       {isUmschreibung && (
         <button
           onClick={() => onDirectLessonSelect('basics-0')}
@@ -375,7 +361,7 @@ export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimu
                 <div className="flex items-center gap-2">
                   {!proActive && (
                     <span className="inline-flex rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-semibold text-white">
-                      Pro
+                      <span className="notranslate" translate="no">Pro</span>
                     </span>
                   )}
                   <span className="inline-flex rounded-lg bg-emerald-100 dark:bg-emerald-900/50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
