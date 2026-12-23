@@ -8,9 +8,10 @@ import {
   appleMapsUrl,
   addCityWish,
   readCityWishes,
+  visibleSpotsForCity,
 } from './examSpots';
 import { EXAM_SCENARIOS } from './examScenarios';
-import { captureExamSpotsPreview, examSpotsVisible } from '../utils/examSpotsFlag';
+import { captureExamSpotsPreview, examSpotsVisible, isExamSpotsPreview } from '../utils/examSpotsFlag';
 
 const memoryStorage = () => {
   const m = new Map<string, string>();
@@ -104,18 +105,25 @@ describe('preview flag and wishes', () => {
     captureExamSpotsPreview();
   });
 
-  it('is hidden by default', () => {
-    expect(examSpotsVisible()).toBe(false);
+  it('is public without the preview, with approved spots only', () => {
+    window.history.replaceState({}, '', '/?spots=0');
+    captureExamSpotsPreview();
+    expect(isExamSpotsPreview()).toBe(false);
+    expect(examSpotsVisible()).toBe(true);
+    const spots = visibleSpotsForCity('hamburg');
+    expect(spots.length).toBeGreaterThan(0);
+    expect(spots.every((s) => s.approved)).toBe(true);
   });
 
   it('?spots=1 stores the flag and survives a rewritten URL, ?spots=0 clears it', () => {
     window.history.replaceState({}, '', '/?spots=1');
     captureExamSpotsPreview();
     window.history.replaceState({}, '', '/');
-    expect(examSpotsVisible()).toBe(true);
+    captureExamSpotsPreview();
+    expect(isExamSpotsPreview()).toBe(true);
     window.history.replaceState({}, '', '/?spots=0');
     captureExamSpotsPreview();
-    expect(examSpotsVisible()).toBe(false);
+    expect(isExamSpotsPreview()).toBe(false);
   });
 
   it('a wish is new once', () => {

@@ -306,7 +306,7 @@ export function Dashboard({ onNavigate, onChangePath, onOpenPaywall, onStartSimu
         </button>
       </div>
 
-      {/* Tricky exam spots: hidden until the founder approves it (see utils/examSpotsFlag) */}
+      {/* Tricky exam spots: public, switched by EXAM_SPOTS_PUBLIC (see utils/examSpotsFlag) */}
       {examSpotsVisible() && (
         <div className={introClass} style={introDelay(150)}>
           <button

@@ -4,12 +4,13 @@
  */
 
 /**
- * Switch for the "Tricky exam spots" feature. Hidden until the founder approves it:
- * flip EXAM_SPOTS_PUBLIC to true to ship it. Until then it can be previewed with ?spots=1
- * (and switched off again with ?spots=0). Kept apart from the spot data so App can read
- * the URL at start without pulling the data into the main bundle.
+ * Switch for the "Tricky exam spots" feature. Public since 2026-12-23; set EXAM_SPOTS_PUBLIC
+ * to false to hide it again. While public, the ?spots=1 preview only adds the unapproved
+ * draft spots, and ?spots=0 turns the preview off (it does not hide the public feature).
+ * Kept apart from the spot data so App can read the URL at start without pulling the data
+ * into the main bundle.
  */
-export const EXAM_SPOTS_PUBLIC = false;
+export const EXAM_SPOTS_PUBLIC = true;
 
 const PREVIEW_KEY = 'drivede_spots_preview';
 

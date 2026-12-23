@@ -46,9 +46,9 @@ describe('Maneuvers entry card', () => {
     useAppStore.setState({ language: 'de', examCity: null });
   });
 
-  it('shows no card by default', () => {
+  it('shows the card without preview', () => {
     render(<Maneuvers onLessonSelect={noop} />);
-    expect(screen.queryByTestId('exam-spots-card')).toBeNull();
+    expect(screen.getByTestId('exam-spots-card')).toBeTruthy();
   });
 
   it('shows the card in preview and opens the feature', () => {
@@ -81,9 +81,9 @@ describe('Dashboard spots card', () => {
     useAppStore.setState({ language: 'de', examCity: null });
   });
 
-  it('is hidden without the flag', () => {
+  it('is shown without preview', () => {
     render(<Dashboard {...props} onOpenExamSpots={noop} />);
-    expect(screen.queryByTestId('exam-spots-home-card')).toBeNull();
+    expect(screen.getByTestId('exam-spots-home-card')).toBeTruthy();
   });
 
   it('invites to pick a city when none is set, and opens the view', () => {
