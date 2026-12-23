@@ -38,6 +38,7 @@ const COPY = {
     fallback: 'Die Fahrersicht geht auf diesem Gerät nicht. Du siehst die Ansicht von oben.',
     loading: 'Fahrersicht wird geladen',
     you: 'Du',
+    skipped: (m: number) => `Etwa ${m} m übersprungen`,
     kmh: 'km/h',
     lookLeft: 'Blick nach links',
     shoulder: 'Schulterblick',
@@ -69,6 +70,7 @@ const COPY = {
     fallback: 'The driver\'s view does not work on this device. You are seeing the view from above.',
     loading: 'Loading the driver\'s view',
     you: 'You',
+    skipped: (m: number) => `About ${m} m skipped`,
     kmh: 'km/h',
     lookLeft: 'Looking left',
     shoulder: 'Shoulder check',
@@ -130,10 +132,12 @@ export default function SpotAnimation({ scene, language, streetViewHref }: Props
   const effectiveView = driverFailed ? 'top' : view;
   const activeGlance = clip.glances?.find((g) => time >= g.from && time <= g.to);
   const atEnd = time >= clip.duration - 1e-6;
-  // the marking the scene points at (short white line, cross on the ground, the road's own 30 sign with its plate, the 30 panel, the closed road sign) is ringed while the caption talks about it
-  const markInCaption = /kurze[nr]? wei(ß|ss)e[nr]? Strich|short white line|Kreuz auf dem Boden|cross on the ground|eigene[ns]? 30-Schild|own 30 sign|werktags 6 bis 22|drei Zusätze|three plates|Verbotsschild und der Zusatz|prohibition sign and the plate/i.test(`${caption.text.de} ${caption.text.en}`);
+  // the marking the scene points at (short white line, cross on the ground, the road's own 30 sign with its plate, the 30 panel, the closed road sign, the light in the turn) is ringed while the caption talks about it
+  const markInCaption = /kurze[nr]? wei(ß|ss)e[nr]? Strich|short white line|Kreuz auf dem Boden|cross on the ground|eigene[ns]? 30-Schild|own 30 sign|werktags 6 bis 22|drei Zusätze|three plates|Verbotsschild und der Zusatz|prohibition sign and the plate|Ampel kommt erst|light only comes/i.test(`${caption.text.de} ${caption.text.en}`);
 
   const me = state.cars.find((q) => q.role === 'learner');
+  // a part of the road that is left out: a short veil over the cut and a note for three seconds
+  const skip = clip.cars.find((q) => q.role === 'learner')?.skips?.find((q) => time >= q.t - 0.25 && time < q.t + 3);
   const blinkOn = Math.floor(state.t * 2.5) % 2 === 0;
   const showHud = started && effectiveView !== 'top' && !!me;
 
@@ -263,6 +267,12 @@ export default function SpotAnimation({ scene, language, streetViewHref }: Props
           <div className="pointer-events-none absolute left-2 top-2 rounded-full bg-slate-900/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm" data-testid="spot-glance-chip" aria-hidden="true">
             {activeGlance?.kind === 'shoulder' ? c.shoulder : state.glance > 0 ? c.lookLeft : c.lookRight}
           </div>
+        )}
+        {started && skip && (
+          <>
+            <div className="pointer-events-none absolute inset-0 bg-slate-900" style={{ opacity: Math.max(0, 1 - Math.abs(time - skip.t) / 0.25) }} aria-hidden="true" />
+            {time >= skip.t && <div className="pointer-events-none absolute inset-x-0 top-11 mx-auto w-fit rounded-full bg-slate-900/80 px-3 py-1 text-xs font-semibold text-white" data-testid="spot-skip">{c.skipped(Math.round(skip.metres / 10) * 10)}</div>}
+          </>
         )}
         {!started && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-900/55">

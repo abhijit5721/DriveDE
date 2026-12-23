@@ -54,6 +54,7 @@ import { buildVehicle, type VehicleModel, type VehicleType } from './spotCarMode
 import { buildCockpit, EYE_COCKPIT } from './spotCockpit';
 import { cobbleCanvas, crossingFlats, crossingGeometry } from './spotCrossing';
 import { facadeCanvas, facadeGeometry } from './spotFacade';
+import { buildFigure, type FigureModel } from './spotFigures';
 import { asphaltCanvas, blobCanvas, crownCards, FOG_COLOUR, grainCanvas, grassCanvas, lcg, leafCanvas, makeTexture, skyCanvas, treelineCanvas, wearCanvas, type LeafKind } from './spotLook';
 
 const CAR_HEX: Record<CarColour, string> = {
@@ -149,6 +150,8 @@ const CELL: Record<SignKind | 'bus' | `${SignKind}Back`, Cell> = {
   s274Kita: { x: 880, y: 664, w: 144, h: 360 }, s274KitaBack: { x: 720, y: 664, w: 144, h: 360 },
   // drawn only for a scene that has them (drawClosed), so the atlas of every other scene keeps each pixel and mipmap
   s250: { x: 0, y: 768, w: 128, h: 128 }, s2741: { x: 128, y: 768, w: 128, h: 128 }, plateAnlieger: { x: 256, y: 768, w: 256, h: 112 },
+  // drawn only for a scene with a green arrow plate (drawArrows)
+  s209: { x: 0, y: 896, w: 128, h: 128 }, s720: { x: 128, y: 896, w: 128, h: 128 }, s209Back: { x: 128, y: 128, w: 128, h: 128 }, s720Back: { x: 384, y: 128, w: 128, h: 128 },
   s250Back: { x: 128, y: 128, w: 128, h: 128 }, s2741Back: { x: 384, y: 128, w: 128, h: 128 }, plateAnliegerBack: { x: 256, y: 896, w: 256, h: 112 },
 };
 const SIGN_SIZE: Record<SignKind, [number, number]> = {
@@ -157,6 +160,7 @@ const SIGN_SIZE: Record<SignKind, [number, number]> = {
   s274: [0.8, 0.8], s274v50: [0.8, 0.8], s2742: [0.9, 0.9], plateWerktags: [0.8, 0.45],
   s274Kita: [1.0, 2.5],
   s250: [0.8, 0.8], s2741: [0.84, 0.84], plateAnlieger: [0.8, 0.35],
+  s209: [0.8, 0.8], s720: [0.5, 0.5],
 };
 
 function drawAtlas(ctx: CanvasRenderingContext2D) {
@@ -312,6 +316,23 @@ function drawClosed(ctx: CanvasRenderingContext2D) {
   at(CELL.plateAnliegerBack, () => panel(256, 112, '#8a919c'));
 }
 
+/** Right only (209, blue disc with a white arrow) and the green arrow plate (720, black plate with a green arrow), both pointing right. */
+function drawArrows(ctx: CanvasRenderingContext2D) {
+  const arrow = (hex: string) => {
+    ctx.fillStyle = hex;
+    ctx.fillRect(24, 55, 48, 18);
+    ctx.beginPath(); ctx.moveTo(106, 64); ctx.lineTo(66, 34); ctx.lineTo(66, 94); ctx.closePath(); ctx.fill();
+  };
+  ctx.save();
+  ctx.translate(CELL.s209.x, CELL.s209.y);
+  ctx.beginPath(); ctx.arc(64, 64, 58, 0, Math.PI * 2); ctx.fillStyle = '#0b5fb0'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+  arrow('#ffffff');
+  ctx.translate(CELL.s720.x - CELL.s209.x, CELL.s720.y - CELL.s209.y);
+  ctx.beginPath(); ctx.roundRect(4, 4, 120, 120, 8); ctx.fillStyle = '#0a0c0f'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#e8edf2'; ctx.stroke();
+  arrow('#12b34d');
+  ctx.restore();
+}
+
 /** A tube (cylinder pieces) through 3D points, merged into one geometry. */
 function tube(points: [number, number, number][], radius: number, hex: string, sides = 6): BufferGeometry[] {
   const out: BufferGeometry[] = [];
@@ -439,6 +460,7 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   }
   const ground = new Mesh(groundGeo, track(new MeshStandardMaterial({ map: grassTex, vertexColors: true, roughness: 1, metalness: 0 })));
   ground.position.y = -0.02;
+  if (sc.wide) ground.position.set(sc.topView[0] + sc.topView[2] / 2, -0.02, sc.topView[1] + sc.topView[3] / 2);
   ground.receiveShadow = true;
   scene.add(ground);
   flat(sc.roads, surface(asphaltTex, '#ffffff', 1), 0);
@@ -650,6 +672,7 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   if (actx) {
     drawAtlas(actx);
     if (sc.signs.some((q) => q.kind === 's250')) drawClosed(actx);
+    if (sc.signs.some((q) => q.kind === 's720')) drawArrows(actx);
   }
   const atlas = track(new CanvasTexture(atlasCanvas));
   atlas.colorSpace = SRGBColorSpace;
@@ -854,7 +877,24 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   const blobMat = track(new MeshBasicMaterial({ map: blobTex, transparent: true, opacity: 0.5, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }));
   const BODY_TYPES: VehicleType[] = ['hatch', 'sedan', 'suv'];
   let carIndex = 0;
-  clip.cars.filter((c) => c.role !== 'learner').forEach((c) => {
+  // people on foot and on a bicycle
+  const figures: { id: string; group: Group; legs: Mesh[]; model: FigureModel; x0: number; y0: number }[] = [];
+  const isFigure = (c: { vehicle?: string }) => c.vehicle === 'pedestrian' || c.vehicle === 'cyclist';
+  clip.cars.filter(isFigure).forEach((c) => {
+    const model = buildFigure(c.vehicle as 'pedestrian' | 'cyclist', CAR_HEX[c.colour]);
+    const group = new Group();
+    const mat = track(new MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.85, metalness: 0 }));
+    const legs = [1, -1].map((side) => {
+      const leg = new Mesh(model.leg, mat);
+      leg.position.set(model.hip[0], model.hip[1], model.hip[2] * side);
+      return leg;
+    });
+    track(model.leg);
+    [new Mesh(track(model.body), mat), ...legs].forEach((m) => { m.castShadow = true; group.add(m); });
+    scene.add(group);
+    figures.push({ id: c.id, group, legs, model, x0: c.path[0][0], y0: c.path[0][1] });
+  });
+  clip.cars.filter((c) => c.role !== 'learner' && !isFigure(c)).forEach((c) => {
     const bus = c.vehicle === 'bus';
     const van = c.vehicle === 'van';
     const model = modelOf(bus ? 'bus' : van ? 'van' : BODY_TYPES[carIndex++ % BODY_TYPES.length]);
@@ -925,6 +965,16 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
         attr.needsUpdate = true;
       }
     }
+    for (const f of figures) {
+      const c = st.cars.find((q) => q.id === f.id);
+      if (!c) continue;
+      f.group.visible = c.visible;
+      f.group.position.set(c.x, 0, -c.y);
+      f.group.rotation.y = c.heading;
+      const angle = c.speed > 0.1 ? Math.sin(Math.hypot(c.x - f.x0, c.y - f.y0) * f.model.perMetre) * f.model.swing : 0;
+      f.legs.forEach((l, i) => { l.rotation.z = i ? -angle : angle; });
+      if (c.visible) carKey += `${c.x.toFixed(2)},${c.y.toFixed(2)};`;
+    }
     // the shadow map is redrawn only when a car has moved
     if (carKey !== lastCarKey) { lastCarKey = carKey; renderer.shadowMap.needsUpdate = true; }
     const me = st.cars.find((c) => c.role === 'learner');
@@ -933,8 +983,9 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
       ring.position.set(me.x, ring.position.y, -me.y);
       sky.position.set(me.x, 0, -me.y);
       const z = -Math.round((me.y + Math.sin(me.heading) * 22) / 10) * 10;
-      if (z !== sun.target.position.z) {
-        sun.target.position.set(0, 0, z);
+      const x = sc.wide ? Math.round((me.x + Math.cos(me.heading) * 22) / 10) * 10 : 0;
+      if (z !== sun.target.position.z || x !== sun.target.position.x) {
+        sun.target.position.set(x, 0, z);
         sun.position.copy(SUN_DIR).multiplyScalar(110).add(sun.target.position);
         renderer.shadowMap.needsUpdate = true;
       }
@@ -951,8 +1002,9 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
       // in the cockpit the head anticipates the turn only a little, so the interior keeps its place in the picture
       const lookGain = cockpit ? 0.12 : 0.4;
       let yaw = 0;
+      const cut = (clip.cars.find((c) => c.role === 'learner')?.skips ?? []).reduce((at, q) => (q.t <= t ? q.t : at), 0); // never look back past a skipped part
       yawSamples.forEach((lag, i) => {
-        const q = lag === 0 ? me : stateAt(clip, Math.max(0, t - lag)).cars.find((c) => c.role === 'learner') ?? me;
+        const q = lag === 0 ? me : stateAt(clip, Math.max(cut, t - lag)).cars.find((c) => c.role === 'learner') ?? me;
         yaw += yawWeights[i] * wrapPi(q.heading + q.lookAhead * lookGain - (me.heading + me.lookAhead * lookGain));
       });
       // shoulder check in the cockpit: the head turns far enough to see the door, the side window and the B-pillar, and dips a little

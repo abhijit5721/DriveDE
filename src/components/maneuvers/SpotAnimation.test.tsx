@@ -207,6 +207,27 @@ describe('SpotAnimation', () => {
     expect(document.querySelectorAll('circle[fill="#ef4444"]')).toHaveLength(0);
   });
 
+  it('Bauerberg: date of the route under the animation, a note after each skipped part, people in the view from above, the last light ringed', () => {
+    mockMotion(false);
+    render(<SpotAnimation scene={getSpotScene('hamburg-bauerberg')!} language="de" />);
+    expect(screen.getByTestId('spot-credit')).toHaveTextContent(/^Stand der Strecke: März 2026\. © OpenStreetMap contributors$/);
+    fireEvent.click(screen.getByTestId('spot-clip-right'));
+    fireEvent.click(screen.getByTestId('spot-view-top'));
+    const rings = () => document.querySelectorAll('circle[stroke="#f59e0b"]').length;
+    const notes: string[] = [];
+    const ringed: string[] = [];
+    for (let i = 0; i < 12; i++) {
+      fireEvent.click(screen.getByTestId('spot-next'));
+      const note = screen.queryByTestId('spot-skip');
+      if (note) notes.push(note.textContent!);
+      if (rings()) ringed.push(screen.getByTestId('spot-caption').textContent!);
+    }
+    expect(notes).toEqual(['Etwa 190 m übersprungen', 'Etwa 200 m übersprungen']);
+    expect(ringed).toHaveLength(1);
+    expect(ringed[0]).toMatch(/Die Ampel kommt erst jetzt/);
+    expect(screen.getAllByTestId('spot-pedestrian').length).toBeGreaterThan(0);
+  });
+
   it('copes with a scene without any signals', () => {
     mockMotion(false);
     const base = getSpotScene('hamburg-august-macke-weg')!;
@@ -225,7 +246,7 @@ describe('SpotAnimation', () => {
 
   it('copy has no dashes in either language', () => {
     mockMotion(false);
-    for (const s of [scene, getSpotScene('hamburg-selgros-ausfahrt')!, getSpotScene('hamburg-august-macke-weg')!, getSpotScene('hamburg-holzmuehlenstrasse')!, getSpotScene('hamburg-berzeliusstrasse')!]) {
+    for (const s of [scene, getSpotScene('hamburg-selgros-ausfahrt')!, getSpotScene('hamburg-august-macke-weg')!, getSpotScene('hamburg-holzmuehlenstrasse')!, getSpotScene('hamburg-berzeliusstrasse')!, getSpotScene('hamburg-bauerberg')!]) {
       for (const lang of ['de', 'en'] as const) {
         const { container, unmount } = render(<SpotAnimation scene={s} language={lang} streetViewHref="https://example.com" />);
         expect(container.textContent).not.toMatch(/[\u2013\u2014]/);

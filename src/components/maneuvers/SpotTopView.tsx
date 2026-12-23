@@ -18,6 +18,9 @@ const CAR_IMG: Record<CarColour, string> = {
   navy: '/topdown-car-navy.png',
 };
 
+/** Jackets of the people in the scenes. */
+const PERSON: Partial<Record<CarColour, string>> = { navy: '#24407a', bordeaux: '#8e2b3a', green: '#2f9e5b' };
+
 const LAMP_COLOURS = { red: '#ef4444', yellow: '#fbbf24', green: '#22c55e' } as const;
 
 // svg y is flipped: svgY = -y. The data stays in world metres.
@@ -264,6 +267,14 @@ function SignIcon({ g, at }: { g: SceneSign; at: [number, number] }) {
       );
       break;
     }
+    case 's720':
+      body = (
+        <>
+          <rect x={-0.85} y={-0.85} width={1.7} height={1.7} rx={0.12} fill="#0a0c0f" stroke="#f8fafc" strokeWidth={0.12} />
+          <path d="M-0.55,0 H0.2 M0.05,-0.45 L0.6,0 L0.05,0.45 Z" stroke="#22c55e" strokeWidth={0.24} fill="#22c55e" />
+        </>
+      );
+      break;
     case 'dirMast':
       body = <rect x={-0.95} y={-0.65} width={1.9} height={1.3} rx={0.1} fill="#8a919c" stroke="#ffffff" strokeWidth={0.12} />;
       break;
@@ -281,6 +292,12 @@ function SignIcon({ g, at }: { g: SceneSign; at: [number, number] }) {
       <circle cx={g.x} cy={-g.y} r={0.22} fill="#475569" />
       <g transform={`translate(${x} ${-y})`}>
         {body}
+        {g.plate === 's209' && (
+          <g transform="translate(0 2)">
+            <circle r={0.9} fill="#2563eb" stroke="#ffffff" strokeWidth={0.14} />
+            <path d="M-0.5,0 H0.2 M0.1,-0.35 L0.55,0 L0.1,0.35 Z" stroke="#ffffff" strokeWidth={0.2} fill="#ffffff" />
+          </g>
+        )}
         {g.plate === 'plateWerktags' && (
           <>
             <rect x={-1.35} y={1.15} width={2.7} height={1.5} rx={0.12} fill="#ffffff" stroke="#111827" strokeWidth={0.1} />
@@ -348,6 +365,16 @@ function Car({ car, t, label, labelAt }: { car: CarState; t: number; label?: str
             <circle cx={-5.85} cy={side * 1.15} r={0.3} />
           </g>
         )}
+      </g>
+    );
+  }
+  if (car.vehicle === 'pedestrian' || car.vehicle === 'cyclist') {
+    // drawn a little larger than life, so that they are seen
+    return (
+      <g transform={`translate(${car.x} ${-car.y}) rotate(${deg}) scale(1.9)`} data-testid={`spot-${car.vehicle}`}>
+        {car.vehicle === 'cyclist' && <path d="M-0.9,0 H0.9 M0.45,-0.3 V0.3" stroke="#111827" strokeWidth={0.13} strokeLinecap="round" />}
+        <ellipse rx={0.24} ry={0.38} fill={PERSON[car.colour] ?? '#475569'} stroke="#ffffff" strokeWidth={0.08} />
+        <circle cx={0.04} r={0.17} fill="#e8b995" stroke="#3b2a20" strokeWidth={0.05} />
       </g>
     );
   }

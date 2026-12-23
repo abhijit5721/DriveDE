@@ -13,12 +13,16 @@ export const BUS_LENGTH = 12;
 export const BUS_WIDTH = 2.55;
 export const VAN_LENGTH = 5;
 export const VAN_WIDTH = 1.95;
+/** Length and width of the other vehicles and of people. */
+const SIZES: Record<NonNullable<CarSpec['vehicle']>, readonly [number, number]> = {
+  car: [CAR_LENGTH, CAR_WIDTH], bus: [BUS_LENGTH, BUS_WIDTH], van: [VAN_LENGTH, VAN_WIDTH], pedestrian: [0.5, 0.6], cyclist: [1.8, 0.6],
+};
 
 export interface CarState {
   id: string;
   role: CarSpec['role'];
   colour: CarSpec['colour'];
-  vehicle: 'car' | 'bus' | 'van';
+  vehicle: NonNullable<CarSpec['vehicle']>;
   length: number;
   width: number;
   arm: ArmId;
@@ -229,7 +233,8 @@ function motion(rt: CarRuntime, t: number): { s: number; v: number; a: number } 
 
 export function carStateAt(car: CarSpec, t: number): CarState {
   const rt = buildCar(car);
-  const { s, v, a } = motion(rt, t);
+  const { s: driven, v, a } = motion(rt, t);
+  const s = (car.skips ?? []).reduce((sum, q) => (t >= q.t ? sum + q.metres : sum), driven);
   const p = rt.path;
   const pos = pointAt(p, s);
   const heading = headingAt(p, s);
@@ -242,8 +247,8 @@ export function carStateAt(car: CarSpec, t: number): CarState {
     role: car.role,
     colour: car.colour,
     vehicle: car.vehicle ?? 'car',
-    length: car.vehicle === 'bus' ? BUS_LENGTH : car.vehicle === 'van' ? VAN_LENGTH : CAR_LENGTH,
-    width: car.vehicle === 'bus' ? BUS_WIDTH : car.vehicle === 'van' ? VAN_WIDTH : CAR_WIDTH,
+    length: SIZES[car.vehicle ?? 'car'][0],
+    width: SIZES[car.vehicle ?? 'car'][1],
     arm: car.arm,
     x: pos.x,
     y: pos.y,

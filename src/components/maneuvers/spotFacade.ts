@@ -125,6 +125,16 @@ export function facadeGeometry(blocks: readonly SceneBlock[]): BufferGeometry | 
         }
       }
     });
+    if (f.fascia) {
+      tint.set(f.fascia);
+      pts.forEach((p, i) => {
+        const q = pts[(i + 1) % pts.length];
+        const len = p.distanceTo(q);
+        const n = [(q.y - p.y) / len, 0, (p.x - q.x) / len] as const;
+        const [a, c] = [p, q].map((e) => [e.x + n[0] * 0.05, e.y + n[2] * 0.05]);
+        for (const [e, h] of [[a, b.h - 0.6], [c, b.h - 0.6], [c, b.h], [a, b.h - 0.6], [c, b.h], [a, b.h]] as const) vert(e[0], h, e[1], n, ...PLAIN);
+      });
+    }
     tint.set(f.roof ?? '#84807e');
     for (const t of ShapeUtils.triangulateShape(pts, [])) for (const k of t) vert(pts[k].x, b.h, pts[k].y, [0, 1, 0], ...PLAIN);
   }

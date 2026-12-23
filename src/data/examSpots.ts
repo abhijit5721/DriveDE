@@ -313,28 +313,29 @@ export const EXAM_SPOTS: ExamSpot[] = [
           en: 'At the end you run the red light',
         },
         why: {
-          de: 'Nach dem Zebrastreifen geht es nur nach rechts. Die Ampel an der Rennbahnstraße übersieht man leicht. Über Rot beendet die Prüfung sofort.',
-          en: 'After the zebra crossing you can only turn right. The light at Rennbahnstraße is easy to miss. Running a red light ends the exam at once.',
+          de: 'Nach dem Zebrastreifen musst du Vorfahrt gewähren und darfst nur nach rechts. Die Ampel kommt erst beim Abbiegen, deshalb übersieht man sie leicht. Über Rot beendet die Prüfung sofort.',
+          en: 'After the zebra crossing you must give way and may only turn right. The light only comes while you are turning, so it is easy to miss. Running a red light ends the exam at once.',
         },
         fix: {
           de: [
             'Lass Fußgänger am Zebrastreifen gehen.',
-            'Schau dann auf die Ampel.',
-            'Halt bei Rot an der Haltlinie.',
+            'Gewähre Radfahrern und Autos Vorfahrt.',
+            'Schau beim Abbiegen auf die Ampel und halte bei Rot an der Haltlinie.',
           ],
           en: [
             'Let pedestrians cross at the zebra crossing.',
-            'Then look at the light.',
-            'Stop at the stop line when it is red.',
+            'Give way to cyclists and cars.',
+            'Look at the light while you turn and stop at the stop line when it is red.',
           ],
         },
       },
     ],
     localTip: {
-      de: 'Rechts mündet das Ende einer Einbahnstraße, dort kommen Autos und Radfahrer heraus. Die Straße ist eng, halte genug Abstand zu parkenden Autos. Hier ist eine U-Bahn-Baustelle, die Lage kann sich ändern.',
-      en: 'On the right, the end of a one-way street joins, and cars and cyclists come out there. The street is narrow, so keep enough distance from parked cars. There is a metro building site here, so the layout may change.',
+      de: 'Rechts mündet das Ende einer Einbahnstraße, dort kommen Autos und Radfahrer heraus. Die Straße ist eng, halte genug Abstand zu parkenden Autos. Stand der Strecke: März 2026. Wegen der U-Bahn-Baustelle kann sich die Lage geändert haben.',
+      en: 'On the right, the end of a one-way street joins, and cars and cyclists come out there. The street is narrow, so keep enough distance from parked cars. Route as of March 2026. The layout may have changed because of the metro building site.',
     },
     scenarioId: 'gruenpfeil',
+    sceneId: 'hamburg-bauerberg',
   },
   {
     id: 'hamburg-holzmuehlenstrasse',

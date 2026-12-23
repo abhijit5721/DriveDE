@@ -26,14 +26,16 @@ export interface CarSpec {
   id: string;
   role: 'learner' | 'lead' | 'traffic';
   colour: CarColour;
-  /** Default is a car (4.4 m); a bus is 12 m long and 2.55 m wide, a van (always white) 5 m and 1.95 m. */
-  vehicle?: 'car' | 'bus' | 'van';
+  /** Default is a car (4.4 m); a bus is 12 m long and 2.55 m wide, a van (always white) 5 m and 1.95 m. People take `colour` as the colour of their jacket. */
+  vehicle?: 'car' | 'bus' | 'van' | 'pedestrian' | 'cyclist';
   /** Stands parked for the whole clip: no brake lights. */
   parked?: boolean;
   /** Arm whose stop line and signal this car obeys. */
   arm: ArmId;
   path: readonly PathPoint[];
   keys: readonly Keyframe[];
+  /** Long road: at time t the car goes on `metres` further along its path; that part is not shown and the player says so. `keys` count only the metres really driven. */
+  skips?: readonly { t: number; metres: number }[];
   indicators?: readonly { from: number; to: number; side: 'left' | 'right' }[];
 }
 
@@ -86,7 +88,7 @@ export interface SceneSignal {
   top: number;
 }
 
-export type SignKind = 's205' | 's222' | 's222l' | 's301' | 's306' | 's350' | 'chevron' | 'plateOest' | 'plateGlinder' | 'dirStack' | 'cityLimit' | 's267' | 'plateCyclePed' | 'dirMast' | 's274' | 's274v50' | 's2742' | 'plateWerktags' | 's274Kita' | 's250' | 's2741' | 'plateAnlieger';
+export type SignKind = 's205' | 's222' | 's222l' | 's301' | 's306' | 's350' | 'chevron' | 'plateOest' | 'plateGlinder' | 'dirStack' | 'cityLimit' | 's267' | 'plateCyclePed' | 'dirMast' | 's274' | 's274v50' | 's2742' | 'plateWerktags' | 's274Kita' | 's250' | 's2741' | 'plateAnlieger' | 's209' | 's720';
 export interface SceneSign {
   kind: SignKind;
   x: number;
@@ -113,7 +115,7 @@ export interface SceneSign {
 export interface SceneBlock { kind: 'building' | 'hedge'; poly: Poly; h: number; /** Windows and storeys instead of a plain wall (driver's view only). */ facade?: Facade }
 
 /** Wall colours (hex); `ground` = another colour for the ground floor, `balcony` = colour of balconies on the long walls. */
-export interface Facade { wall: string; brick?: boolean; ground?: string; balcony?: string; /** Roof colour (default grey). */ roof?: string }
+export interface Facade { wall: string; brick?: boolean; ground?: string; balcony?: string; /** Roof colour (default grey). */ roof?: string; /** Colour of a band along the top of the walls. */ fascia?: string }
 
 /** Level crossing with open barriers and dark signals: nothing moves. */
 export interface LevelCrossing {
@@ -145,6 +147,8 @@ export interface SpotScene {
    * the shadows and the far tree line move along too.
    */
   follow?: readonly [w: number, h: number];
+  /** The road also runs far to the east or west: ground and shadows are centred on it in that direction too (driver's view only). */
+  wide?: boolean;
   /** Asphalt pieces. */
   roads: readonly Poly[];
   /** Other surfaces drawn on top of the asphalt pieces. */
