@@ -247,12 +247,14 @@ export const EXAM_SPOTS: ExamSpot[] = [
           de: [
             'Beachte "Vorfahrt gewähren" beim Abbiegen.',
             'Schau nach dem Abbiegen sofort nach dem nächsten Tempo-Schild.',
-            'Bleib bei 30.',
+            'Lies auch das Zusatzschild: Die 30 gilt werktags von 6 bis 22 Uhr. Auch Samstag ist ein Werktag.',
+            'Bleib in dieser Zeit bei 30, bis das 50-Schild kommt.',
           ],
           en: [
             'Obey "give way" when you turn.',
             'Right after the turn, look for the next speed sign.',
-            'Stay at 30.',
+            'Read the plate below it too: the 30 applies on working days ("werktags") from 6:00 to 22:00. Saturday counts as a working day.',
+            'During these hours, stay at 30 until you reach the 50 sign.',
           ],
         },
       },
