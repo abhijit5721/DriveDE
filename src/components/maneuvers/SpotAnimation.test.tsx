@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { StrictMode } from 'react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import SpotAnimation from './SpotAnimation';
 import { getSpotScene } from '../../data/spotScenes';
 import { getSpot, streetViewUrl } from '../../data/examSpots';
@@ -201,5 +202,116 @@ describe('SpotAnimation', () => {
         unmount();
       }
     }
+  });
+});
+
+describe('SpotAnimation sound', () => {
+  const made: FakeAudio[] = [];
+  const param = () => ({ value: 0, setTargetAtTime: vi.fn(), setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() });
+
+  class FakeAudio {
+    state = 'suspended';
+    currentTime = 0;
+    destination = {};
+    gains: { gain: ReturnType<typeof param>; disconnect: ReturnType<typeof vi.fn> }[] = [];
+    oscillators: { stop: ReturnType<typeof vi.fn> }[] = [];
+    resume = vi.fn(async () => { this.state = 'running'; });
+    close = vi.fn(async () => { this.state = 'closed'; });
+    constructor() { made.push(this); }
+    private node() { return { connect: vi.fn(), disconnect: vi.fn() }; }
+    createGain() { const g = { ...this.node(), gain: param() }; this.gains.push(g); return g; }
+    createBiquadFilter() { return { ...this.node(), type: '', frequency: param() }; }
+    createDynamicsCompressor() { return { ...this.node(), threshold: param(), knee: param(), ratio: param(), attack: param(), release: param() }; }
+    createOscillator() {
+      const o = { ...this.node(), type: '', frequency: param(), onended: null as null | (() => void), start: vi.fn(), stop: vi.fn(() => o.onended?.()) };
+      this.oscillators.push(o);
+      return o;
+    }
+    // the engine gain is the second one made, after the master: its last target level
+    engineLevel() { return this.gains[1].gain.setTargetAtTime.mock.lastCall?.[0]; }
+  }
+
+  let frames: FrameRequestCallback[] = [];
+  const setup = () => {
+    made.length = 0;
+    frames = [];
+    mockMotion(false);
+    vi.stubGlobal('AudioContext', FakeAudio);
+    vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => frames.push(f));
+    vi.stubGlobal('cancelAnimationFrame', () => {});
+  };
+  const advance = () => act(() => { const due = frames; frames = []; due.forEach((f) => f(performance.now() + 50)); });
+  const button = () => screen.getByTestId('spot-sound');
+  const top = () => fireEvent.click(screen.getByTestId('spot-view-top'));
+
+  it('is off by default, labelled, and creates no audio context before the tap', () => {
+    setup();
+    render(<SpotAnimation scene={scene} language="de" />);
+    expect(button()).toHaveAttribute('aria-pressed', 'false');
+    expect(button()).toHaveAttribute('aria-label', 'Ton einschalten');
+    top();
+    fireEvent.click(screen.getByTestId('spot-play'));
+    advance();
+    expect(made).toHaveLength(0);
+  });
+
+  it('turns on inside the tap, survives clip and view changes, and turns off again', () => {
+    setup();
+    render(<StrictMode><SpotAnimation scene={scene} language="en" /></StrictMode>);
+    fireEvent.click(button());
+    expect(made).toHaveLength(1);
+    expect(made[0].resume).toHaveBeenCalled();
+    expect(made[0].close).not.toHaveBeenCalled();
+    top();
+    fireEvent.click(screen.getByTestId('spot-clip-mistake-2'));
+    expect(button()).toHaveAttribute('aria-pressed', 'true');
+    expect(button()).toHaveAttribute('aria-label', 'Turn sound off');
+    fireEvent.click(button());
+    expect(button()).toHaveAttribute('aria-pressed', 'false');
+    expect(made[0].close).toHaveBeenCalledTimes(1);
+    expect(made).toHaveLength(1);
+  });
+
+  it('sounds while playing and fades out on pause, slider and hidden page', () => {
+    setup();
+    render(<SpotAnimation scene={scene} language="de" />);
+    top();
+    fireEvent.click(button());
+    const play = () => { fireEvent.click(screen.getByTestId('spot-play')); advance(); };
+    play();
+    expect(made[0].engineLevel()).toBeGreaterThan(0);
+    fireEvent.click(screen.getByTestId('spot-play'));
+    expect(made[0].engineLevel()).toBe(0);
+    play();
+    expect(made[0].engineLevel()).toBeGreaterThan(0);
+    fireEvent.change(screen.getByTestId('spot-progress'), { target: { value: '3' } });
+    expect(made[0].engineLevel()).toBe(0);
+    play();
+    const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true);
+    act(() => { document.dispatchEvent(new Event('visibilitychange')); });
+    expect(made[0].engineLevel()).toBe(0);
+    hidden.mockRestore();
+  });
+
+  it('stops the oscillators, disconnects and closes on unmount', () => {
+    setup();
+    const { unmount } = render(<SpotAnimation scene={scene} language="de" />);
+    fireEvent.click(button());
+    unmount();
+    expect(made[0].oscillators.every((o) => o.stop.mock.calls.length === 1)).toBe(true);
+    expect(made[0].gains.every((g) => g.disconnect.mock.calls.length === 1)).toBe(true);
+    expect(made[0].close).toHaveBeenCalledTimes(1);
+  });
+
+  it('has no button without Web Audio, and drops it when the context cannot be made', () => {
+    mockMotion(false);
+    vi.stubGlobal('AudioContext', undefined);
+    const { unmount } = render(<SpotAnimation scene={scene} language="de" />);
+    expect(screen.queryByTestId('spot-sound')).toBeNull();
+    unmount();
+    vi.stubGlobal('AudioContext', class { constructor() { throw new Error('blocked'); } });
+    render(<SpotAnimation scene={scene} language="de" />);
+    fireEvent.click(button());
+    expect(screen.queryByTestId('spot-sound')).toBeNull();
   });
 });

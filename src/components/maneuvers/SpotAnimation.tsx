@@ -4,9 +4,10 @@
  */
 
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, ExternalLink, MapPin, Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink, MapPin, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import type { SpotScene } from '../../data/spotScenes/types';
 import { stateAt, stepTime } from '../../utils/spotTimeline';
+import { createSpotSound, spotSoundSupported, type SpotSound } from '../../utils/spotSound';
 import { cn } from '../../utils/cn';
 import SpotTopView from './SpotTopView';
 
@@ -28,6 +29,8 @@ const COPY = {
     replay: 'Noch einmal von vorn',
     prev: 'Voriger Schritt',
     next: 'Nächster Schritt',
+    soundOn: 'Ton einschalten',
+    soundOff: 'Ton ausschalten',
     progress: 'Fortschritt der Animation',
     step: (i: number, n: number) => `Schritt ${i} von ${n}`,
     still: 'Dein Gerät ist auf weniger Bewegung eingestellt. Mit den Pfeilen springst du von Schritt zu Schritt.',
@@ -57,6 +60,8 @@ const COPY = {
     replay: 'Replay from the start',
     prev: 'Previous step',
     next: 'Next step',
+    soundOn: 'Turn sound on',
+    soundOff: 'Turn sound off',
     progress: 'Animation progress',
     step: (i: number, n: number) => `Step ${i} of ${n}`,
     still: 'Your device is set to reduce motion. Use the arrows to jump from step to step.',
@@ -114,6 +119,10 @@ export default function SpotAnimation({ scene, language, streetViewHref }: Props
   const [time, setTime] = useState(0);
   const [driverFailed, setDriverFailed] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
+  // off on every visit; the audio context exists only while the sound is on
+  const [soundOn, setSoundOn] = useState(false);
+  const [canSound, setCanSound] = useState(spotSoundSupported);
+  const soundRef = useRef<SpotSound | null>(null);
 
   const clip = scene.clips.find((q) => q.id === clipId) ?? scene.clips[0];
   const state = useMemo(() => stateAt(clip, time), [clip, time]);
@@ -161,18 +170,41 @@ export default function SpotAnimation({ scene, language, streetViewHref }: Props
     return () => { document.removeEventListener('visibilitychange', onHide); io?.disconnect(); };
   }, []);
 
+  // the sound follows the playback: silent when paused, at the end, while dragging and in a hidden tab (all stop playing)
+  useEffect(() => {
+    if (playing) soundRef.current?.play(time, me?.speed ?? 0, clip.cars.find((q) => q.role === 'learner')?.indicators);
+    else soundRef.current?.silence();
+  }, [soundOn, playing, time, me?.speed, clip]);
+
+  useEffect(() => () => { soundRef.current?.close(); soundRef.current = null; }, []);
+
+  const toggleSound = () => {
+    if (soundRef.current) {
+      soundRef.current.close();
+      soundRef.current = null;
+      setSoundOn(false);
+      return;
+    }
+    soundRef.current = createSpotSound(); // must happen inside the tap
+    if (soundRef.current) setSoundOn(true);
+    else setCanSound(false);
+  };
+
   const begin = () => {
+    soundRef.current?.resume();
     setStarted(true);
     if (!reduced) setPlaying(true);
   };
   const togglePlay = () => {
     if (reduced) return;
     if (playing) { setPlaying(false); return; }
+    soundRef.current?.resume();
     if (atEnd) setTime(0);
     setStarted(true);
     setPlaying(true);
   };
   const replay = () => {
+    soundRef.current?.resume();
     setStarted(true);
     setTime(0);
     setPlaying(!reduced);
@@ -288,6 +320,11 @@ export default function SpotAnimation({ scene, language, streetViewHref }: Props
           </button>
         )}
         <button type="button" onClick={() => step(1)} aria-label={c.next} className={iconBtn} data-testid="spot-next"><SkipForward className="h-5 w-5" aria-hidden="true" /></button>
+        {!reduced && canSound && (
+          <button type="button" onClick={toggleSound} aria-label={soundOn ? c.soundOff : c.soundOn} aria-pressed={soundOn} className={iconBtn} data-testid="spot-sound">
+            {soundOn ? <Volume2 className="h-5 w-5" aria-hidden="true" /> : <VolumeX className="h-5 w-5" aria-hidden="true" />}
+          </button>
+        )}
       </div>
       <input
         type="range"
