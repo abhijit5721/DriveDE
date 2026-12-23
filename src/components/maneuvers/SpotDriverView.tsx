@@ -127,7 +127,7 @@ function flatGeometry(polys: readonly Poly[], h: number): BufferGeometry {
 
 // ---- sign atlas: own drawings (simple shapes, no copied artwork), front cells and grey backs
 const ATLAS_W = 1024;
-const ATLAS_H = 512;
+const ATLAS_H = 1024;
 interface Cell { x: number; y: number; w: number; h: number }
 const CELL: Record<SignKind | 'bus' | `${SignKind}Back`, Cell> = {
   s205: { x: 0, y: 0, w: 128, h: 128 }, s222: { x: 128, y: 0, w: 128, h: 128 }, s306: { x: 256, y: 0, w: 128, h: 128 }, s350: { x: 384, y: 0, w: 128, h: 128 },
@@ -143,10 +143,14 @@ const CELL: Record<SignKind | 'bus' | `${SignKind}Back`, Cell> = {
   // same outlines as signs that are already there: the grey backs are shared, the direction-sign mast is grey on both sides (no text)
   s267Back: { x: 128, y: 128, w: 128, h: 128 }, plateCyclePedBack: { x: 384, y: 128, w: 128, h: 128 },
   dirMast: { x: 640, y: 128, w: 128, h: 128 }, dirMastBack: { x: 640, y: 128, w: 128, h: 128 },
+  s274: { x: 0, y: 512, w: 128, h: 128 }, s274v50: { x: 128, y: 512, w: 128, h: 128 }, s2742: { x: 256, y: 512, w: 128, h: 128 },
+  s274Back: { x: 128, y: 128, w: 128, h: 128 }, s274v50Back: { x: 128, y: 128, w: 128, h: 128 }, s2742Back: { x: 384, y: 128, w: 128, h: 128 },
+  plateWerktags: { x: 384, y: 512, w: 256, h: 144 }, plateWerktagsBack: { x: 640, y: 512, w: 256, h: 144 },
 };
 const SIGN_SIZE: Record<SignKind, [number, number]> = {
   s205: [1.0, 1.0], s222: [0.8, 0.8], s222l: [0.8, 0.8], s301: [1.0, 1.0], s306: [0.9, 0.9], s350: [0.8, 0.8], chevron: [0.5, 1.2], dirStack: [1.5, 1.1], cityLimit: [1.2, 0.9], plateOest: [1.5, 0.28], plateGlinder: [1.5, 0.28],
   s267: [0.8, 0.8], plateCyclePed: [0.5, 0.5], dirMast: [1.7, 1.3],
+  s274: [0.8, 0.8], s274v50: [0.8, 0.8], s2742: [0.9, 0.9], plateWerktags: [0.8, 0.45],
 };
 
 function drawAtlas(ctx: CanvasRenderingContext2D) {
@@ -241,6 +245,32 @@ function drawAtlas(ctx: CanvasRenderingContext2D) {
     ctx.fillStyle = '#111827'; ctx.beginPath(); ctx.arc(96, 36, 7, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.moveTo(96, 48); ctx.lineTo(96, 72); ctx.lineTo(88, 96); ctx.moveTo(96, 72); ctx.lineTo(105, 96); ctx.moveTo(96, 53); ctx.lineTo(107, 64); ctx.stroke();
   });
+  // 274: speed limit, white disc with a red ring
+  const s274 = (cell: Cell, text: string) => at(cell, () => {
+    disc(); ctx.fillStyle = '#d4141c'; ctx.fill();
+    ctx.beginPath(); ctx.arc(64, 64, 44, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.fillStyle = '#111827'; ctx.font = 'bold 54px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 64, 67);
+  });
+  s274(CELL.s274, '30');
+  s274(CELL.s274v50, '50');
+  // 274.2: end of a 30 zone, white square with everything in grey, crossed out by dark diagonal bars
+  at(CELL.s2742, () => {
+    square(); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.clip();
+    ctx.beginPath(); ctx.arc(64, 52, 32, 0, Math.PI * 2); ctx.lineWidth = 9; ctx.strokeStyle = '#7f8792'; ctx.stroke();
+    ctx.fillStyle = '#7f8792'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = 'bold 34px sans-serif'; ctx.fillText('30', 64, 54);
+    ctx.font = 'bold 22px sans-serif'; ctx.fillText('ZONE', 64, 103);
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#1f2937';
+    for (const o of [-14, -7, 0, 7, 14]) { ctx.beginPath(); ctx.moveTo(8 + o, 120 + o); ctx.lineTo(120 + o, 8 + o); ctx.stroke(); }
+  });
+  // supplementary plate: working days, 6 to 22 h
+  const wide = () => { ctx.beginPath(); ctx.roundRect(4, 4, 248, 136, 10); };
+  at(CELL.plateWerktags, () => {
+    wide(); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#111827'; ctx.stroke();
+    ctx.fillStyle = '#111827'; ctx.font = 'bold 50px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('werktags', 128, 44, 228); ctx.fillText('6-22h', 128, 102, 228);
+  });
+  back('plateWerktags', wide);
   // road text BUS
   at(CELL.bus, () => { ctx.fillStyle = '#f4f6f8'; ctx.font = 'bold 118px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('BUS', 256, 66, 480); });
   void plate;
@@ -446,7 +476,7 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   {
     const bushTex = track(makeTexture(leafCanvas('full', 91), aniso, false));
     const bushMat = track(new MeshStandardMaterial({ map: bushTex, alphaTest: 0.5, side: DoubleSide, roughness: 1, metalness: 0, envMapIntensity: 0.5 }));
-    const spots = sc.woods.filter((_, i) => i % 3 === 0);
+    const spots = sc.woods.filter((q, i) => i % 3 === 0 && q.bush !== false);
     const bushes = new InstancedMesh(track(crownCards(4.4, 3.2, 1.5)), bushMat, spots.length);
     spots.forEach((q, i) => {
       const k = 0.9 + trng() * 0.8;
@@ -481,6 +511,22 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
     scene.add(ring);
   }
 
+  // ---- buildings and hedges: upright blocks on their ground outline
+  if (sc.blocks) {
+    const mats = {
+      building: [surface(null, '#8d9097', 0, 0.95), surface(null, '#d3c8b8', 0, 0.95)], // roof, walls
+      hedge: [surface(grassTex, '#7f9f62', 0, 1), surface(grassTex, '#6b8a52', 0, 1)],
+    };
+    for (const b of sc.blocks) {
+      const g = track(new ExtrudeGeometry(new Shape(b.poly.map(([x, y]) => new Vector2(x, y))), { depth: b.h, bevelEnabled: false }));
+      g.rotateX(-Math.PI / 2); // (x, y, height) to (x, height, -y)
+      const m = new Mesh(g, mats[b.kind]);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      scene.add(m);
+    }
+  }
+
   const poleGeo = track(new CylinderGeometry(0.08, 0.1, 7, 6));
   poleGeo.translate(0, 3.5, 0);
   const lampPoles = new InstancedMesh(poleGeo, lambert('#6b7686'), sc.lamps.length);
@@ -498,17 +544,19 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   scene.add(lampPoles, lampHeads);
 
   // neutral blue advertising mast, no logos or text
-  const mast = new Group();
-  const mastPole = new Mesh(track(new CylinderGeometry(0.3, 0.45, 18, 8)), lambert('#cfd6df'));
-  mastPole.position.y = 9;
-  const panel = new Mesh(track(new BoxGeometry(5.5, 7.5, 0.4)), lambert('#aeb6c1'));
-  panel.position.set(0, 16, 0);
-  const panelInner = new Mesh(track(new BoxGeometry(4.6, 5.8, 0.42)), lambert('#e3e7ec'));
-  panelInner.position.set(0, 16, 0);
-  mast.add(mastPole, panel, panelInner);
-  mast.position.set(sc.adMast.x, 0, -sc.adMast.y);
-  mast.rotation.y = -0.6;
-  scene.add(mast);
+  if (sc.adMast) {
+    const mast = new Group();
+    const mastPole = new Mesh(track(new CylinderGeometry(0.3, 0.45, 18, 8)), lambert('#cfd6df'));
+    mastPole.position.y = 9;
+    const panel = new Mesh(track(new BoxGeometry(5.5, 7.5, 0.4)), lambert('#aeb6c1'));
+    panel.position.set(0, 16, 0);
+    const panelInner = new Mesh(track(new BoxGeometry(4.6, 5.8, 0.42)), lambert('#e3e7ec'));
+    panelInner.position.set(0, 16, 0);
+    mast.add(mastPole, panel, panelInner);
+    mast.position.set(sc.adMast.x, 0, -sc.adMast.y);
+    mast.rotation.y = -0.6;
+    scene.add(mast);
+  }
 
   // power pylons (one merged lattice mast, instanced)
   const pylonGeo = track(mergeGeometries([
@@ -568,7 +616,10 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
     quad(CELL[sg.kind], 0.02, false);
     quad(CELL[`${sg.kind}Back` as `${SignKind}Back`], -0.02, true);
   };
-  sc.signs.forEach(addSign);
+  sc.signs.forEach((sg) => {
+    addSign(sg);
+    if (sg.plate) addSign({ ...sg, kind: sg.plate, z: sg.z - (SIGN_SIZE[sg.kind][1] + SIGN_SIZE[sg.plate][1]) / 2 - 0.03 });
+  });
   const signGeo = track(new BufferGeometry());
   signGeo.setAttribute('position', new Float32BufferAttribute(signPos, 3));
   signGeo.setAttribute('uv', new Float32BufferAttribute(signUv, 2));
@@ -683,9 +734,11 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   const poleMesh = new Mesh(track(mergeGeometries(poleParts)), track(new MeshStandardMaterial({ roughness: 0.6, metalness: 0.35, color: '#ffffff', vertexColors: true })));
   poleMesh.castShadow = true;
   scene.add(poleMesh);
-  const housingMesh = new Mesh(track(mergeGeometries(housingParts)), track(new MeshStandardMaterial({ roughness: 0.55, metalness: 0.1, color: '#ffffff', vertexColors: true, side: DoubleSide })));
-  housingMesh.castShadow = true;
-  scene.add(housingMesh);
+  if (housingParts.length > 0) { // none in a scene without signals
+    const housingMesh = new Mesh(track(mergeGeometries(housingParts)), track(new MeshStandardMaterial({ roughness: 0.55, metalness: 0.1, color: '#ffffff', vertexColors: true, side: DoubleSide })));
+    housingMesh.castShadow = true;
+    scene.add(housingMesh);
+  }
   poleParts.forEach((q) => q.dispose());
   housingParts.forEach((q) => q.dispose());
   const lampMats: Record<string, MeshBasicMaterial> = {};

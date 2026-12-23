@@ -28,6 +28,8 @@ export interface CarSpec {
   colour: CarColour;
   /** Default is a car (4.4 m); a bus is 12 m long and 2.55 m wide. */
   vehicle?: 'car' | 'bus';
+  /** Stands parked for the whole clip: no brake lights. */
+  parked?: boolean;
   /** Arm whose stop line and signal this car obeys. */
   arm: ArmId;
   path: readonly PathPoint[];
@@ -56,6 +58,7 @@ export interface ClipSpec {
   label: Bi;
   duration: number;
   cars: readonly CarSpec[];
+  /** Signal phases; empty in a scene without signals. */
   phases: readonly PhaseKey[];
   glances?: readonly Glance[];
   captions: readonly { t: number; text: Bi }[];
@@ -83,13 +86,15 @@ export interface SceneSignal {
   top: number;
 }
 
-export type SignKind = 's205' | 's222' | 's222l' | 's301' | 's306' | 's350' | 'chevron' | 'plateOest' | 'plateGlinder' | 'dirStack' | 'cityLimit' | 's267' | 'plateCyclePed' | 'dirMast';
+export type SignKind = 's205' | 's222' | 's222l' | 's301' | 's306' | 's350' | 'chevron' | 'plateOest' | 'plateGlinder' | 'dirStack' | 'cityLimit' | 's267' | 'plateCyclePed' | 'dirMast' | 's274' | 's274v50' | 's2742' | 'plateWerktags';
 export interface SceneSign {
   kind: SignKind;
   x: number;
   y: number;
   /** World angle of the face normal (the way the sign looks at its readers). */
   facing: number;
+  /** Supplementary plate right below the sign, on the same post. */
+  plate?: SignKind;
   /** Stands on its own post from the ground (otherwise it hangs on a signal mast). */
   post?: boolean;
   /** Tile of the street-view sheets that shows it. */
@@ -97,6 +102,9 @@ export interface SceneSign {
   /** Centre height in metres (driver's view only). */
   z: number;
 }
+
+/** Upright block on a ground outline: a building (plain walls, flat roof) or a clipped hedge. Height in metres (driver's view only). */
+export interface SceneBlock { kind: 'building' | 'hedge'; poly: Poly; h: number }
 
 /** A point on the road and the direction of travel across it. A car front crossing it needs green. */
 export interface StopLine { p: readonly [number, number]; n: readonly [number, number] }
@@ -136,8 +144,10 @@ export interface SpotScene {
   trees: readonly { x: number; y: number; r: number; broad: boolean }[];
   /** Driver's view only: street lamps (arm = direction of the arm, radians), trees with a height, a mast with a poster and far pylons. */
   lamps: readonly { x: number; y: number; arm: number }[];
-  woods: readonly { x: number; y: number; h: number; broad: boolean }[];
-  adMast: { x: number; y: number };
+  /** `bush: false` = a street tree, never with a bush at its foot. */
+  woods: readonly { x: number; y: number; h: number; broad: boolean; bush?: boolean }[];
+  adMast?: { x: number; y: number };
+  blocks?: readonly SceneBlock[];
   pylons: readonly { x: number; y: number; rot: number }[];
   stops: Record<ArmId, StopLine>;
   clips: readonly ClipSpec[];

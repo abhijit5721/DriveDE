@@ -247,7 +247,7 @@ export function carStateAt(car: CarSpec, t: number): CarState {
     y: pos.y,
     heading,
     speed: Math.max(v, 0),
-    brake: v < 0.12 || a < -0.7,
+    brake: !car.parked && (v < 0.12 || a < -0.7),
     indicator: ind ? ind.side : 'none',
     curvature,
     lookAhead: Math.max(-0.6, Math.min(0.6, wrapDelta(ahead - heading))),
@@ -255,7 +255,9 @@ export function carStateAt(car: CarSpec, t: number): CarState {
   };
 }
 
+/** Colour per arm. A clip without phases (no signals at the junction) reports red everywhere; nothing draws or obeys it. */
 export function signalsAt(clip: ClipSpec, t: number): Record<ArmId, SignalColour> {
+  if (clip.phases.length === 0) return { S: 'red', N: 'red', W: 'red', E: 'red' };
   let key = clip.phases[0];
   for (const k of clip.phases) if (k.t <= t) key = k;
   return { S: key.ns, N: key.ns, W: key.we, E: key.we };

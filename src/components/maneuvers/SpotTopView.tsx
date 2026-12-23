@@ -41,6 +41,7 @@ const StaticScene = memo(function StaticScene({ scene }: { scene: SpotScene }) {
         </g>
       ))}
       {scene.footpaths.map((q, i) => <polygon key={i} points={pts(q)} className="fill-[#d3d8df] dark:fill-[#566275]" />)}
+      {scene.blocks?.map((b, i) => <polygon key={i} points={pts(b.poly)} className={b.kind === 'hedge' ? 'fill-[#7fa86c] dark:fill-[#2f5a3a]' : 'fill-[#c9c2b6] stroke-[#a8a196] dark:fill-[#4a4f5a] dark:stroke-[#5d6370]'} strokeWidth={b.kind === 'hedge' ? 0 : 0.15} />)}
       {scene.roads.map((q, i) => <polygon key={i} points={pts(q)} className={ASPHALT} strokeWidth={0.05} />)}
       {scene.cuts.map((q, i) => <polygon key={i} points={pts(q)} className={GROUND} />)}
       {scene.islands.map((q, i) => <polygon key={i} points={pts(q)} className="fill-[#c4d9ab] dark:fill-[#27422f]" />)}
@@ -134,6 +135,26 @@ function SignIcon({ g, at }: { g: SceneSign; at: [number, number] }) {
         </>
       );
       break;
+    case 's274':
+    case 's274v50':
+      body = (
+        <>
+          <circle r={1.05} fill="#ffffff" />
+          <circle r={0.82} fill="#ffffff" stroke="#dc2626" strokeWidth={0.28} />
+          <text x={0} y={0.33} textAnchor="middle" fontSize={0.92} fontWeight={700} fill="#111827" fontFamily="inherit">{g.kind === 's274' ? '30' : '50'}</text>
+        </>
+      );
+      break;
+    case 's2742':
+      body = (
+        <>
+          <rect x={-0.95} y={-0.95} width={1.9} height={1.9} rx={0.15} fill="#ffffff" stroke="#475569" strokeWidth={0.1} />
+          <circle cy={-0.18} r={0.56} fill="none" stroke="#9ca3af" strokeWidth={0.18} />
+          <text x={0} y={0.06} textAnchor="middle" fontSize={0.66} fontWeight={700} fill="#9ca3af" fontFamily="inherit">30</text>
+          <path d="M-0.8,0.5 L0.5,-0.8 M-0.65,0.65 L0.65,-0.65 M-0.5,0.8 L0.8,-0.5" stroke="#1f2937" strokeWidth={0.08} fill="none" />
+        </>
+      );
+      break;
     case 'dirMast':
       body = <rect x={-0.95} y={-0.65} width={1.9} height={1.3} rx={0.1} fill="#8a919c" stroke="#ffffff" strokeWidth={0.12} />;
       break;
@@ -149,7 +170,15 @@ function SignIcon({ g, at }: { g: SceneSign; at: [number, number] }) {
     <g>
       <line x1={g.x} y1={-g.y} x2={x} y2={-y} stroke="#475569" strokeWidth={0.12} opacity={0.8} />
       <circle cx={g.x} cy={-g.y} r={0.22} fill="#475569" />
-      <g transform={`translate(${x} ${-y})`}>{body}</g>
+      <g transform={`translate(${x} ${-y})`}>
+        {body}
+        {g.plate === 'plateWerktags' && (
+          <>
+            <rect x={-1.35} y={1.15} width={2.7} height={1.5} rx={0.12} fill="#ffffff" stroke="#111827" strokeWidth={0.1} />
+            <text textAnchor="middle" fontSize={0.6} fontWeight={700} fill="#111827" fontFamily="inherit"><tspan x={0} y={1.8}>werktags</tspan><tspan x={0} y={2.45}>6-22h</tspan></text>
+          </>
+        )}
+      </g>
     </g>
   );
 }

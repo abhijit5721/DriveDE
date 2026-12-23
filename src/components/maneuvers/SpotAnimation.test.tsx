@@ -154,6 +154,36 @@ describe('SpotAnimation', () => {
     }
   });
 
+  it('copes with a scene that has two clips: two buttons, the heads of its pedestrian light, its own credit, a ring on the 30 sign with its plate', () => {
+    mockMotion(false);
+    render(<SpotAnimation scene={getSpotScene('hamburg-august-macke-weg')!} language="de" />);
+    expect(screen.getAllByRole('button').filter((b) => /^spot-clip-/.test(b.getAttribute('data-testid') ?? '')).map((b) => b.textContent)).toEqual(['Fehler 1', 'Richtig']);
+    expect(document.querySelectorAll('svg rect[fill="#0f172a"][stroke="#f8fafc"]')).toHaveLength(3);
+    expect(document.querySelector('[data-testid="spot-stage"] svg')).toHaveTextContent(/werktags6-22h/);
+    expect(screen.getByTestId('spot-credit')).toHaveTextContent(/^© OpenStreetMap contributors$/);
+    const rings = () => document.querySelectorAll('circle[stroke="#f59e0b"]').length;
+    expect(rings()).toBe(0);
+    fireEvent.click(screen.getByTestId('spot-clip-right'));
+    fireEvent.click(screen.getByTestId('spot-view-top'));
+    for (let i = 0; i < 4; i++) fireEvent.click(screen.getByTestId('spot-next'));
+    expect(screen.getByTestId('spot-caption')).toHaveTextContent(/eigenes 30-Schild/);
+    expect(rings()).toBe(1);
+    for (let i = 0; i < 2; i++) fireEvent.click(screen.getByTestId('spot-next'));
+    expect(screen.getByTestId('spot-caption')).toHaveTextContent(/werktags 6 bis 22 Uhr/);
+    expect(rings()).toBe(1);
+    for (let i = 0; i < 2; i++) fireEvent.click(screen.getByTestId('spot-next'));
+    expect(screen.getByTestId('spot-caption')).toHaveTextContent(/50-Schild/);
+    expect(rings()).toBe(0);
+  });
+
+  it('copes with a scene without any signals', () => {
+    mockMotion(false);
+    const base = getSpotScene('hamburg-august-macke-weg')!;
+    render(<SpotAnimation scene={{ ...base, signals: [], clips: base.clips.map((q) => ({ ...q, phases: [] })) }} language="de" />);
+    expect(document.querySelectorAll('svg rect[fill="#0f172a"][stroke="#f8fafc"]')).toHaveLength(0);
+    expect(screen.getByTestId('spot-caption')).toHaveTextContent(/Werktag/);
+  });
+
   it('with reduced motion offers no playback, only steps', () => {
     mockMotion(true);
     render(<SpotAnimation scene={scene} language="de" />);
@@ -164,7 +194,7 @@ describe('SpotAnimation', () => {
 
   it('copy has no dashes in either language', () => {
     mockMotion(false);
-    for (const s of [scene, getSpotScene('hamburg-selgros-ausfahrt')!]) {
+    for (const s of [scene, getSpotScene('hamburg-selgros-ausfahrt')!, getSpotScene('hamburg-august-macke-weg')!]) {
       for (const lang of ['de', 'en'] as const) {
         const { container, unmount } = render(<SpotAnimation scene={s} language={lang} streetViewHref="https://example.com" />);
         expect(container.textContent).not.toMatch(/[\u2013\u2014]/);

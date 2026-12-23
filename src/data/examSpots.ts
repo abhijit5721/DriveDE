@@ -144,12 +144,14 @@ export const EXAM_SPOTS: ExamSpot[] = [
         fix: {
           de: [
             'Fahr langsam bis in die Mitte, zum Kreuz auf dem Boden.',
+            'Links von dir ist eine Verkehrsinsel: Warte leicht schräg nach links.',
             'Warte, bis der Gegenverkehr geradeaus und alle Rechtsabbieger durch sind.',
             'Schau kurz nach rechts: Steht der Querverkehr noch?',
             'Achte auf Fußgänger und Radfahrer, dann biege ab.',
           ],
           en: [
             'Drive slowly to the middle, to the cross marked on the ground.',
+            'There is a traffic island on your left: wait slightly angled to the left.',
             'Wait until the oncoming straight traffic and all right-turners are through.',
             'Glance to the right: is the cross traffic still stopped?',
             'Check for pedestrians and cyclists, then turn.',
@@ -179,6 +181,10 @@ export const EXAM_SPOTS: ExamSpot[] = [
         },
       },
     ],
+    localTip: {
+      de: 'Leicht schräg mit Insel, gerade ohne Insel: Das ist ein Tipp von Fahrlehrern, keine Verkehrsregel.',
+      en: 'Slightly angled with an island, straight without one: this is a tip from driving instructors, not a traffic rule.',
+    },
     scenarioId: 'linksabbiegen-gegenverkehr',
     sceneId: 'hamburg-selgros-ausfahrt',
   },
@@ -261,6 +267,7 @@ export const EXAM_SPOTS: ExamSpot[] = [
       },
     ],
     scenarioId: 'tempo-30-zone',
+    sceneId: 'hamburg-august-macke-weg',
   },
   {
     id: 'hamburg-bauerberg',

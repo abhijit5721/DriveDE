@@ -157,20 +157,19 @@ describe('spot scene: Selgros exit', () => {
     const gapLine = -((noseOf(atLine).x - sl.p[0]) * sl.n[0] + (noseOf(atLine).y - sl.p[1]) * sl.n[1]);
     expect(gapLine).toBeGreaterThan(0.5);
     expect(gapLine).toBeLessThan(1.0);
-    // in the middle: standing, straight wheels, the large X half a metre in front of the bumper
+    // in the middle: standing, the large X half a metre in front of the bumper
     const turnStart = 20.4;
     const mid = car(clip, 16, 'learner');
     expect(mid.speed).toBeLessThan(0.05);
-    expect(Math.abs(mid.curvature)).toBeLessThan(0.02);
+    expect(Math.abs(mid.curvature)).toBeLessThan(0.04); // between the easing and the turn: hardly any steering in the path (radius over 25 m)
     const nose = noseOf(mid);
     const toEdge = vOf(nose.x, nose.y) - Math.max(...bigX.flat().map(([x, y]) => vOf(x, y)));
     expect(toEdge).toBeGreaterThan(0.25);
     expect(toEdge).toBeLessThan(0.75);
-    // the car stands straight and the X is slightly to its right (west, as it faces south), still inside its lane
-    expect(Math.abs(Math.cos(mid.heading) * 0.943 - Math.sin(mid.heading) * 0.334)).toBeLessThan(0.01);
+    // the X lies in front of the car and slightly to its right (west, as it faces south)
     const side = aOf(mid.x, mid.y) - aOf(MARK.x, MARK.y);
     expect(side).toBeGreaterThan(0.1);
-    expect(side).toBeLessThan(0.6);
+    expect(side).toBeLessThan(1.2);
     // every oncoming car (straight and right-turners) has passed the learner before the turn starts
     const oncoming = clip.cars.filter((c) => c.arm === 'S');
     expect(oncoming.filter((c) => c.path === clip.cars.find((q) => q.id === 'rt1')!.path).length).toBeGreaterThanOrEqual(1);
@@ -201,6 +200,52 @@ describe('spot scene: Selgros exit', () => {
     // the right-turners end in the right lane, beside the learner's lane
     const rt = car(clip, 15.5, 'rt2');
     expect(vOf(rt.x, rt.y)).toBeCloseTo(-9.95, 0);
+  });
+
+  it.each([['mistake-1', 0, 8.2, 8.9], ['right', 6.5, 16, 20.4]])('%s: straight at the line and past the island, then angled 10 to 16 degrees left before the X, then one smooth left turn', (id, tLine, tWait, tGo) => {
+    const clip = clipOf(id);
+    /** Degrees left of straight ahead (south in the main road frame). */
+    const leftOf = (c: CarState) => { const d = c.heading - (Math.atan2(0.943, 0.334) - Math.PI); return (Math.atan2(Math.sin(d), Math.cos(d)) * 180) / Math.PI; };
+    const line = car(clip, tLine, 'learner');
+    expect(line.speed).toBeLessThan(0.05);
+    expect(Math.abs(leftOf(line))).toBeLessThan(0.5);
+    const wait = car(clip, tWait, 'learner');
+    expect(wait.speed).toBeLessThan(0.05);
+    expect(leftOf(wait)).toBeGreaterThan(10);
+    expect(leftOf(wait)).toBeLessThan(16);
+    // no part of the car is on the X, but it stands close to it
+    const gap = Math.min(...carCorners(wait).map(([x, y]) => vOf(x, y))) - Math.max(...bigX.flat().map(([x, y]) => vOf(x, y)));
+    expect(gap).toBeGreaterThan(0.2);
+    expect(gap).toBeLessThan(0.75);
+    // the X is in front of the car: the two overlap across the lane
+    expect(Math.min(...carCorners(wait).filter(([x, y]) => vOf(x, y) < -2.5).map(([x, y]) => aOf(x, y)))).toBeLessThan(aOf(MARK.x, MARK.y) + 0.8);
+    let prev = car(clip, tLine, 'learner');
+    for (const t of frames(clip).filter((q) => q > tLine)) {
+      const c = car(clip, t, 'learner');
+      const rear = vOf(c.x - Math.cos(c.heading) * 2.2, c.y - Math.sin(c.heading) * 2.2);
+      if (rear > 8) expect(Math.abs(leftOf(c)), `past the island t=${t.toFixed(2)}`).toBeLessThan(0.5);
+      // the heading only ever turns left, in small steps, and the car moves where it points (no sideways slide)
+      expect(leftOf(c) - leftOf(prev), `t=${t.toFixed(2)}`).toBeGreaterThan(-0.05);
+      expect(leftOf(c) - leftOf(prev), `t=${t.toFixed(2)}`).toBeLessThan(2);
+      const step = Math.hypot(c.x - prev.x, c.y - prev.y);
+      if (step > 0.01) {
+        const slide = Math.atan2(c.y - prev.y, c.x - prev.x) - (c.heading + prev.heading) / 2;
+        expect(Math.abs(Math.atan2(Math.sin(slide), Math.cos(slide))), `slide t=${t.toFixed(2)}`).toBeLessThan(0.05);
+      }
+      // a turn a car can drive
+      expect(Math.abs(c.curvature)).toBeLessThan(0.21);
+      if (t > tWait && t < tGo) expect(leftOf(c)).toBeCloseTo(leftOf(wait), 1);
+      prev = c;
+    }
+    // the way for oncoming straight cars stays free by at least 1 m beside the waiting car
+    const reach = Math.max(...carCorners(wait).map(([x, y]) => aOf(x, y)));
+    for (const o of clip.cars.filter((q) => q.arm === 'S')) {
+      for (const t of frames(clip).filter((q) => q < tGo)) {
+        const c = car(clip, t, o.id);
+        if (!c.visible || vOf(c.x, c.y) < -8 || vOf(c.x, c.y) > 5) continue;
+        expect(Math.min(...carCorners(c).map(([x, y]) => aOf(x, y))) - reach, `${o.id} t=${t.toFixed(2)}`).toBeGreaterThan(1);
+      }
+    }
   });
 
   it('mistake 1: the learner turns as soon as the straight cars are through, and the oncoming right-turner has to brake hard', () => {
@@ -382,7 +427,7 @@ describe('spot scene: Selgros exit', () => {
         last = c.t;
         for (const lang of ['de', 'en'] as const) {
           expect(c.text[lang].length).toBeGreaterThan(10);
-          expect(c.text[lang].length).toBeLessThan(110);
+          expect(c.text[lang].length).toBeLessThan(120);
           expect(c.text[lang]).not.toMatch(/[\u2013\u2014]/);
         }
       });

@@ -348,17 +348,41 @@ const LANE_A = 0.55;
 const START_V = 52;
 const EAST_LEFT = -6.65; // eastbound, left lane after the junction
 const EAST_RIGHT = -9.95; // eastbound, right lane after the junction
-const WAIT_V = -1.4; // learner's centre while waiting at the large X (front bumper 0.5 m before its near edge at v = -4.1)
+// Waiting (instructor's video): with a traffic island on the left at the stop line the car stands slightly angled to the left in the
+// junction, front just before the large X; without an island it would stand straight. The angle is estimated from the picture (12 to 15).
+const WAIT_ANGLE = (13 * Math.PI) / 180;
+const WAIT_V = -1.35; // learner's centre while waiting (nose 0.6 m, right front corner 0.4 m before the near edge of the X at v = -4.1)
+const EASE_LEN = 4.4; // metres over which the car eases into that angle, long after its rear has passed the island tip
 const LINE_V = 17.7; // learner's centre at the stop line (front bumper 0.7 m before its near edge at v = 14.8)
+/** Share of a turn done after the share u of its length: the steering builds up and goes back over a quarter each, so there is no kink. */
+const turnShare = (u: number) => (u < 0.25 ? (u * u) / 0.375 : u > 0.75 ? 1 - ((1 - u) * (1 - u)) / 0.375 : (u - 0.125) / 0.75);
+/** A curve in the main road frame that starts at p; angles are left of the straight-ahead (south) direction, drop = metres towards south. */
+function curve(p: P, from: number, to: number, drop: number, n = 48): { pts: P[]; length: number } {
+  const dir = (i: number) => from + (to - from) * turnShare((i + 0.5) / n);
+  let mean = 0;
+  for (let i = 0; i < n; i++) mean += Math.cos(dir(i)) / n;
+  const length = drop / mean;
+  const pts: P[] = [];
+  let [a, v] = p;
+  for (let i = 0; i < n; i++) {
+    a += (Math.sin(dir(i)) * length) / n;
+    v -= (Math.cos(dir(i)) * length) / n;
+    pts.push([a, v]);
+  }
+  return { pts, length };
+}
+const EASE = curve([LANE_A, WAIT_V + EASE_LEN], 0, WAIT_ANGLE, EASE_LEN);
+const WAIT_P = EASE.pts[EASE.pts.length - 1];
+const TURN = curve(WAIT_P, WAIT_ANGLE, Math.PI / 2, WAIT_V - EAST_LEFT);
 /** Metres along the learner's path to a centre at v (straight part). */
 const sAt = (v: number) => START_V - v;
-const LEAVE = L(LANE_A, WAIT_V - 1); // one metre with straight wheels after the waiting spot
-const TURN_IN = L(11, EAST_LEFT);
-const T = 10;
+/** Metres along the learner's path to the waiting spot. */
+const S_WAIT = sAt(WAIT_V + EASE_LEN) + EASE.length;
 const LEFT_PATH: PathPoint[] = [
   pp(L(LANE_A, START_V)),
-  pp(LEAVE),
-  ...hermite(LEAVE, [-nM[0] * T, -nM[1] * T], TURN_IN, [eM[0] * T, eM[1] * T], 24).map(pp),
+  pp(L(LANE_A, WAIT_V + EASE_LEN)),
+  ...Ls(EASE.pts).map(pp),
+  ...Ls(TURN.pts).map(pp),
   pp(L(95, EAST_LEFT)),
 ];
 /** World x of a point on an east-bound lane (first crossing is on the eastward part for a > 20). */
@@ -404,7 +428,7 @@ const clip1: ClipSpec = {
   cars: [
     car({
       id: 'learner', role: 'learner', colour: 'red', arm: 'N', path: LEFT_PATH,
-      keys: [[0, sAt(LINE_V)], [2.3, sAt(LINE_V)], [7.4, sAt(WAIT_V)], [8.9, sAt(WAIT_V)], [13.6, ex(24)], [19, ex(70)]],
+      keys: [[0, sAt(LINE_V)], [2.3, sAt(LINE_V)], [7.4, S_WAIT], [8.9, S_WAIT], [13.6, ex(24)], [19, ex(70)]],
       indicators: [{ from: 0, to: 19, side: 'left' }],
     }),
     car({
@@ -475,7 +499,7 @@ const clip3: ClipSpec = {
   cars: [
     car({
       id: 'learner', role: 'learner', colour: 'red', arm: 'N', path: LEFT_PATH,
-      keys: [[0, 0], [1.0, 3], [5.8, sAt(LINE_V)], [7.3, sAt(LINE_V)], [12.6, sAt(WAIT_V)], [20.4, sAt(WAIT_V)], [26, ex(26)], [28, ex(42)]],
+      keys: [[0, 0], [1.0, 3], [5.8, sAt(LINE_V)], [7.3, sAt(LINE_V)], [12.6, S_WAIT], [20.4, S_WAIT], [26, ex(26)], [28, ex(42)]],
       indicators: [{ from: 1, to: 28, side: 'left' }],
     }),
     car({
@@ -511,7 +535,7 @@ const clip3: ClipSpec = {
     { t: 0, text: D('Du fährst vom Parkplatz zur Ampel und behältst sie schon jetzt im Blick.', 'You drive from the car park to the light and keep an eye on it already.') },
     { t: 2.8, text: D('Du nimmst die linke Spur für geradeaus und links. Die rechte Spur ist nur für rechts.', 'You take the left lane for straight on and left. The right lane is for turning right only.') },
     { t: 6.8, text: D('Grün. Du bist startklar und rollst langsam bis zum Kreuz auf dem Boden.', 'Green. You are ready and roll slowly to the cross on the ground.') },
-    { t: 12.6, text: D('Dort wartest du mit geraden Rädern. Die Autos von vorne fahren geradeaus durch.', 'You wait there with straight wheels. The oncoming cars drive straight through.') },
+    { t: 12, text: D('Links von dir ist eine Verkehrsinsel. Darum wartest du leicht schräg nach links und lässt die Autos von vorne durch.', 'There is a traffic island on your left. So you wait slightly angled to the left and let the oncoming cars through.') },
     { t: 14.6, text: D('Auch die Rechtsabbieger von vorne haben Vorrang. Du lässt sie fahren.', 'The oncoming right-turners also have priority. You let them go.') },
     { t: 16.6, text: D('Kurzer Blick nach rechts: Der Querverkehr steht noch.', 'A quick glance to the right: the cross traffic is still stopped.') },
     { t: 19.2, text: D('Schulterblick, auf Fußgänger und Radfahrer achten, dann biegst du in die linke Spur ab.', 'Shoulder check, watch for pedestrians and cyclists, then turn into the left lane.') },
