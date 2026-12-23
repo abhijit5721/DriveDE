@@ -125,7 +125,7 @@ export function facadeGeometry(blocks: readonly SceneBlock[]): BufferGeometry | 
         }
       }
     });
-    tint.set('#84807e');
+    tint.set(f.roof ?? '#84807e');
     for (const t of ShapeUtils.triangulateShape(pts, [])) for (const k of t) vert(pts[k].x, b.h, pts[k].y, [0, 1, 0], ...PLAIN);
   }
   if (pos.length === 0) return undefined;

@@ -4,7 +4,7 @@
  */
 
 import { memo, useId, useMemo, type ReactElement } from 'react';
-import { arrowPolygons, layoutSignIcons, type CarColour, type Poly, type SceneSign, type SceneSignal, type SignalColour, type SpotScene } from '../../data/spotScenes/types';
+import { arrowPolygons, layoutSignIcons, PROP_SIZE, type CarColour, type LevelCrossing, type Poly, type SceneProp, type SceneSign, type SceneSignal, type SignalColour, type SpotScene } from '../../data/spotScenes/types';
 import { litLamps, type CarState, type TimelineState } from '../../utils/spotTimeline';
 
 const CAR_IMG: Record<CarColour, string> = {
@@ -43,6 +43,7 @@ const StaticScene = memo(function StaticScene({ scene }: { scene: SpotScene }) {
       {scene.footpaths.map((q, i) => <polygon key={i} points={pts(q)} className="fill-[#d3d8df] dark:fill-[#566275]" />)}
       {scene.blocks?.map((b, i) => <polygon key={i} points={pts(b.poly)} className={b.kind === 'hedge' ? 'fill-[#7fa86c] dark:fill-[#2f5a3a]' : 'fill-[#c9c2b6] stroke-[#a8a196] dark:fill-[#4a4f5a] dark:stroke-[#5d6370]'} strokeWidth={b.kind === 'hedge' ? 0 : 0.15} />)}
       {scene.roads.map((q, i) => <polygon key={i} points={pts(q)} className={ASPHALT} strokeWidth={0.05} />)}
+      {scene.surfaces?.map((q, i) => <polygon key={i} points={pts(q.poly)} className={q.kind === 'cobble' ? 'fill-[#7f7a75] dark:fill-[#46413d]' : 'fill-[#bdb8ae] dark:fill-[#5b574f]'} />)}
       {scene.cuts.map((q, i) => <polygon key={i} points={pts(q)} className={GROUND} />)}
       {scene.islands.map((q, i) => <polygon key={i} points={pts(q)} className="fill-[#c4d9ab] dark:fill-[#27422f]" />)}
       {scene.kerbPaths.map((path, i) => <polyline key={i} points={pts(path)} fill="none" stroke="#e2e8f0" strokeWidth={0.18} strokeLinejoin="round" opacity={0.7} />)}
@@ -52,9 +53,75 @@ const StaticScene = memo(function StaticScene({ scene }: { scene: SpotScene }) {
       {scene.lines.map((q, i) => <polygon key={i} points={pts(q)} fill="#f8fafc" opacity={0.92} />)}
       {scene.stopLines.map((q, i) => <polygon key={i} points={pts(q)} fill="#ffffff" />)}
       {arrows.map((poly, i) => <polygon key={i} points={pts(poly)} fill="#f8fafc" opacity={0.92} />)}
+      {scene.crossing && <Crossing c={scene.crossing} />}
+      {scene.props?.map((q, i) => <Prop key={i} p={q} />)}
     </g>
   );
 });
+
+/** Track with sleepers, the flush panel in the road, and masts with an upright barrier, a dark signal and the cross. */
+function Crossing({ c }: { c: LevelCrossing }) {
+  const line = pts(c.track);
+  return (
+    <g>
+      <polyline points={line} fill="none" stroke="#8b8378" strokeWidth={3} />
+      <polyline points={line} fill="none" stroke="#5f574e" strokeWidth={2.4} strokeDasharray="0.26 0.4" />
+      <polygon points={pts(c.deck)} fill="#6f7681" />
+      <polyline points={line} fill="none" stroke="#e5e7eb" strokeWidth={1.66} />
+      <polyline points={line} fill="none" stroke="#7a736a" strokeWidth={1.3} />
+      <clipPath id="spot-deck"><polygon points={pts(c.deck)} /></clipPath>
+      <polyline points={line} fill="none" stroke="#6f7681" strokeWidth={1.3} clipPath="url(#spot-deck)" />
+      {c.masts.map((m, i) => {
+        // the driver's right, seen by the drivers it faces
+        const rx = -Math.sin(m.facing);
+        const ry = Math.cos(m.facing);
+        const heads = [[m.x, m.y], ...(m.arm ? [[m.x - rx * m.arm, m.y - ry * m.arm]] : [])];
+        return (
+          <g key={i}>
+            {m.arm && <line x1={m.x} y1={-m.y} x2={heads[1][0]} y2={-heads[1][1]} stroke="#475569" strokeWidth={0.16} />}
+            <circle cx={m.x} cy={-m.y} r={0.3} fill="#475569" stroke="#f8fafc" strokeWidth={0.1} />
+            {/* open barrier: seen from above it is only its foot */}
+            <rect x={m.x + rx * 0.75 - 0.4} y={-(m.y + ry * 0.75) - 0.4} width={0.8} height={0.8} rx={0.1} fill="#ffffff" stroke="#dc2626" strokeWidth={0.22} />
+            {heads.map(([x, y], k) => (
+              <g key={k} transform={`translate(${x} ${-y - (k === 0 ? 1.4 : 0)})`}>
+                <rect x={-0.5} y={-0.85} width={1} height={1.7} rx={0.15} fill="#0b0f16" stroke="#ffffff" strokeWidth={0.14} />
+                <circle cy={-0.38} r={0.26} fill="#5a2a2a" />
+                <circle cy={0.38} r={0.26} fill="#57491f" />
+              </g>
+            ))}
+            {m.cross && (
+              <g transform={`translate(${m.x + rx * 2} ${-(m.y + ry * 2)})`} fill="none" strokeWidth={0.36}>
+                <path d="M-0.8,-0.8 L0.8,0.8 M0.8,-0.8 L-0.8,0.8" stroke="#dc2626" />
+                <path d="M-0.42,-0.42 L0.42,0.42 M0.42,-0.42 L-0.42,0.42" stroke="#ffffff" />
+              </g>
+            )}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+function Prop({ p }: { p: SceneProp }) {
+  const [l, w] = PROP_SIZE[p.kind];
+  return (
+    <g transform={`translate(${p.x} ${-p.y}) rotate(${(-p.heading * 180) / Math.PI})`}>
+      <rect x={-l / 2 + 0.2} y={-w / 2 + 0.3} width={l} height={w} rx={0.2} fill="#0f172a" opacity={0.25} />
+      {p.kind === 'skip' ? (
+        <>
+          <rect x={-l / 2} y={-w / 2} width={l} height={w} rx={0.15} fill="#7c2320" />
+          <rect x={-l / 2 + 0.3} y={-w / 2 + 0.25} width={l - 0.6} height={w - 0.5} fill="#4a1513" />
+        </>
+      ) : (
+        <>
+          <rect x={-l / 2} y={-w / 2} width={l - 2} height={w} rx={0.12} fill="#e2e5e9" stroke="#94a3b8" strokeWidth={0.1} />
+          <rect x={l / 2 - 1.8} y={-w / 2 + 0.05} width={1.8} height={w - 0.1} rx={0.3} fill="#5b6f8c" />
+          <rect x={l / 2 - 0.6} y={-w / 2 + 0.25} width={0.4} height={w - 0.5} rx={0.1} fill="#1e2c3a" />
+        </>
+      )}
+    </g>
+  );
+}
 
 /** Signal head with the live colour. The learner's own heads are a little larger. */
 function Signal({ g, colour }: { g: SceneSignal; colour: SignalColour }) {
@@ -166,6 +233,31 @@ function SignIcon({ g, at }: { g: SceneSign; at: [number, number] }) {
               <circle r={0.78} fill="#ffffff" stroke="#dc2626" strokeWidth={0.26} />
               <text x={0} y={0.33} textAnchor="middle" fontSize={0.92} fontWeight={700} fill="#111827" fontFamily="inherit">30</text>
               <text textAnchor="middle" fontSize={0.52} fontWeight={700} fill="#111827" fontFamily="inherit"><tspan x={0} y={1.55}>150 m</tspan><tspan x={0} y={2.1}>Mo-Fr</tspan><tspan x={0} y={2.65}>6-19 h</tspan></text>
+            </>
+          )}
+        </g>
+      );
+      break;
+    }
+    case 's250': {
+      // closed road; with the zone sign above and the plate below it, it is drawn larger and moved away from the road; alone, it stands to the left of its signal mast
+      const k = g.scale ?? 1;
+      const d = g.plate ? 1.4 : -2;
+      body = (
+        <g transform={`translate(${-Math.sin(g.facing) * d} ${-Math.cos(g.facing) * d}) scale(${k})`}>
+          <circle r={1.02} fill="#ffffff" />
+          <circle r={0.78} fill="#ffffff" stroke="#dc2626" strokeWidth={0.32} />
+          {g.above === 's2741' && (
+            <>
+              <rect x={-0.95} y={-3} width={1.9} height={1.9} rx={0.12} fill="#ffffff" stroke="#111827" strokeWidth={0.08} />
+              <circle cy={-2.22} r={0.5} fill="none" stroke="#dc2626" strokeWidth={0.16} />
+              <text textAnchor="middle" fontWeight={700} fill="#111827" fontFamily="inherit"><tspan x={0} y={-2.02} fontSize={0.55}>30</tspan><tspan x={0} y={-1.22} fontSize={0.4}>ZONE</tspan></text>
+            </>
+          )}
+          {g.plate === 'plateAnlieger' && (
+            <>
+              <rect x={-1.3} y={1.12} width={2.6} height={1.4} rx={0.1} fill="#ffffff" stroke="#111827" strokeWidth={0.08} />
+              <text textAnchor="middle" fontSize={0.58} fontWeight={700} fill="#111827" fontFamily="inherit"><tspan x={0} y={1.72}>Anlieger</tspan><tspan x={0} y={2.32}>frei</tspan></text>
             </>
           )}
         </g>

@@ -86,7 +86,7 @@ export interface SceneSignal {
   top: number;
 }
 
-export type SignKind = 's205' | 's222' | 's222l' | 's301' | 's306' | 's350' | 'chevron' | 'plateOest' | 'plateGlinder' | 'dirStack' | 'cityLimit' | 's267' | 'plateCyclePed' | 'dirMast' | 's274' | 's274v50' | 's2742' | 'plateWerktags' | 's274Kita';
+export type SignKind = 's205' | 's222' | 's222l' | 's301' | 's306' | 's350' | 'chevron' | 'plateOest' | 'plateGlinder' | 'dirStack' | 'cityLimit' | 's267' | 'plateCyclePed' | 'dirMast' | 's274' | 's274v50' | 's2742' | 'plateWerktags' | 's274Kita' | 's250' | 's2741' | 'plateAnlieger';
 export interface SceneSign {
   kind: SignKind;
   x: number;
@@ -95,6 +95,10 @@ export interface SceneSign {
   facing: number;
   /** Supplementary plate right below the sign, on the same post. */
   plate?: SignKind;
+  /** Another sign right above it, on the same post. */
+  above?: SignKind;
+  /** Drawn this much larger than the other signs, so that it can be read from farther away (default 1). */
+  scale?: number;
   /** The learner sees only its back: the icon in the view from above is plain grey. */
   back?: boolean;
   /** Stands on its own post from the ground (otherwise it hangs on a signal mast). */
@@ -109,7 +113,23 @@ export interface SceneSign {
 export interface SceneBlock { kind: 'building' | 'hedge'; poly: Poly; h: number; /** Windows and storeys instead of a plain wall (driver's view only). */ facade?: Facade }
 
 /** Wall colours (hex); `ground` = another colour for the ground floor, `balcony` = colour of balconies on the long walls. */
-export interface Facade { wall: string; brick?: boolean; ground?: string; balcony?: string }
+export interface Facade { wall: string; brick?: boolean; ground?: string; balcony?: string; /** Roof colour (default grey). */ roof?: string }
+
+/** Level crossing with open barriers and dark signals: nothing moves. */
+export interface LevelCrossing {
+  /** Centre line of the single track. */
+  track: Poly;
+  /** Flush panel where the road crosses the track. */
+  deck: Poly;
+  /** `facing` = towards the drivers it is meant for. Every mast has an upright barrier; `cross` = St Andrew's cross (201) under its signal, `arm` = arm of this length over the lane, with a second signal and cross. */
+  masts: readonly { x: number; y: number; facing: number; cross?: boolean; arm?: number }[];
+  source: string;
+}
+
+/** A big thing standing on the road for the whole clip: a parked truck or a skip container. */
+export interface SceneProp { kind: 'truck' | 'skip'; x: number; y: number; heading: number }
+/** Length and width in metres. */
+export const PROP_SIZE: Record<SceneProp['kind'], readonly [number, number]> = { truck: [7.6, 2.4], skip: [4.6, 2] };
 
 /** A point on the road and the direction of travel across it. A car front crossing it needs green. */
 export interface StopLine { p: readonly [number, number]; n: readonly [number, number] }
@@ -127,6 +147,10 @@ export interface SpotScene {
   follow?: readonly [w: number, h: number];
   /** Asphalt pieces. */
   roads: readonly Poly[];
+  /** Other surfaces drawn on top of the asphalt pieces. */
+  surfaces?: readonly { kind: 'cobble' | 'paved'; poly: Poly }[];
+  crossing?: LevelCrossing;
+  props?: readonly SceneProp[];
   /** Ground coloured cutouts that round corners of the asphalt. */
   cuts: readonly Poly[];
   /** Grass islands and medians (drawn over the asphalt). */

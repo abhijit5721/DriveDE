@@ -195,6 +195,18 @@ describe('SpotAnimation', () => {
     expect(document.querySelector('[data-testid="spot-stage"] svg')).toHaveTextContent(/150 mMo-Fr6-19 h/);
   });
 
+  it('Berzeliusstraße: rings the closed road sign behind the crossing only while the caption names it; signals dark, plate readable', () => {
+    render(<SpotAnimation scene={getSpotScene('hamburg-berzeliusstrasse')!} language="de" />);
+    fireEvent.click(screen.getByTestId('spot-clip-right'));
+    fireEvent.click(screen.getByTestId('spot-view-top'));
+    const rings = () => document.querySelectorAll('circle[stroke="#f59e0b"]').length;
+    const seen: number[] = [rings()];
+    for (let i = 0; i < 4; i++) { fireEvent.click(screen.getByTestId('spot-next')); seen.push(rings()); }
+    expect(seen).toEqual([0, 0, 0, 1, 0]);
+    expect(document.querySelector('[data-testid="spot-stage"] svg')).toHaveTextContent(/30ZONEAnliegerfrei/);
+    expect(document.querySelectorAll('circle[fill="#ef4444"]')).toHaveLength(0);
+  });
+
   it('copes with a scene without any signals', () => {
     mockMotion(false);
     const base = getSpotScene('hamburg-august-macke-weg')!;
@@ -213,7 +225,7 @@ describe('SpotAnimation', () => {
 
   it('copy has no dashes in either language', () => {
     mockMotion(false);
-    for (const s of [scene, getSpotScene('hamburg-selgros-ausfahrt')!, getSpotScene('hamburg-august-macke-weg')!, getSpotScene('hamburg-holzmuehlenstrasse')!]) {
+    for (const s of [scene, getSpotScene('hamburg-selgros-ausfahrt')!, getSpotScene('hamburg-august-macke-weg')!, getSpotScene('hamburg-holzmuehlenstrasse')!, getSpotScene('hamburg-berzeliusstrasse')!]) {
       for (const lang of ['de', 'en'] as const) {
         const { container, unmount } = render(<SpotAnimation scene={s} language={lang} streetViewHref="https://example.com" />);
         expect(container.textContent).not.toMatch(/[\u2013\u2014]/);

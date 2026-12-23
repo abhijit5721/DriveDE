@@ -130,8 +130,8 @@ export default function SpotAnimation({ scene, language, streetViewHref }: Props
   const effectiveView = driverFailed ? 'top' : view;
   const activeGlance = clip.glances?.find((g) => time >= g.from && time <= g.to);
   const atEnd = time >= clip.duration - 1e-6;
-  // the marking the scene points at (short white line, cross on the ground, the road's own 30 sign with its plate, the 30 panel) is ringed while the caption talks about it
-  const markInCaption = /kurze[nr]? wei(ß|ss)e[nr]? Strich|short white line|Kreuz auf dem Boden|cross on the ground|eigene[ns]? 30-Schild|own 30 sign|werktags 6 bis 22|drei Zusätze|three plates/i.test(`${caption.text.de} ${caption.text.en}`);
+  // the marking the scene points at (short white line, cross on the ground, the road's own 30 sign with its plate, the 30 panel, the closed road sign) is ringed while the caption talks about it
+  const markInCaption = /kurze[nr]? wei(ß|ss)e[nr]? Strich|short white line|Kreuz auf dem Boden|cross on the ground|eigene[ns]? 30-Schild|own 30 sign|werktags 6 bis 22|drei Zusätze|three plates|Verbotsschild und der Zusatz|prohibition sign and the plate/i.test(`${caption.text.de} ${caption.text.en}`);
 
   const me = state.cars.find((q) => q.role === 'learner');
   const blinkOn = Math.floor(state.t * 2.5) % 2 === 0;

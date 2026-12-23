@@ -216,17 +216,18 @@ export const EXAM_SPOTS: ExamSpot[] = [
           de: [
             'Schau auch hinter den Bahnübergang: Rechts stehen dort das Verbotsschild und der Zusatz "Anlieger frei".',
             'Fahr dort nicht hinein. "Anlieger frei" gilt nur für Leute, die dort ein Ziel haben.',
-            'Sag dem Prüfer, dass die Straße gesperrt ist. Wende vor dem Bahnübergang, wenn es dort sicher und erlaubt ist.',
+            'Fahr nicht über die Haltlinie. Wende selbstständig vor dem Bahnübergang, wenn es dort sicher und erlaubt ist, und sag dem Prüfer kurz, warum.',
           ],
           en: [
             'Look beyond the level crossing too: on the right there are the prohibition sign and the plate "Anlieger frei" (residents only).',
             'Do not drive in there. "Anlieger frei" only applies to people who have a destination there.',
-            'Tell the examiner that the road is closed. Turn around before the level crossing if it is safe and allowed there.',
+            'Do not drive over the stop line. Turn around on your own before the level crossing if it is safe and allowed there, and briefly tell the examiner why.',
           ],
         },
       },
     ],
     scenarioId: 'bahnuebergang',
+    sceneId: 'hamburg-berzeliusstrasse',
   },
   {
     id: 'hamburg-august-macke-weg',

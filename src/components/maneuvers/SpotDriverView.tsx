@@ -52,6 +52,7 @@ import { arrowPolygons, type ArmId, type CarColour, type ClipSpec, type Poly, ty
 import { litLamps, stateAt } from '../../utils/spotTimeline';
 import { buildVehicle, type VehicleModel, type VehicleType } from './spotCarModels';
 import { buildCockpit, EYE_COCKPIT } from './spotCockpit';
+import { cobbleCanvas, crossingFlats, crossingGeometry } from './spotCrossing';
 import { facadeCanvas, facadeGeometry } from './spotFacade';
 import { asphaltCanvas, blobCanvas, crownCards, FOG_COLOUR, grainCanvas, grassCanvas, lcg, leafCanvas, makeTexture, skyCanvas, treelineCanvas, wearCanvas, type LeafKind } from './spotLook';
 
@@ -146,12 +147,16 @@ const CELL: Record<SignKind | 'bus' | `${SignKind}Back`, Cell> = {
   plateWerktags: { x: 384, y: 512, w: 256, h: 144 }, plateWerktagsBack: { x: 640, y: 512, w: 256, h: 144 },
   // in the far corner, so that the small mipmaps of the signs above stay as they are
   s274Kita: { x: 880, y: 664, w: 144, h: 360 }, s274KitaBack: { x: 720, y: 664, w: 144, h: 360 },
+  // drawn only for a scene that has them (drawClosed), so the atlas of every other scene keeps each pixel and mipmap
+  s250: { x: 0, y: 768, w: 128, h: 128 }, s2741: { x: 128, y: 768, w: 128, h: 128 }, plateAnlieger: { x: 256, y: 768, w: 256, h: 112 },
+  s250Back: { x: 128, y: 128, w: 128, h: 128 }, s2741Back: { x: 384, y: 128, w: 128, h: 128 }, plateAnliegerBack: { x: 256, y: 896, w: 256, h: 112 },
 };
 const SIGN_SIZE: Record<SignKind, [number, number]> = {
   s205: [1.0, 1.0], s222: [0.8, 0.8], s222l: [0.8, 0.8], s301: [1.0, 1.0], s306: [0.9, 0.9], s350: [0.8, 0.8], chevron: [0.5, 1.2], dirStack: [1.5, 1.1], cityLimit: [1.2, 0.9], plateOest: [1.5, 0.28], plateGlinder: [1.5, 0.28],
   s267: [0.8, 0.8], plateCyclePed: [0.5, 0.5], dirMast: [1.7, 1.3],
   s274: [0.8, 0.8], s274v50: [0.8, 0.8], s2742: [0.9, 0.9], plateWerktags: [0.8, 0.45],
   s274Kita: [1.0, 2.5],
+  s250: [0.8, 0.8], s2741: [0.84, 0.84], plateAnlieger: [0.8, 0.35],
 };
 
 function drawAtlas(ctx: CanvasRenderingContext2D) {
@@ -291,6 +296,22 @@ function drawAtlas(ctx: CanvasRenderingContext2D) {
   void plate;
 }
 
+/** Closed to all vehicles (250), start of a 30 zone (274.1) and the plate "Anlieger frei". */
+function drawClosed(ctx: CanvasRenderingContext2D) {
+  const at = (c: Cell, fn: () => void) => { ctx.save(); ctx.translate(c.x, c.y); fn(); ctx.restore(); };
+  const disc = (y: number, r: number, hex: string) => { ctx.beginPath(); ctx.arc(64, y, r, 0, Math.PI * 2); ctx.fillStyle = hex; ctx.fill(); };
+  const text = (t: string, x: number, y: number, px: number, max: number) => { ctx.fillStyle = '#111827'; ctx.font = `bold ${px}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y, max); };
+  const panel = (w: number, h: number, hex: string) => { ctx.beginPath(); ctx.roundRect(3, 3, w - 6, h - 6, 10); ctx.fillStyle = hex; ctx.fill(); };
+  at(CELL.s250, () => { disc(64, 60, '#d4141c'); disc(64, 42, '#ffffff'); });
+  at(CELL.s2741, () => {
+    panel(128, 128, '#ffffff'); ctx.lineWidth = 3; ctx.strokeStyle = '#111827'; ctx.stroke();
+    disc(50, 40, '#d4141c'); disc(50, 30, '#ffffff');
+    text('30', 64, 53, 38, 60); text('ZONE', 64, 109, 24, 100);
+  });
+  at(CELL.plateAnlieger, () => { panel(256, 112, '#ffffff'); ctx.lineWidth = 5; ctx.strokeStyle = '#111827'; ctx.stroke(); text('Anlieger', 128, 36, 46, 228); text('frei', 128, 80, 46, 228); });
+  at(CELL.plateAnliegerBack, () => panel(256, 112, '#8a919c'));
+}
+
 /** A tube (cylinder pieces) through 3D points, merged into one geometry. */
 function tube(points: [number, number, number][], radius: number, hex: string, sides = 6): BufferGeometry[] {
   const out: BufferGeometry[] = [];
@@ -421,11 +442,31 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   ground.receiveShadow = true;
   scene.add(ground);
   flat(sc.roads, surface(asphaltTex, '#ffffff', 1), 0);
+  if (sc.surfaces) {
+    const of = (kind: 'cobble' | 'paved') => sc.surfaces!.filter((q) => q.kind === kind).map((q) => q.poly);
+    flat(of('cobble'), surface(rep(track(makeTexture(cobbleCanvas(), aniso)), 1 / 3), '#ffffff', 2, 0.95), 0.003);
+    flat(of('paved'), surface(grainTex, '#a9a59d', 2, 0.95), 0.003);
+  }
   flat(sc.cuts, surface(grassTex, '#ffffff', 2, 1), 0.004);
   flat(sc.islands, surface(grassTex, '#d4e2bd', 3, 1), 0.01);
   flat(sc.footpaths, surface(grainTex, '#c3c8d0', 3, 1), 0.008);
   flat(sc.cycle, surface(grainTex, '#a35b50', 3, 0.95), 0.01);
   flat([...sc.crossings, ...sc.lines, ...sc.stopLines, ...sc.zebra, ...sc.arrows.flatMap((a) => arrowPolygons(a.kind, a.x, a.y, a.heading))], surface(wearTex, '#eceef0', 4, 0.7), 0.01);
+
+  // ---- level crossing and big things on the road: one merged mesh, plus the flat ballast and panel
+  if (sc.crossing) {
+    const { ballast, deck, grooves, tops } = crossingFlats(sc.crossing);
+    flat(ballast, surface(grainTex, '#7d756b', 3, 1), 0.006);
+    flat(deck, surface(grainTex, '#8b8e92', 5, 0.95), 0.012);
+    flat(grooves, lambert('#1f2124', 6), 0.013);
+    flat(tops, surface(null, '#e3e6ea', 7, 0.45), 0.014);
+  }
+  if (sc.crossing || sc.props) {
+    const m = new Mesh(track(crossingGeometry(sc.crossing, sc.props)), track(new MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: 0.7, metalness: 0.1 })));
+    m.castShadow = true;
+    m.receiveShadow = true;
+    scene.add(m);
+  }
 
   // ---- kerbs: straight pieces and corner arcs, all merged into one mesh
   const kerbs: BufferGeometry[] = [];
@@ -606,7 +647,10 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   atlasCanvas.width = ATLAS_W;
   atlasCanvas.height = ATLAS_H;
   const actx = atlasCanvas.getContext('2d');
-  if (actx) drawAtlas(actx);
+  if (actx) {
+    drawAtlas(actx);
+    if (sc.signs.some((q) => q.kind === 's250')) drawClosed(actx);
+  }
   const atlas = track(new CanvasTexture(atlasCanvas));
   atlas.colorSpace = SRGBColorSpace;
   atlas.anisotropy = 4;
@@ -615,7 +659,7 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   const signUv: number[] = [];
   const signIdx: number[] = [];
   const addSign = (sg: SceneSign) => {
-    const [w, h] = SIGN_SIZE[sg.kind];
+    const [w, h] = SIGN_SIZE[sg.kind].map((v) => v * (sg.scale ?? 1));
     const nx = Math.cos(sg.facing);
     const ny = Math.sin(sg.facing);
     const rx = -ny; // reader's right
@@ -640,7 +684,8 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   };
   sc.signs.forEach((sg) => {
     addSign(sg);
-    if (sg.plate) addSign({ ...sg, kind: sg.plate, z: sg.z - (SIGN_SIZE[sg.kind][1] + SIGN_SIZE[sg.plate][1]) / 2 - 0.03 });
+    if (sg.plate) addSign({ ...sg, kind: sg.plate, z: sg.z - ((SIGN_SIZE[sg.kind][1] + SIGN_SIZE[sg.plate][1]) / 2) * (sg.scale ?? 1) - 0.03 });
+    if (sg.above) addSign({ ...sg, kind: sg.above, z: sg.z + ((SIGN_SIZE[sg.kind][1] + SIGN_SIZE[sg.above][1]) / 2) * (sg.scale ?? 1) + 0.03 });
   });
   const signGeo = track(new BufferGeometry());
   signGeo.setAttribute('position', new Float32BufferAttribute(signPos, 3));
@@ -704,7 +749,7 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   });
   feet.forEach((f) => poleParts.push(...tube([[f.x, 0, -f.y], [f.x, f.top, -f.y]], 0.12, '#7b8594', 8)));
   sc.signs.filter((q) => q.post).forEach((q) => {
-    const [, h] = SIGN_SIZE[q.kind];
+    const h = q.above ? -SIGN_SIZE[q.kind][1] * (q.scale ?? 1) : SIGN_SIZE[q.kind][1]; // behind the lower sign up to the one above it
     poleParts.push(...tube([[q.x - Math.cos(q.facing) * 0.06, 0, -(q.y - Math.sin(q.facing) * 0.06)], [q.x - Math.cos(q.facing) * 0.06, q.z - h / 2 + 0.05, -(q.y - Math.sin(q.facing) * 0.06)]], 0.045, '#7b8594', 6));
   });
   interface LampRef { arm: ArmId; kind: 'red' | 'yellow' | 'green'; glow: Sprite; fx: number; fz: number; hx: number; hy: number; hz: number }
