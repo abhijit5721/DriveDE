@@ -359,13 +359,13 @@ export const EXAM_SPOTS: ExamSpot[] = [
         },
         fix: {
           de: [
-            'Lies alle Zusatzzeichen unter dem Schild.',
-            'Fahr 150 m lang 30.',
+            'Lies alle Zusatzzeichen unter dem Schild: Kindergarten, 150 m und Montag bis Freitag von 6 bis 19 Uhr.',
+            'Fahr in dieser Zeit 150 m lang 30.',
             'Danach gilt wieder 50, wenn kein anderes Schild steht.',
           ],
           en: [
-            'Read every plate under the sign.',
-            'Drive 30 for 150 m.',
+            'Read every plate under the sign: Kindergarten, 150 m and Monday to Friday, 6:00 to 19:00.',
+            'During these hours, drive 30 for 150 m.',
             'After that, 50 applies again unless another sign says otherwise.',
           ],
         },
