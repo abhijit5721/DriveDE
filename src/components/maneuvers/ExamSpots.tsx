@@ -45,6 +45,7 @@ const COPY = {
     tip: 'Tipp für diese Stelle (keine Regel)',
     streetView: 'In Street View ansehen',
     streetViewNote: 'Karten öffnen sich in einem neuen Tab. Erst beim Tippen wird etwas von Google oder Apple geladen.',
+    photoAgeNote: 'Die Bilder können älter sein. Neue Schilder fehlen dort manchmal.',
     googleMapsAria: 'In Google Maps öffnen',
     appleMapsAria: 'In Apple Maps öffnen',
     practise: 'Diese Situation üben',
@@ -75,6 +76,7 @@ const COPY = {
     tip: 'Tip for this spot (not a rule)',
     streetView: 'View in Street View',
     streetViewNote: 'Maps open in a new tab. Nothing is loaded from Google or Apple until you tap.',
+    photoAgeNote: 'The pictures can be older. New signs are sometimes missing there.',
     googleMapsAria: 'Open in Google Maps',
     appleMapsAria: 'Open in Apple Maps',
     practise: 'Practise this situation',
@@ -222,7 +224,8 @@ export default function ExamSpots({ spotId, onSpotChange, onClose, onPractice }:
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             )}
-            <p className="text-center text-xs text-muted">{c.streetViewNote}</p>
+            {/* the animation's own note already mentions the photo age */}
+            <p className="text-center text-xs text-muted">{spotScene ? c.streetViewNote : `${c.streetViewNote} ${c.photoAgeNote}`}</p>
             <div className="grid grid-cols-2 gap-2">
               <a
                 href={mapsUrl(s)}

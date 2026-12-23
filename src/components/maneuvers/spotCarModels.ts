@@ -10,7 +10,7 @@
 import { BoxGeometry, BufferGeometry, Color, CylinderGeometry, Float32BufferAttribute } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-export type VehicleType = 'hatch' | 'sedan' | 'suv' | 'bus';
+export type VehicleType = 'hatch' | 'sedan' | 'suv' | 'van' | 'bus';
 
 export interface VehicleModel {
   /** Body paint (one shared material per colour), smooth normals. */
@@ -162,6 +162,12 @@ const SPECS: Record<Exclude<VehicleType, 'bus'>, Spec> = {
     deck: [[-2.2, 0.8], [-2.12, 1.12], [-1.9, 1.2], [0.8, 1.21], [1.4, 1.14], [2.0, 1.02], [2.2, 0.82]],
     roof: [[-2.08, 1.22], [-2.0, 1.55], [-1.7, 1.78], [-0.4, 1.8], [0.35, 1.72], [0.9, 1.21]],
   },
+  // panel van: the body reaches up to the roof, glass only at the front
+  van: {
+    length: 5, width: 1.95, clearance: 0.3, wheelR: 0.35, wheelX: 1.6, endPow: 14,
+    deck: [[-2.5, 1.6], [-2.44, 1.92], [-2.3, 1.96], [0.6, 1.96], [1.1, 1.24], [1.8, 1.14], [2.35, 0.98], [2.5, 0.75]],
+    roof: [[0.45, 1.99], [0.8, 2], [1.05, 1.9], [1.85, 1.16]],
+  },
 };
 
 function carModel(type: Exclude<VehicleType, 'bus'>): VehicleModel {
@@ -213,7 +219,7 @@ function carModel(type: Exclude<VehicleType, 'bus'>): VehicleModel {
 
   // ---- small parts
   const paintParts: BufferGeometry[] = [plain(body), plain(cap)];
-  const mirrorX = xA - 0.12;
+  const mirrorX = type === 'van' ? 1.25 : xA - 0.12;
   const mirrorY = curve(s.deck, mirrorX) + 0.13;
   const mirrorZ = hw0 + 0.09;
   for (const side of [1, -1]) {
@@ -243,6 +249,7 @@ function carModel(type: Exclude<VehicleType, 'bus'>): VehicleModel {
   trimParts.push(boxAt(0.05, 0.1, hw0 * 1.5, -noseX + 0.04, s.clearance + 0.12, 0, '#14161a'));
   trimParts.push(boxAt(0.03, 0.11, 0.5, noseX + 0.005, s.clearance + 0.22, 0, '#e8ecef'));
   trimParts.push(boxAt(0.03, 0.11, 0.5, -noseX - 0.005, s.clearance + 0.3, 0, '#e8ecef'));
+  if (type === 'van') for (const sz of [1, -1]) trimParts.push(boxAt(0.03, 0.4, 0.6, -hl + 0.01, 1.55, sz * 0.38, '#1e2c3a')); // rear windows
   for (const sz of [1, -1]) {
     const hz = hw0 * 0.62;
     const hx = edgeX(hz) - 0.05;
@@ -253,7 +260,7 @@ function carModel(type: Exclude<VehicleType, 'bus'>): VehicleModel {
 
   const makeLights = (): LightSet => {
     const parts: BufferGeometry[] = [];
-    const rearTop = (x: number) => curve(s.deck, x);
+    const rearTop = (x: number) => Math.min(curve(s.deck, x), 1.3); // the van's body reaches up to the roof, its lamps do not
     for (const sz of [1, -1]) {
       const z = hw0 * 0.66;
       const x = -(edgeX(z) - 0.04);
@@ -267,7 +274,7 @@ function carModel(type: Exclude<VehicleType, 'bus'>): VehicleModel {
       const z = hw0 * 0.86;
       const x = edgeX(z) - 0.03;
       list.push(boxAt(0.05, 0.07, 0.16, x, curve(s.deck, x) - 0.2, sz * z, '#ffffff', sz * 0.5));
-      list.push(boxAt(0.05, 0.07, 0.16, -x, curve(s.deck, -x) - 0.19, sz * z, '#ffffff', -sz * 0.5));
+      list.push(boxAt(0.05, 0.07, 0.16, -x, rearTop(-x) - 0.19, sz * z, '#ffffff', -sz * 0.5));
     };
     ind(-1, indA);
     ind(1, indB);

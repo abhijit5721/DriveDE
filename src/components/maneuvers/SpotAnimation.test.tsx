@@ -177,6 +177,24 @@ describe('SpotAnimation', () => {
     expect(rings()).toBe(0);
   });
 
+  it('long road: the view from above moves with the learner, the 30 panel is ringed while its plates are read, the other one is grey', () => {
+    mockMotion(false);
+    render(<SpotAnimation scene={getSpotScene('hamburg-holzmuehlenstrasse')!} language="de" />);
+    fireEvent.click(screen.getByTestId('spot-clip-right'));
+    fireEvent.click(screen.getByTestId('spot-view-top'));
+    const box = () => document.querySelector('[data-testid="spot-stage"] svg')!.getAttribute('viewBox')!.split(' ').map(Number);
+    const rings = () => document.querySelectorAll('circle[stroke="#f59e0b"]').length;
+    const before = box();
+    expect(before.slice(2)).toEqual([56, 42]);
+    expect(rings()).toBe(0);
+    fireEvent.click(screen.getByTestId('spot-next'));
+    expect(screen.getByTestId('spot-caption')).toHaveTextContent(/drei Zusätze/);
+    expect(box()[1]).toBeLessThan(before[1] - 30);
+    expect(rings()).toBe(1);
+    expect(document.querySelectorAll('svg rect[height="4"][fill="#8a919c"]')).toHaveLength(1);
+    expect(document.querySelector('[data-testid="spot-stage"] svg')).toHaveTextContent(/150 mMo-Fr6-19 h/);
+  });
+
   it('copes with a scene without any signals', () => {
     mockMotion(false);
     const base = getSpotScene('hamburg-august-macke-weg')!;
@@ -195,7 +213,7 @@ describe('SpotAnimation', () => {
 
   it('copy has no dashes in either language', () => {
     mockMotion(false);
-    for (const s of [scene, getSpotScene('hamburg-selgros-ausfahrt')!, getSpotScene('hamburg-august-macke-weg')!]) {
+    for (const s of [scene, getSpotScene('hamburg-selgros-ausfahrt')!, getSpotScene('hamburg-august-macke-weg')!, getSpotScene('hamburg-holzmuehlenstrasse')!]) {
       for (const lang of ['de', 'en'] as const) {
         const { container, unmount } = render(<SpotAnimation scene={s} language={lang} streetViewHref="https://example.com" />);
         expect(container.textContent).not.toMatch(/[\u2013\u2014]/);

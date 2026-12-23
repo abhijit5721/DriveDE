@@ -5,6 +5,7 @@
 
 import { HAMBURG_AUGUST_MACKE_WEG } from './hamburgAugustMackeWeg';
 import { HAMBURG_GLINDER_MOELLNER } from './hamburgGlinderMoellner';
+import { HAMBURG_HOLZMUEHLENSTRASSE } from './hamburgHolzmuehlenstrasse';
 import { HAMBURG_SELGROS_AUSFAHRT } from './hamburgSelgrosAusfahrt';
 import type { SpotScene } from './types';
 
@@ -12,6 +13,7 @@ const SCENES: Record<string, SpotScene> = {
   [HAMBURG_GLINDER_MOELLNER.id]: HAMBURG_GLINDER_MOELLNER,
   [HAMBURG_SELGROS_AUSFAHRT.id]: HAMBURG_SELGROS_AUSFAHRT,
   [HAMBURG_AUGUST_MACKE_WEG.id]: HAMBURG_AUGUST_MACKE_WEG,
+  [HAMBURG_HOLZMUEHLENSTRASSE.id]: HAMBURG_HOLZMUEHLENSTRASSE,
 };
 
 export function getSpotScene(id: string | undefined): SpotScene | undefined {

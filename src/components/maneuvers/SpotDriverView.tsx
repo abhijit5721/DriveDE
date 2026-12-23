@@ -52,6 +52,7 @@ import { arrowPolygons, type ArmId, type CarColour, type ClipSpec, type Poly, ty
 import { litLamps, stateAt } from '../../utils/spotTimeline';
 import { buildVehicle, type VehicleModel, type VehicleType } from './spotCarModels';
 import { buildCockpit, EYE_COCKPIT } from './spotCockpit';
+import { facadeCanvas, facadeGeometry } from './spotFacade';
 import { asphaltCanvas, blobCanvas, crownCards, FOG_COLOUR, grainCanvas, grassCanvas, lcg, leafCanvas, makeTexture, skyCanvas, treelineCanvas, wearCanvas, type LeafKind } from './spotLook';
 
 const CAR_HEX: Record<CarColour, string> = {
@@ -143,11 +144,14 @@ const CELL: Record<SignKind | 'bus' | `${SignKind}Back`, Cell> = {
   s274: { x: 0, y: 512, w: 128, h: 128 }, s274v50: { x: 128, y: 512, w: 128, h: 128 }, s2742: { x: 256, y: 512, w: 128, h: 128 },
   s274Back: { x: 128, y: 128, w: 128, h: 128 }, s274v50Back: { x: 128, y: 128, w: 128, h: 128 }, s2742Back: { x: 384, y: 128, w: 128, h: 128 },
   plateWerktags: { x: 384, y: 512, w: 256, h: 144 }, plateWerktagsBack: { x: 640, y: 512, w: 256, h: 144 },
+  // in the far corner, so that the small mipmaps of the signs above stay as they are
+  s274Kita: { x: 880, y: 664, w: 144, h: 360 }, s274KitaBack: { x: 720, y: 664, w: 144, h: 360 },
 };
 const SIGN_SIZE: Record<SignKind, [number, number]> = {
   s205: [1.0, 1.0], s222: [0.8, 0.8], s222l: [0.8, 0.8], s301: [1.0, 1.0], s306: [0.9, 0.9], s350: [0.8, 0.8], chevron: [0.5, 1.2], dirStack: [1.5, 1.1], cityLimit: [1.2, 0.9], plateOest: [1.5, 0.28], plateGlinder: [1.5, 0.28],
   s267: [0.8, 0.8], plateCyclePed: [0.5, 0.5], dirMast: [1.7, 1.3],
   s274: [0.8, 0.8], s274v50: [0.8, 0.8], s2742: [0.9, 0.9], plateWerktags: [0.8, 0.45],
+  s274Kita: [1.0, 2.5],
 };
 
 function drawAtlas(ctx: CanvasRenderingContext2D) {
@@ -268,6 +272,20 @@ function drawAtlas(ctx: CanvasRenderingContext2D) {
     ctx.fillText('werktags', 128, 44, 228); ctx.fillText('6-22h', 128, 102, 228);
   });
   back('plateWerktags', wide);
+  // one tall panel: 30, Kindergarten, 150 m between two arrows, Mo-Fr 6-19 h
+  const panel = () => { ctx.beginPath(); ctx.roundRect(4, 4, 136, 352, 8); };
+  at(CELL.s274Kita, () => {
+    panel(); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#111827'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(72, 74, 50, 0, Math.PI * 2); ctx.lineWidth = 14; ctx.strokeStyle = '#d4141c'; ctx.stroke();
+    ctx.fillStyle = '#111827'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = 'bold 56px sans-serif'; ctx.fillText('30', 72, 77);
+    ctx.font = 'bold 30px sans-serif'; ctx.fillText('Kindergarten', 72, 168, 124);
+    ctx.fillText('150 m', 72, 220, 76);
+    ctx.font = 'bold 36px sans-serif'; ctx.fillText('Mo-Fr', 72, 276, 116); ctx.fillText('6-19 h', 72, 320, 116);
+    ctx.lineWidth = 5; ctx.strokeStyle = '#111827';
+    for (const x of [20, 124]) { ctx.beginPath(); ctx.moveTo(x, 238); ctx.lineTo(x, 204); ctx.moveTo(x - 8, 214); ctx.lineTo(x, 203); ctx.lineTo(x + 8, 214); ctx.stroke(); }
+  });
+  back('s274Kita', panel);
   // road text BUS
   at(CELL.bus, () => { ctx.fillStyle = '#f4f6f8'; ctx.font = 'bold 118px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('BUS', 256, 66, 480); });
   void plate;
@@ -495,10 +513,11 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   trunks.frustumCulled = false;
   scene.add(trunks);
   disposables.push({ dispose: () => { treeMeshes.forEach((m) => m.dispose()); trunks.dispose(); } });
+  let ring: Mesh;
   {
     const ringTex = track(makeTexture(treelineCanvas(), aniso, false));
     ringTex.wrapS = RepeatWrapping;
-    const ring = new Mesh(
+    ring = new Mesh(
       track(new CylinderGeometry(238, 238, 48, 64, 1, true)),
       track(new MeshBasicMaterial({ map: ringTex, alphaTest: 0.5, side: BackSide })),
     );
@@ -513,7 +532,14 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
       building: [surface(null, '#8d9097', 0, 0.95), surface(null, '#d3c8b8', 0, 0.95)], // roof, walls
       hedge: [surface(grassTex, '#7f9f62', 0, 1), surface(grassTex, '#6b8a52', 0, 1)],
     };
-    for (const b of sc.blocks) {
+    const fronts = facadeGeometry(sc.blocks);
+    if (fronts) {
+      const m = new Mesh(track(fronts), track(new MeshStandardMaterial({ map: track(makeTexture(facadeCanvas(), aniso)), vertexColors: true, roughness: 0.95, metalness: 0 })));
+      m.castShadow = true;
+      m.receiveShadow = true;
+      scene.add(m);
+    }
+    for (const b of sc.blocks.filter((q) => !q.facade)) {
       const g = track(new ExtrudeGeometry(new Shape(b.poly.map(([x, y]) => new Vector2(x, y))), { depth: b.h, bevelEnabled: false }));
       g.rotateX(-Math.PI / 2); // (x, y, height) to (x, height, -y)
       const m = new Mesh(g, mats[b.kind]);
@@ -785,9 +811,10 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
   let carIndex = 0;
   clip.cars.filter((c) => c.role !== 'learner').forEach((c) => {
     const bus = c.vehicle === 'bus';
-    const model = modelOf(bus ? 'bus' : BODY_TYPES[carIndex++ % BODY_TYPES.length]);
+    const van = c.vehicle === 'van';
+    const model = modelOf(bus ? 'bus' : van ? 'van' : BODY_TYPES[carIndex++ % BODY_TYPES.length]);
     const group = new Group();
-    const hex = bus ? '#e6e9ee' : CAR_HEX[c.colour];
+    const hex = bus || van ? '#e6e9ee' : CAR_HEX[c.colour];
     const parts = [new Mesh(model.paint, paintMat(hex)), new Mesh(model.glass, glassMat), new Mesh(model.trim, trimMat)];
     parts.forEach((m) => { m.castShadow = true; group.add(m); });
     const lights = model.makeLights();
@@ -856,6 +883,17 @@ function buildApi(canvas: HTMLCanvasElement, sc: SpotScene, clip: ClipSpec, onFa
     // the shadow map is redrawn only when a car has moved
     if (carKey !== lastCarKey) { lastCarKey = carKey; renderer.shadowMap.needsUpdate = true; }
     const me = st.cars.find((c) => c.role === 'learner');
+    if (me && sc.follow) {
+      // long road: tree line and sky stay around the learner, the shadow area moves along in steps of 10 m
+      ring.position.set(me.x, ring.position.y, -me.y);
+      sky.position.set(me.x, 0, -me.y);
+      const z = -Math.round((me.y + Math.sin(me.heading) * 22) / 10) * 10;
+      if (z !== sun.target.position.z) {
+        sun.target.position.set(0, 0, z);
+        sun.position.copy(SUN_DIR).multiplyScalar(110).add(sun.target.position);
+        renderer.shadowMap.needsUpdate = true;
+      }
+    }
     if (me) {
       const fx = Math.cos(me.heading);
       const fy = Math.sin(me.heading);

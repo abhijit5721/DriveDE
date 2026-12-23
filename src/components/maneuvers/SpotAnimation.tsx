@@ -43,7 +43,7 @@ const COPY = {
     shoulder: 'Schulterblick',
     lookRight: 'Blick nach rechts',
     streetView: 'Echte Kreuzung in Street View ansehen',
-    streetViewNote: 'Öffnet in einem neuen Tab. Erst beim Tippen wird etwas von Google geladen.',
+    streetViewNote: 'Öffnet in einem neuen Tab. Erst beim Tippen wird etwas von Google geladen. Die Bilder können älter sein. Neue Schilder fehlen dort manchmal.',
     topAria: 'Die Kreuzung von oben. Dein Auto ist rot und orange markiert.',
   },
   en: {
@@ -74,7 +74,7 @@ const COPY = {
     shoulder: 'Shoulder check',
     lookRight: 'Looking right',
     streetView: 'See the real junction in Street View',
-    streetViewNote: 'Opens in a new tab. Nothing is loaded from Google until you tap.',
+    streetViewNote: 'Opens in a new tab. Nothing is loaded from Google until you tap. The pictures can be older. New signs are sometimes missing there.',
     topAria: 'The junction from above. Your car is red and marked orange.',
   },
 } as const;
@@ -130,8 +130,8 @@ export default function SpotAnimation({ scene, language, streetViewHref }: Props
   const effectiveView = driverFailed ? 'top' : view;
   const activeGlance = clip.glances?.find((g) => time >= g.from && time <= g.to);
   const atEnd = time >= clip.duration - 1e-6;
-  // the marking the scene points at (short white line, cross on the ground, the road's own 30 sign with its plate) is ringed while the caption talks about it
-  const markInCaption = /kurze[nr]? wei(ß|ss)e[nr]? Strich|short white line|Kreuz auf dem Boden|cross on the ground|eigene[ns]? 30-Schild|own 30 sign|werktags 6 bis 22/i.test(`${caption.text.de} ${caption.text.en}`);
+  // the marking the scene points at (short white line, cross on the ground, the road's own 30 sign with its plate, the 30 panel) is ringed while the caption talks about it
+  const markInCaption = /kurze[nr]? wei(ß|ss)e[nr]? Strich|short white line|Kreuz auf dem Boden|cross on the ground|eigene[ns]? 30-Schild|own 30 sign|werktags 6 bis 22|drei Zusätze|three plates/i.test(`${caption.text.de} ${caption.text.en}`);
 
   const me = state.cars.find((q) => q.role === 'learner');
   const blinkOn = Math.floor(state.t * 2.5) % 2 === 0;

@@ -127,6 +127,7 @@ export const EXAM_SPOTS: ExamSpot[] = [
     streets: 'Selgros-Ausfahrt / Glinder Straße',
     lat: 53.5436,
     lng: 10.1487,
+    heading: 170,
     route: {
       de: 'Du fährst vom Parkplatz zur Ampel und biegst links in die Glinder Straße ab.',
       en: 'You drive from the car park to the light and turn left into Glinder Straße.',
@@ -372,6 +373,7 @@ export const EXAM_SPOTS: ExamSpot[] = [
       },
     ],
     scenarioId: 'tempo-30-zone',
+    sceneId: 'hamburg-holzmuehlenstrasse',
   },
 ];
 

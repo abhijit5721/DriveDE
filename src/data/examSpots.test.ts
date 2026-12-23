@@ -82,7 +82,7 @@ describe('exam spots data', () => {
   it('builds Street View and Maps urls', () => {
     const a = EXAM_SPOTS.find((s) => s.heading !== undefined)!;
     expect(streetViewUrl(a)).toBe(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${a.lat},${a.lng}&heading=${a.heading}&pitch=5&fov=80`);
-    const b = EXAM_SPOTS.find((s) => s.heading === undefined)!;
+    const b = { ...a, heading: undefined };
     expect(streetViewUrl(b)).not.toContain('heading');
     expect(mapsUrl(b)).toBe(`https://www.google.com/maps/search/?api=1&query=${b.lat},${b.lng}`);
   });

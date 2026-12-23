@@ -26,8 +26,8 @@ export interface CarSpec {
   id: string;
   role: 'learner' | 'lead' | 'traffic';
   colour: CarColour;
-  /** Default is a car (4.4 m); a bus is 12 m long and 2.55 m wide. */
-  vehicle?: 'car' | 'bus';
+  /** Default is a car (4.4 m); a bus is 12 m long and 2.55 m wide, a van (always white) 5 m and 1.95 m. */
+  vehicle?: 'car' | 'bus' | 'van';
   /** Stands parked for the whole clip: no brake lights. */
   parked?: boolean;
   /** Arm whose stop line and signal this car obeys. */
@@ -86,7 +86,7 @@ export interface SceneSignal {
   top: number;
 }
 
-export type SignKind = 's205' | 's222' | 's222l' | 's301' | 's306' | 's350' | 'chevron' | 'plateOest' | 'plateGlinder' | 'dirStack' | 'cityLimit' | 's267' | 'plateCyclePed' | 'dirMast' | 's274' | 's274v50' | 's2742' | 'plateWerktags';
+export type SignKind = 's205' | 's222' | 's222l' | 's301' | 's306' | 's350' | 'chevron' | 'plateOest' | 'plateGlinder' | 'dirStack' | 'cityLimit' | 's267' | 'plateCyclePed' | 'dirMast' | 's274' | 's274v50' | 's2742' | 'plateWerktags' | 's274Kita';
 export interface SceneSign {
   kind: SignKind;
   x: number;
@@ -95,6 +95,8 @@ export interface SceneSign {
   facing: number;
   /** Supplementary plate right below the sign, on the same post. */
   plate?: SignKind;
+  /** The learner sees only its back: the icon in the view from above is plain grey. */
+  back?: boolean;
   /** Stands on its own post from the ground (otherwise it hangs on a signal mast). */
   post?: boolean;
   /** Tile of the street-view sheets that shows it. */
@@ -104,7 +106,10 @@ export interface SceneSign {
 }
 
 /** Upright block on a ground outline: a building (plain walls, flat roof) or a clipped hedge. Height in metres (driver's view only). */
-export interface SceneBlock { kind: 'building' | 'hedge'; poly: Poly; h: number }
+export interface SceneBlock { kind: 'building' | 'hedge'; poly: Poly; h: number; /** Windows and storeys instead of a plain wall (driver's view only). */ facade?: Facade }
+
+/** Wall colours (hex); `ground` = another colour for the ground floor, `balcony` = colour of balconies on the long walls. */
+export interface Facade { wall: string; brick?: boolean; ground?: string; balcony?: string }
 
 /** A point on the road and the direction of travel across it. A car front crossing it needs green. */
 export interface StopLine { p: readonly [number, number]; n: readonly [number, number] }
@@ -115,6 +120,11 @@ export interface SpotScene {
   id: string;
   /** SVG viewBox for the view from above, in svg units (y flipped: svgY = -y). */
   topView: readonly [x: number, y: number, w: number, h: number];
+  /**
+   * Long road: the view from above is a window of this size [w, h] that moves with the learner inside `topView`, and in the driver's view
+   * the shadows and the far tree line move along too.
+   */
+  follow?: readonly [w: number, h: number];
   /** Asphalt pieces. */
   roads: readonly Poly[];
   /** Ground coloured cutouts that round corners of the asphalt. */

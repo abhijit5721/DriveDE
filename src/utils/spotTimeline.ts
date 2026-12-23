@@ -11,12 +11,14 @@ export const CAR_LENGTH = 4.4;
 export const CAR_WIDTH = 1.8;
 export const BUS_LENGTH = 12;
 export const BUS_WIDTH = 2.55;
+export const VAN_LENGTH = 5;
+export const VAN_WIDTH = 1.95;
 
 export interface CarState {
   id: string;
   role: CarSpec['role'];
   colour: CarSpec['colour'];
-  vehicle: 'car' | 'bus';
+  vehicle: 'car' | 'bus' | 'van';
   length: number;
   width: number;
   arm: ArmId;
@@ -240,8 +242,8 @@ export function carStateAt(car: CarSpec, t: number): CarState {
     role: car.role,
     colour: car.colour,
     vehicle: car.vehicle ?? 'car',
-    length: car.vehicle === 'bus' ? BUS_LENGTH : CAR_LENGTH,
-    width: car.vehicle === 'bus' ? BUS_WIDTH : CAR_WIDTH,
+    length: car.vehicle === 'bus' ? BUS_LENGTH : car.vehicle === 'van' ? VAN_LENGTH : CAR_LENGTH,
+    width: car.vehicle === 'bus' ? BUS_WIDTH : car.vehicle === 'van' ? VAN_WIDTH : CAR_WIDTH,
     arm: car.arm,
     x: pos.x,
     y: pos.y,

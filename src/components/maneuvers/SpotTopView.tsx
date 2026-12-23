@@ -155,6 +155,23 @@ function SignIcon({ g, at }: { g: SceneSign; at: [number, number] }) {
         </>
       );
       break;
+    case 's274Kita': {
+      // the tall panel: the 30 with a small panel of text lines below, or its plain grey back; larger than the other icons, so moved away from the road
+      const k = 1.45;
+      body = (
+        <g transform={`translate(${-Math.sin(g.facing) * 1.7} ${-Math.cos(g.facing) * 1.7}) scale(${k})`}>
+          <rect x={-1.05} y={-1.05} width={2.1} height={4} rx={0.15} fill={g.back ? '#8a919c' : '#ffffff'} stroke={g.back ? '#f8fafc' : '#111827'} strokeWidth={0.1} />
+          {!g.back && (
+            <>
+              <circle r={0.78} fill="#ffffff" stroke="#dc2626" strokeWidth={0.26} />
+              <text x={0} y={0.33} textAnchor="middle" fontSize={0.92} fontWeight={700} fill="#111827" fontFamily="inherit">30</text>
+              <text textAnchor="middle" fontSize={0.52} fontWeight={700} fill="#111827" fontFamily="inherit"><tspan x={0} y={1.55}>150 m</tspan><tspan x={0} y={2.1}>Mo-Fr</tspan><tspan x={0} y={2.65}>6-19 h</tspan></text>
+            </>
+          )}
+        </g>
+      );
+      break;
+    }
     case 'dirMast':
       body = <rect x={-0.95} y={-0.65} width={1.9} height={1.3} rx={0.1} fill="#8a919c" stroke="#ffffff" strokeWidth={0.12} />;
       break;
@@ -242,6 +259,15 @@ function Car({ car, t, label, labelAt }: { car: CarState; t: number; label?: str
       </g>
     );
   }
+  if (car.vehicle === 'van') {
+    return (
+      <g transform={`translate(${car.x} ${-car.y}) rotate(${deg})`}>
+        <rect x={-2.5} y={-0.97} width={5} height={1.95} rx={0.4} fill="#0f172a" opacity={0.25} filter="url(#spot-soft)" transform="translate(0.2 0.3)" />
+        <rect x={-2.5} y={-0.97} width={5} height={1.95} rx={0.35} fill="#f4f6f8" stroke="#94a3b8" strokeWidth={0.1} />
+        <path d="M1.05,-0.78 L1.75,-0.68 L1.75,0.68 L1.05,0.78 Z" fill="#1e2c3a" />
+      </g>
+    );
+  }
   return (
     <g transform={`translate(${car.x} ${-car.y}) rotate(${deg})`}>
       <rect x={-2.2} y={-0.95} width={4.4} height={1.9} rx={0.6} fill="#0f172a" opacity={0.25} filter="url(#spot-soft)" transform="translate(0.2 0.3)" />
@@ -283,11 +309,19 @@ interface Props {
 function SpotTopViewBase({ scene, state, youLabel, ariaLabel, highlight }: Props) {
   const gradId = useId().replace(/:/g, '');
   const signSpots = useMemo(() => layoutSignIcons(scene), [scene]);
-  const [vx, vy, vw, vh] = scene.topView;
   const cars = state.cars.filter((c) => c.visible);
   const avoid: [number, number][] = [[scene.highlight.x, -scene.highlight.y], ...scene.signals.map((q): [number, number] => [q.x, -q.y])];
   const ordered = [...cars.filter((c) => c.role !== 'learner'), ...cars.filter((c) => c.role === 'learner')];
   const me = cars.find((c) => c.role === 'learner');
+  let [vx, vy, vw, vh] = scene.topView;
+  if (scene.follow && me) {
+    // the window keeps the learner in its lower part, with a view of the road ahead
+    const [w, h] = scene.follow;
+    vx = Math.min(Math.max(me.x + Math.cos(me.heading) * h * 0.2 - w / 2, vx), vx + vw - w);
+    vy = Math.min(Math.max(-me.y - Math.sin(me.heading) * h * 0.2 - h / 2, vy), vy + vh - h);
+    vw = w;
+    vh = h;
+  }
   const glance = Math.abs(state.glance);
   // soft view cone of a glance: from the front of the learner's car, 14 m deep, 50 degrees wide
   const cone = me && glance > 0.05 ? (() => {
