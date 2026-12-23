@@ -726,5 +726,14 @@ export const HAMBURG_GLINDER_MOELLNER: SpotScene = {
     E: { p: M(25.65, 13), n: [-eM[0], -eM[1]] },
   },
   clips: [clip1, clip2, clip3],
+  credit: {
+    before: {
+      de: 'Lage nach Luftbild 2026: Freie und Hansestadt Hamburg, LGV (',
+      en: 'Layout based on 2026 aerial photo: Free and Hanseatic City of Hamburg, LGV (',
+    },
+    link: 'dl-de/by-2-0',
+    after: ')',
+    href: 'https://www.govdata.de/dl-de/by-2-0',
+  },
 };
 void HW;

@@ -18,9 +18,10 @@ function mockMotion(reduce: boolean) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('SpotAnimation', () => {
-  it('is attached to the killer junction only; the Selgros exit has no scene yet', () => {
+  it('is attached to the two Hamburg spots, each with its own scene', () => {
     expect(getSpot('hamburg-glinder-moellner')?.sceneId).toBe(scene.id);
-    expect(getSpot('hamburg-selgros-ausfahrt')?.sceneId).toBeUndefined();
+    expect(getSpot('hamburg-selgros-ausfahrt')?.sceneId).toBe('hamburg-selgros-ausfahrt');
+    expect(getSpotScene('hamburg-selgros-ausfahrt')?.id).toBe('hamburg-selgros-ausfahrt');
   });
 
   it('shows a poster with a start button, the view from above and does not autoplay', () => {
@@ -127,6 +128,32 @@ describe('SpotAnimation', () => {
     expect(rings()).toBeGreaterThan(0);
   });
 
+  it('credits the source of each scene: OpenStreetMap for the Selgros exit, the LGV aerial photo for the killer junction', () => {
+    mockMotion(false);
+    for (const lang of ['de', 'en'] as const) {
+      const { unmount } = render(<SpotAnimation scene={getSpotScene('hamburg-selgros-ausfahrt')!} language={lang} />);
+      const link = screen.getByRole('link', { name: '© OpenStreetMap contributors' });
+      expect(link).toBeVisible();
+      expect(link).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright');
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      expect(screen.getByTestId('spot-stage').compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(screen.getByTestId('spot-credit')).toHaveTextContent(/^© OpenStreetMap contributors$/);
+      expect(document.body.textContent).not.toMatch(/LGV|Luftbild|aerial photo|dl-de/);
+      unmount();
+    }
+    for (const [lang, text] of [
+      ['de', 'Lage nach Luftbild 2026: Freie und Hansestadt Hamburg, LGV (dl-de/by-2-0)'],
+      ['en', 'Layout based on 2026 aerial photo: Free and Hanseatic City of Hamburg, LGV (dl-de/by-2-0)'],
+    ] as const) {
+      const { unmount } = render(<SpotAnimation scene={scene} language={lang} />);
+      expect(screen.getByTestId('spot-credit').textContent).toBe(text);
+      expect(screen.getByRole('link', { name: 'dl-de/by-2-0' })).toHaveAttribute('href', 'https://www.govdata.de/dl-de/by-2-0');
+      expect(document.body.textContent).not.toMatch(/OpenStreetMap/);
+      unmount();
+    }
+  });
+
   it('with reduced motion offers no playback, only steps', () => {
     mockMotion(true);
     render(<SpotAnimation scene={scene} language="de" />);
@@ -137,10 +164,12 @@ describe('SpotAnimation', () => {
 
   it('copy has no dashes in either language', () => {
     mockMotion(false);
-    for (const lang of ['de', 'en'] as const) {
-      const { container, unmount } = render(<SpotAnimation scene={scene} language={lang} streetViewHref="https://example.com" />);
-      expect(container.textContent).not.toMatch(/[\u2013\u2014]/);
-      unmount();
+    for (const s of [scene, getSpotScene('hamburg-selgros-ausfahrt')!]) {
+      for (const lang of ['de', 'en'] as const) {
+        const { container, unmount } = render(<SpotAnimation scene={s} language={lang} streetViewHref="https://example.com" />);
+        expect(container.textContent).not.toMatch(/[\u2013\u2014]/);
+        unmount();
+      }
     }
   });
 });

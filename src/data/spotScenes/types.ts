@@ -83,7 +83,7 @@ export interface SceneSignal {
   top: number;
 }
 
-export type SignKind = 's205' | 's222' | 's222l' | 's301' | 's306' | 's350' | 'chevron' | 'plateOest' | 'plateGlinder' | 'dirStack' | 'cityLimit';
+export type SignKind = 's205' | 's222' | 's222l' | 's301' | 's306' | 's350' | 'chevron' | 'plateOest' | 'plateGlinder' | 'dirStack' | 'cityLimit' | 's267' | 'plateCyclePed' | 'dirMast';
 export interface SceneSign {
   kind: SignKind;
   x: number;
@@ -116,7 +116,7 @@ export interface SpotScene {
   /** White markings, dashes already expanded. */
   lines: readonly Poly[];
   /** The marking the animation points at (short mark in the middle of the junction). */
-  highlight: { x: number; y: number };
+  highlight: { x: number; y: number; /** Ring radius in metres (default 1.9). */ r?: number };
   stopLines: readonly Poly[];
   /** Signal-controlled pedestrian crossings (Furt): dashed lines, dashes already expanded. */
   crossings: readonly Poly[];
@@ -141,6 +141,8 @@ export interface SpotScene {
   pylons: readonly { x: number; y: number; rot: number }[];
   stops: Record<ArmId, StopLine>;
   clips: readonly ClipSpec[];
+  /** Source credit that this scene's data needs, shown under the animation: a link with optional text around it. */
+  credit?: { before?: Bi; link: string; after?: string; href: string };
 }
 
 /** Polygons of a road arrow in world metres (convex pieces). */

@@ -32,8 +32,6 @@ const COPY = {
     step: (i: number, n: number) => `Schritt ${i} von ${n}`,
     still: 'Dein Gerät ist auf weniger Bewegung eingestellt. Mit den Pfeilen springst du von Schritt zu Schritt.',
     footnote: 'Vereinfachte Zeichnung. Vor Ort gelten die echten Schilder und Markierungen.',
-    creditA: 'Lage nach Luftbild 2026: Freie und Hansestadt Hamburg, LGV (',
-    creditB: ')',
     fallback: 'Die Fahrersicht geht auf diesem Gerät nicht. Du siehst die Ansicht von oben.',
     loading: 'Fahrersicht wird geladen',
     you: 'Du',
@@ -63,8 +61,6 @@ const COPY = {
     step: (i: number, n: number) => `Step ${i} of ${n}`,
     still: 'Your device is set to reduce motion. Use the arrows to jump from step to step.',
     footnote: 'Simplified drawing. The real signs and markings on site apply.',
-    creditA: 'Layout based on 2026 aerial photo: Free and Hanseatic City of Hamburg, LGV (',
-    creditB: ')',
     fallback: 'The driver\'s view does not work on this device. You are seeing the view from above.',
     loading: 'Loading the driver\'s view',
     you: 'You',
@@ -307,11 +303,13 @@ export default function SpotAnimation({ scene, language, streetViewHref }: Props
       />
 
       <p className="text-xs text-muted">{c.footnote}</p>
-      <p className="text-xs text-muted" data-testid="spot-credit">
-        {c.creditA}
-        <a href="https://www.govdata.de/dl-de/by-2-0" target="_blank" rel="noopener noreferrer" className={cn('underline', focusRing)}>dl-de/by-2-0</a>
-        {c.creditB}
-      </p>
+      {scene.credit && (
+        <p className="text-xs text-muted" data-testid="spot-credit">
+          {scene.credit.before?.[language]}
+          <a href={scene.credit.href} target="_blank" rel="noopener noreferrer" className={cn('underline', focusRing)}>{scene.credit.link}</a>
+          {scene.credit.after}
+        </p>
+      )}
     </section>
   );
 }

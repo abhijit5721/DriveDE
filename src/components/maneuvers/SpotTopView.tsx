@@ -118,6 +118,25 @@ function SignIcon({ g, at }: { g: SceneSign; at: [number, number] }) {
         </>
       );
       break;
+    case 's267':
+      body = (
+        <>
+          <circle r={0.85} fill="#dc2626" stroke="#ffffff" strokeWidth={0.14} />
+          <rect x={-0.55} y={-0.17} width={1.1} height={0.34} fill="#ffffff" />
+        </>
+      );
+      break;
+    case 'plateCyclePed':
+      body = (
+        <>
+          <rect x={-0.7} y={-0.6} width={1.4} height={1.2} rx={0.1} fill="#ffffff" stroke="#475569" strokeWidth={0.1} />
+          <path d="M-0.5,0.2 a0.2,0.2 0 1 0 0.01,0 M0.1,0.2 a0.2,0.2 0 1 0 0.01,0 M0.48,-0.15 V0.4" stroke="#111827" strokeWidth={0.1} fill="none" />
+        </>
+      );
+      break;
+    case 'dirMast':
+      body = <rect x={-0.95} y={-0.65} width={1.9} height={1.3} rx={0.1} fill="#8a919c" stroke="#ffffff" strokeWidth={0.12} />;
+      break;
     default:
       body = (
         <>
@@ -265,8 +284,8 @@ function SpotTopViewBase({ scene, state, youLabel, ariaLabel, highlight }: Props
       <StaticScene scene={scene} />
       {highlight && (
         <g>
-          <circle cx={scene.highlight.x} cy={-scene.highlight.y} r={1.9} fill="#f59e0b" fillOpacity={0.16} stroke="#f59e0b" strokeWidth={0.26} />
-          <circle cx={scene.highlight.x} cy={-scene.highlight.y} r={1.0} fill="none" stroke="#fde68a" strokeWidth={0.12} opacity={0.9} />
+          <circle cx={scene.highlight.x} cy={-scene.highlight.y} r={scene.highlight.r ?? 1.9} fill="#f59e0b" fillOpacity={0.16} stroke="#f59e0b" strokeWidth={0.26} />
+          {!scene.highlight.r && <circle cx={scene.highlight.x} cy={-scene.highlight.y} r={1.0} fill="none" stroke="#fde68a" strokeWidth={0.12} opacity={0.9} />}
         </g>
       )}
       {scene.signs.map((q, i) => <SignIcon key={i} g={q} at={signSpots[i]} />)}

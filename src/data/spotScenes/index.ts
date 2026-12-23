@@ -4,10 +4,12 @@
  */
 
 import { HAMBURG_GLINDER_MOELLNER } from './hamburgGlinderMoellner';
+import { HAMBURG_SELGROS_AUSFAHRT } from './hamburgSelgrosAusfahrt';
 import type { SpotScene } from './types';
 
 const SCENES: Record<string, SpotScene> = {
   [HAMBURG_GLINDER_MOELLNER.id]: HAMBURG_GLINDER_MOELLNER,
+  [HAMBURG_SELGROS_AUSFAHRT.id]: HAMBURG_SELGROS_AUSFAHRT,
 };
 
 export function getSpotScene(id: string | undefined): SpotScene | undefined {

@@ -139,9 +139,14 @@ const CELL: Record<SignKind | 'bus' | `${SignKind}Back`, Cell> = {
   chevronBack: { x: 512, y: 128, w: 128, h: 128 }, dirStackBack: { x: 640, y: 128, w: 128, h: 128 }, cityLimitBack: { x: 768, y: 128, w: 128, h: 128 },
   plateOestBack: { x: 768, y: 128, w: 128, h: 128 }, plateGlinderBack: { x: 768, y: 128, w: 128, h: 128 },
   bus: { x: 0, y: 384, w: 512, h: 128 },
+  s267: { x: 768, y: 384, w: 128, h: 128 }, plateCyclePed: { x: 896, y: 384, w: 128, h: 128 },
+  // same outlines as signs that are already there: the grey backs are shared, the direction-sign mast is grey on both sides (no text)
+  s267Back: { x: 128, y: 128, w: 128, h: 128 }, plateCyclePedBack: { x: 384, y: 128, w: 128, h: 128 },
+  dirMast: { x: 640, y: 128, w: 128, h: 128 }, dirMastBack: { x: 640, y: 128, w: 128, h: 128 },
 };
 const SIGN_SIZE: Record<SignKind, [number, number]> = {
   s205: [1.0, 1.0], s222: [0.8, 0.8], s222l: [0.8, 0.8], s301: [1.0, 1.0], s306: [0.9, 0.9], s350: [0.8, 0.8], chevron: [0.5, 1.2], dirStack: [1.5, 1.1], cityLimit: [1.2, 0.9], plateOest: [1.5, 0.28], plateGlinder: [1.5, 0.28],
+  s267: [0.8, 0.8], plateCyclePed: [0.5, 0.5], dirMast: [1.7, 1.3],
 };
 
 function drawAtlas(ctx: CanvasRenderingContext2D) {
@@ -225,6 +230,17 @@ function drawAtlas(ctx: CanvasRenderingContext2D) {
   });
   nameplate(CELL.plateOest, 'Oststeinbeker Weg');
   nameplate(CELL.plateGlinder, 'Glinder Straße');
+  // 267: no entry, red disc with a white bar
+  at(CELL.s267, () => { disc(); ctx.fillStyle = '#d4141c'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#ffffff'; ctx.stroke(); ctx.fillStyle = '#ffffff'; ctx.fillRect(24, 52, 80, 24); });
+  // white plate with a bicycle and a walking figure
+  at(CELL.plateCyclePed, () => {
+    square(); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#111827'; ctx.stroke();
+    ctx.lineWidth = 5; ctx.lineCap = 'round';
+    for (const cx of [30, 64]) { ctx.beginPath(); ctx.arc(cx, 82, 13, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(30, 82); ctx.lineTo(40, 60); ctx.lineTo(58, 60); ctx.lineTo(46, 82); ctx.closePath(); ctx.moveTo(64, 82); ctx.lineTo(56, 50); ctx.stroke();
+    ctx.fillStyle = '#111827'; ctx.beginPath(); ctx.arc(96, 36, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(96, 48); ctx.lineTo(96, 72); ctx.lineTo(88, 96); ctx.moveTo(96, 72); ctx.lineTo(105, 96); ctx.moveTo(96, 53); ctx.lineTo(107, 64); ctx.stroke();
+  });
   // road text BUS
   at(CELL.bus, () => { ctx.fillStyle = '#f4f6f8'; ctx.font = 'bold 118px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('BUS', 256, 66, 480); });
   void plate;

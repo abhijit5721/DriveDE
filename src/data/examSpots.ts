@@ -180,6 +180,7 @@ export const EXAM_SPOTS: ExamSpot[] = [
       },
     ],
     scenarioId: 'linksabbiegen-gegenverkehr',
+    sceneId: 'hamburg-selgros-ausfahrt',
   },
   {
     id: 'hamburg-berzeliusstrasse',
@@ -247,12 +248,12 @@ export const EXAM_SPOTS: ExamSpot[] = [
           de: [
             'Beachte "Vorfahrt gewähren" beim Abbiegen.',
             'Schau nach dem Abbiegen sofort nach dem nächsten Tempo-Schild.',
-            'Bleib bei 30.',
+            'Bleib bei 30, bis das 50-Schild kommt.',
           ],
           en: [
             'Obey "give way" when you turn.',
             'Right after the turn, look for the next speed sign.',
-            'Stay at 30.',
+            'Stay at 30 until you reach the 50 sign.',
           ],
         },
       },
