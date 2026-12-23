@@ -214,14 +214,14 @@ export const EXAM_SPOTS: ExamSpot[] = [
         },
         fix: {
           de: [
-            'Lies vor jedem Abbiegen alle Schilder an der Einfahrt.',
-            '"Anlieger frei" gilt nur für Leute, die dort ein Ziel haben.',
-            'Fahr weiter, wenn der Prüfer nichts anderes sagt.',
+            'Schau auch hinter den Bahnübergang: Rechts stehen dort das Verbotsschild und der Zusatz "Anlieger frei".',
+            'Fahr dort nicht hinein. "Anlieger frei" gilt nur für Leute, die dort ein Ziel haben.',
+            'Sag dem Prüfer, dass die Straße gesperrt ist. Wende vor dem Bahnübergang, wenn es dort sicher und erlaubt ist.',
           ],
           en: [
-            'Read every sign at the entrance before you turn.',
-            '"Anlieger frei" only applies to people who have a destination there.',
-            'Drive on unless the examiner tells you otherwise.',
+            'Look beyond the level crossing too: on the right there are the prohibition sign and the plate "Anlieger frei" (residents only).',
+            'Do not drive in there. "Anlieger frei" only applies to people who have a destination there.',
+            'Tell the examiner that the road is closed. Turn around before the level crossing if it is safe and allowed there.',
           ],
         },
       },
